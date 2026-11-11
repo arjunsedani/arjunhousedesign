@@ -60,6 +60,8 @@
 <p class="note"><strong>Factory release is on hold:</strong> confirm exact hardware SKU diagrams, whether supplied dimensions are body or installation sizes, drawer load ratings, Bosch oven manual, hob/sink cut-outs, fridge model and door swing, wall thickness and anchor capacity, services and ceiling levels at multiple points. A1 and P1/P2 have exact-width nominal openings with no surplus lateral tolerance. The 700-deep worktop may make the assumed window harder to reach. 950 height must be trialled against your standing elbow height (work surface commonly about 100-150 below elbow), including sink-bowl depth. Height alone cannot guarantee no bending. Window and utility-door geometry is still provisional: 900 window at 700-1600, 750 door at 1815-2565, sill 1050, lintel 2250. Verify the 960 utility-side front corner has no shaft/column. Do not manufacture from this model until these items are signed off.</p>
 <h3>Reference Renders</h3><div class="references"><figure><img src="Gemini_Generated_Image_h3ueiwh3ueiwh3ue.png" alt="Original entrance crockery and finish reference"><figcaption>Original finish reference, not current set-out</figcaption></figure><figure><img src="Gemini_Generated_Image_o2w6ato2w6ato2w6.png" alt="Original accessory and loft reference"><figcaption>Original accessory reference, not current dimensions</figcaption></figure></div><p><a href="floor%20plan%20measurement.pdf">Source measurement PDF</a> &nbsp; | &nbsp; Three.js requires internet access. Reference images remain local.</p></section>
 <section class="sheet" id="factory"><h2>Component Dimensions / Factory Review</h2><p><strong>All dimensions in mm, W x H x D. MODEL DIMENSIONS ONLY / NOT RELEASED FOR CUTTING.</strong> Width follows each cabinet front: along the run for side cabinets and across the room for rear cabinets. Identical parts are grouped with their IDs and quantity. Assemblies and their constituent parts must not be added together.</p><div class="factory-controls"><select id="part-select" aria-label="Kitchen component"></select><button id="inspect-part">Inspect component</button><button id="parts-csv">Dimensions CSV</button></div><p id="part-size" role="status">Component register loading...</p><p id="factory-checks" role="status">Checks pending</p><div class="table-scroll"><table><thead><tr><th>ID / module / component</th><th>Type / quantity</th><th>Model W x H x D</th><th>Panel L x B x T</th><th>Finish / release</th></tr></thead><tbody id="part-rows"></tbody></table></div><h3>Factory Release Requirements</h3><p>Panel L x B x T sorts the model dimensions; it is not grain direction or an approved raw blank. Solid cabinet-body blocks are labelled envelopes and must be developed into actual carcass panels. Metal sides, roller parts, glass, pull-downs and appliances are reference envelopes, not fabrication instructions.</p><p>Approve exact hardware SKUs, drawer-bottom grooves, runner drilling, joints, exposed-edge bands, laminate codes and balancing, pressing allowances, glass rebates and safety specifications. Countertop dimensions exclude approved sink/hob cutouts. Oven ventilation, refrigerator clearances and the provisional P2 mechanism remain on hold. Furniture geometry and layout are unchanged by this register.</p></section>
+<link rel="stylesheet" href="model-editor.css">
+<script src="model-editor.js"></script>
 <script type="module">
 const loading = document.getElementById('load');
 try {
@@ -122,6 +124,11 @@ function carcass(parent,runStart,width,wet=false,id='BASE-'+runStart){const cont
 function bank(parent,runStart,width,id,wet=false){carcass(parent,runStart,width,wet,id);const direction=wet?1:-1,faceX=wet?680:1950;let bottom=150;const pattern=drawerPatterns[id];pattern.fronts.forEach((height,index)=>{const drawer=new THREE.Group();drawer.userData={module:id,partId:id+'-D'+(index+1)};parent.add(drawer);box(drawer,20,height-4,width-4,faceX,bottom+height/2,runStart+width/2,ivory,true);const drawerCenter=faceX-direction*310;box(drawer,600,12,width-90,drawerCenter,bottom+18,runStart+width/2,side);for(const sideZ of [runStart+39,runStart+width-39])box(drawer,600,pattern.metal[index],12,drawerCenter,bottom+24+pattern.metal[index]/2,sideZ,steel);box(drawer,12,10,width-80,faceX+direction*14,bottom+height-24,runStart+width/2,dark);drawer.children.forEach((mesh,partIndex)=>{mesh.name=['Drawer front','Drawer bottom','Metal drawer side','Metal drawer side','Drawer grip'][partIndex];mesh.userData.partId=drawer.userData.partId+'-P'+(partIndex+1);});moveParts.push({group:drawer,direction,travel:600,id,metalHeight:pattern.metal[index]});bottom+=height;});text(parent,id+' / '+width,[wet?755:1875,610,runStart+width/2],58);selectable.push({id,start:runStart,width,side:wet?'wet':'dry',depth:650,runner:600});}
 bank(groups.dry,875,750,'T2');bank(groups.dry,1625,750,'T3');bank(groups.wet,25,700,'T4',true);
 bank(groups.dry,2375,550,'T5');bank(groups.dry,2925,550,'T6');
+for(const id of ['T2','T3','T4','T5','T6']){
+ const root=id==='T4'?groups.wet:groups.dry,assembly=new THREE.Group();assembly.name=id+' complete tandem bank';assembly.userData={module:id,editorWidthAxis:'z'};
+ for(const child of [...root.children])if(child.userData.module===id)assembly.add(child);
+ root.add(assembly);
+}
 box(groups.dry,650,770,50,2285,535,3500,side);
 box(groups.dry,700,30,50,2280,935,3500,stone);
 const ovenBay={start:125,width:750,top:750}, fridgeBay={start:2585,end:3245,depth:750}, crockeryBay={start:3255,end:3505,depth:800};
@@ -239,6 +246,7 @@ const componentRecords=[],partGroups=new Map(),partSequences=new Map();
 const numberText=value=>Number(value.toFixed(1)).toString();
 const finishNames=new Map([[terracotta,'Warm terracotta (#C87D65) / laminate code HOLD'],[beige,'Warm beige (#DFCBB5) / laminate code HOLD'],[side,'Warm walnut carcass (#9E7B60) / substrate HOLD'],[stone,'Sage green marble (#A8BDAE) / cutouts HOLD'],[steel,'Supplier metal hardware'],[glass,'Glazing / safety and rebates HOLD'],[dark,'Metal / plinth finish HOLD']]);
 function registerPart(id,module,name,source,axis='z',kind='MODEL PANEL'){
+ source.name=source.name||module+' / '+name;
  const snapshot=source.clone(true);snapshot.position.set(0,0,0);
  const annotations=[];snapshot.traverse(child=>{if(child.isSprite)annotations.push(child);});for(const annotation of annotations)annotation.removeFromParent();snapshot.updateMatrixWorld(true);
  const size=new THREE.Box3().setFromObject(snapshot).getSize(new THREE.Vector3());
@@ -246,7 +254,7 @@ function registerPart(id,module,name,source,axis='z',kind='MODEL PANEL'){
  const finish=source===crockery?'250 mm carcass + 4 mm frame projection / HOLD':finishNames.get(source.material)||'Assembly / supplier specification HOLD';
  const key=[module,name,kind,finish,...dims.map(numberText)].join('|');
  let record=partGroups.get(key);
- if(!record){record={id,ids:[],module,name,axis,kind,dims,finish,snapshot,panel:kind==='MODEL PANEL'?[...dims].sort((first,second)=>second-first).map(numberText).join(' x '):'Not a board blank'};partGroups.set(key,record);componentRecords.push(record);}
+ if(!record){record={id,ids:[],module,name,source,axis,kind,dims,finish,snapshot,panel:kind==='MODEL PANEL'?[...dims].sort((first,second)=>second-first).map(numberText).join(' x '):'Not a board blank'};partGroups.set(key,record);componentRecords.push(record);}
  record.ids.push(id);
 }
 for(const part of moveParts)registerPart(part.group.userData.partId||'B1-ASSEMBLY',part.id,part.id==='B1'?'Bottle pull-out assembly':'Tandem drawer assembly',part.group,'z','ASSEMBLY');
@@ -306,6 +314,10 @@ document.getElementById('factory-checks').textContent=checks.registerPass?'REGIS
 document.getElementById('part-size').textContent=componentRecords.length+' component groups. Supplier mechanisms and solid cabinet bodies are envelopes, not board blanks.';
 window.kitchenModel={checks,layout,hardware,drawerPatterns,measuredHardware,setView,setExpansion,setGroceryDoors,componentRecords,inspectComponent,renderer,scene,meshBounds,modules:{fridge,crockery,tower,hood,...Object.fromEntries(cabinetModules.map(module=>[module.userData.module,module]))},get camera(){return activeCamera;},get expansion(){return expansion;}};
 const requested=new URLSearchParams(location.search);if(requested.has('part')||requested.get('view')==='component')inspectComponent(requested.get('part'));else setView(viewSettings[requested.get('view')]?requested.get('view'):'axon');loading.hidden=true;pixelCheck();
+const sourceExpansion=setExpansion,sourceDoors=setGroceryDoors;
+setExpansion=(...args)=>{if(!window.roomEditor?.locked)sourceExpansion(...args);};
+setGroceryDoors=(...args)=>{if(!window.roomEditor?.locked)sourceDoors(...args);};
+await window.installModelEditor({THREE,scene,renderer,roots:Object.fromEntries(Object.entries(groups).filter(([name])=>!['dimensions','labels','section','component'].includes(name))),records:componentRecords,getCamera:()=>activeCamera,getControls:()=>controls,prepare:()=>{if(currentView==='component')setView('axon');}});
 renderer.setAnimationLoop(()=>{const target=document.getElementById('drawers').checked?1:0;setExpansion(expansion+(target-expansion)*.09);controls.update();renderer.render(scene,activeCamera);});
 } catch(error){loading.hidden=false;loading.textContent='3D model could not load. Internet access to cdn.jsdelivr.net and WebGL are required. '+error.message;console.error(error);}
 </script>

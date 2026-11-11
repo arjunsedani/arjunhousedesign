@@ -498,6 +498,7 @@
       syncVisibility();
     }
     function pose(factor = 1) {
+      if(window.roomEditor?.locked)return;
       const blend = (value, target) => THREE.MathUtils.lerp(value, target, factor);
       for (const door of wardrobeDoors) door.pivot.rotation.y = blend(door.pivot.rotation.y, states['wardrobe-doors'] ? door.angle : 0);
       for (const drawerPart of drawers) drawerPart.group.position.z = blend(drawerPart.group.position.z, states.drawers ? drawerPart.travel : 0);
@@ -657,6 +658,7 @@
     if (requestedView === 'component') inspectComponent(query.get('part'));
     else setView([...document.getElementById('view').options].some(option => option.value === requestedView) ? requestedView : 'overview');
     loading.hidden = true; pixelCheck();
+    await window.installModelEditor({THREE,scene,renderer,roots:Object.fromEntries(Object.entries(groups).filter(([name])=>!['dimensions','section','component'].includes(name))),records,getCamera:()=>activeCamera,getControls:()=>controls,prepare:()=>{stopTour();if(currentView==='component')setView('overview');}});
     renderer.setAnimationLoop(time => {
       const delta = Math.min((time - lastTime) / 1000, .1); lastTime = time;
       if (tour) {

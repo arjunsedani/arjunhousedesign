@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Furniture Catalog</title><link rel="stylesheet" href="assets/catalog/manager.css"></head>
+<body>
+<header><div><h1>Furniture Catalog</h1><output id="catalog-count">No catalog loaded</output></div><nav aria-label="Catalog actions"><a href="room-planner.html">Room Workshop</a><button id="reload" title="Reload saved catalog"><i data-lucide="refresh-cw"></i>Reload</button><button id="import" title="Import a catalog JSON file"><i data-lucide="upload"></i>Import JSON</button><button id="export" disabled><i data-lucide="download"></i>Export JSON</button><button id="checks" disabled><i data-lucide="check-check"></i>Check catalog</button></nav></header>
+<output id="status" role="status">Loading catalog...</output>
+<main>
+<aside><div class="list-tools"><label>Search<input id="search" type="search" placeholder="Name, key or category"></label><label>Category<select id="category"><option value="all">All categories</option></select></label><label class="toggle"><input id="archived" type="checkbox">Include archived</label><button id="new" disabled><i data-lucide="plus"></i>New item</button></div><div id="items" aria-label="Catalog items"></div></aside>
+<section class="editor"><div class="section-heading"><h2 id="editor-title">Item details</h2><div class="actions"><button id="duplicate" disabled title="Duplicate as a new catalog item"><i data-lucide="copy-plus"></i>Duplicate</button><button id="archive" disabled><i data-lucide="archive"></i>Archive</button></div></div>
+<form id="item-form" hidden>
+<fieldset><legend>Identity</legend><div class="fields"><label>Catalog key<input name="key" pattern="[a-z0-9][a-z0-9\-]{0,79}" maxlength="80" required></label><label>Name<input name="name" maxlength="150" required></label><label>Category<input name="category" list="categories" maxlength="150" required><datalist id="categories"></datalist></label><label>Geometry<select name="kind"></select></label><label>Finish<input name="color" type="color"></label></div></fieldset>
+<fieldset><legend>Dimensions / mm</legend><div class="fields" id="dimension-fields"></div></fieldset>
+<fieldset id="construction"><legend>Cabinet construction</legend><div class="fields" id="construction-fields"></div><label class="toggle"><input name="openFront" type="checkbox">Open-front carcass</label><label class="toggle"><input name="tandem" type="checkbox">Metal tandems for count-based drawers</label></fieldset>
+<fieldset id="stack-section"><legend>Drawer stack / bottom to top</legend><label class="toggle"><input id="custom-stack" type="checkbox">Custom drawer combination</label><div id="stack-editor" hidden><div id="stack-rows"></div><button id="add-row" type="button"><i data-lucide="plus"></i>Add drawer</button><output id="stack-fit"></output></div></fieldset>
+<details><summary>Additional part settings</summary><div class="fields" id="extra-fields"></div><label class="toggle"><input name="glass" type="checkbox">Glass</label><label class="toggle"><input name="boxOnly" type="checkbox">Open-top drawer box</label></details>
+<div class="form-actions"><button type="submit"><i data-lucide="save"></i>Save item</button><button id="revert" type="button">Discard edits</button></div>
+</form></section>
+<section class="preview"><h2>Front Envelope</h2><canvas id="preview" width="720" height="600" aria-label="Furniture dimensions and drawer stack elevation"></canvas><output id="dimensions"></output><h3>Catalog Record</h3><pre id="record">{}</pre><output id="test-results"></output></section>
+</main>
+<dialog id="import-dialog"><form id="import-form"><h2>Import Catalog</h2><label>JSON file<input id="json-file" type="file" accept=".json,application/json"></label><label>Catalog JSON<textarea id="json-text" rows="12" spellcheck="false"></textarea></label><a href="assets/catalog/catalog.json" target="_blank">Bundled catalog.json</a><output id="import-error" role="alert"></output><div class="actions"><button type="submit"><i data-lucide="upload"></i>Import catalog</button><button id="cancel-import" type="button">Cancel</button></div></form></dialog>
+<script defer src="assets/catalog/catalog.js"></script><script defer src="assets/catalog/manager.js"></script>
+</body></html>

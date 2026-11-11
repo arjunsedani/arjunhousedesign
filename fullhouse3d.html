@@ -150,6 +150,8 @@ th{background:#edf3ee;font-weight:normal;color:#355648}
   </div>
 </section>
 
+<link rel="stylesheet" href="model-editor.css">
+<script src="model-editor.js"></script>
 <script type="module">
 const loading = document.getElementById('loading');
 try {
@@ -2081,6 +2083,7 @@ try {
 
   // Smooth Kinematic Animation Loop
   function updateKinematics() {
+    if(window.roomEditor?.locked)return;
     // Living
     livDbDoorPivot.rotation.y = -kinematics.livDbGlass * Math.PI * 0.52;
     livTallGlassDoorPivot.rotation.y = -kinematics.livDbGlass * Math.PI * 0.55;
@@ -2325,6 +2328,8 @@ try {
   switchRoom('apartment');
   loading.hidden = true;
   document.getElementById('render-status').textContent = `WebGL Active / ${viewport.clientWidth} x ${viewport.clientHeight} px`;
+
+  await window.installModelEditor({THREE,scene,renderer,roots:Object.fromEntries(Object.entries(groups).filter(([name])=>!['dimensions','component'].includes(name))),records:Object.values(roomComponentRegisters).flat(),getCamera:()=>activeCamera,getControls:()=>controls,prepare:()=>{touring=false;controls.enabled=true;if(groups.component.visible)switchRoom(currentRoom);}});
 
   // Render Loop
   renderer.setAnimationLoop(time => {

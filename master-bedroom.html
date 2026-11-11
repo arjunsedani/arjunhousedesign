@@ -73,6 +73,8 @@
 <section class="doc" id="factory"><h2>Component Dimensions / Factory Review</h2><p><strong>All sizes in mm. MODEL DIMENSIONS ONLY / NOT RELEASED FOR CUTTING.</strong> Width, height and depth are shown for every registered drawer assembly, front, door, dresser panel and bed carcass panel. Panel L x B x T sorts the three model dimensions largest to smallest; it is not a grain direction or an approved raw blank. Quantities for assemblies and their constituent panels must not be added together.</p><div class="toolbar print-hide"><label for="part-select">Component</label><select id="part-select" style="max-width:100%;min-width:0"></select><button id="inspect-part" title="Inspect component dimensions"><i data-lucide="box"></i>Inspect</button><button id="parts-csv" title="Export model dimensions CSV"><i data-lucide="download"></i>Dimensions CSV</button></div><p id="part-size" role="status"></p><div class="table-wrap"><table><thead><tr><th>Mark / component</th><th>Qty</th><th>W x H x D</th><th>Panel L x B x T</th><th>Finish / release</th></tr></thead><tbody id="part-rows"></tbody></table></div><h3>Edging and Laminate Pressing</h3><div class="table-wrap"><table><thead><tr><th>Surface</th><th>Proposed direction</th><th>Factory release requirement</th></tr></thead><tbody>
 <tr><td>Wardrobe / dresser fronts</td><td>W1/W4 matte sage, W2/W3 matte warm ivory; M1 dresser carcass, back-storage &amp; drawer front in <strong>Light Pink Merino matte laminate (`#E6C0C4`)</strong> with <strong>sleek long brushed copper handles (`#C4724E`)</strong>; N1 bedside in dark walnut.</td><td>Flat wardrobe and dresser faces without routed grooves. Confirm Merino Light Pink matte laminate code, matching 1 mm PVC edge band, substrate, finished thickness, and copper handle drilling centres against physical samples.</td></tr>
 <tr><td>Carcass / shelves / drawer boxes</td><td>Approved internal liner; Light Pink Merino exposed dresser panels; dark walnut bedside and bed trim surfaces</td><td>Mark every exposed edge individually; seal hidden cut edges as specified. Bottom grooves, rebates, screw fixings and runner notches require shop drawings.</td></tr><tr><td>4-in Bed Rest &amp; 2-to-4 Ply Arched Niche Cladding</td><td>4 modular 18 mm BWR/FR plywood front panels (`N1-PNL1`, `H1-PNL2..4`) + 18 mm backing ply (`H1-BACKUP`) pressed with 1.0 mm Fire-Retardant Matte Stucco/Stone Laminate (`#d8cfc2`); 3 mm shadow reveals eliminate PU paint</td><td>Overall depth strictly 101.6 mm (4 in = 18 back + 65.6 batten cavity + 18 front; 83.6 mm clear niche depth). CNC arch cutouts (`4x 200x300` bedside niches, `3x equal 320x480` bed-rest niches), Ø25 mm 1W mini-LED holes, 10x8 mm rear wire grooves, and 6 mm calcium-silicate/brass candle trays (`192x6x76` &amp; `312x6x76`) per schedule above.</td></tr><tr><td>Raw cutting / pressing</td><td>On hold</td><td>Finished length minus the applicable two edge additions gives raw length only after joint allowances are resolved. Finished thickness must include selected face/back laminates and adhesive build-up.</td></tr><tr><td>Glass / mirror / metal frames</td><td>Tall rectangular mirror (`628.4 x 1740`, R=48 ends) and tinted-glass door (`214 x 1776`, R=36 ends) in brushed copper perimeter frames with 650 mm sleek copper handles</td><td>Frame rebates, glazing bite, glass thickness, edge polishing, safety specification and hinge cutouts are not defined by the visible envelope.</td></tr></tbody></table></div></section>
+<link rel="stylesheet" href="model-editor.css">
+<script src="model-editor.js"></script>
 <script type="module">
 const loading=document.getElementById('loading');
 try{
@@ -362,6 +364,7 @@ const nb3={id:'NB-3',z:3017.5,y:1620,w:320,h:480};
 buildCncCladdingPanel('H1-PNL4','Right bed-rest CNC arch face panel (320x480 cutout, Sheet 2B)',2654,3381.2,1420,wardrobeHeight,[nb3]);
 createArchedNiche(groups.headboard,nb3.id,nb3.z,nb3.y,nb3.w,nb3.h);
 
+const headSpandrels=[];
 // Lower side spandrel panels filling around the R=520 stadium-arch curve (Y = 900..1420 at Z 1200..1720 and Z 2861.2..3381.2)
 for(const sideSign of [-1,1]){
  const spShape=new THREE.Shape();
@@ -380,6 +383,7 @@ for(const sideSign of [-1,1]){
  spMesh.rotation.y=-Math.PI/2;
  spMesh.position.set(4132,0,bedCenterZ);
  groups.headboard.add(spMesh);
+ headSpandrels.push(spMesh);
 }
 
 // 3 mm dark-bronze/walnut shadow-line reveal strips at modular panel joints (Z = 1200, 1927, 2654)
@@ -676,6 +680,20 @@ if(requested.has('part')||requested.get('view')==='component')inspectComponent(r
 if(requested.has('stop')){touring=true;setTourView(Math.max(0,Math.min(tourStops.length-1,Number(requested.get('stop'))||0)));stopTour();controls.object=camera;controls.target.set(...tourStops[tourIndex].target);}
 if(requested.get('tour')==='play')startTour();
 loading.hidden=true;pixelCheck();
+const sourceSetStates=setStates;
+setStates=(...args)=>{if(!window.roomEditor?.locked)sourceSetStates(...args);};
+for(const [mesh,role]of [[walnutArchFrame,'frame'],[halo,'halo'],[roundedHeadboard,'cushion'],...headSpandrels.map((mesh,index)=>[mesh,'spandrel-'+index])])mesh.userData.headRestRole=role;
+function setHeadRestRadius(radius,target=groups.headboard){
+ const members=new Map();target.traverse(mesh=>{if(mesh.userData.headRestRole)members.set(mesh.userData.headRestRole,mesh);});
+ const replace=(role,shape,depth)=>{const mesh=members.get(role);if(!mesh)return;mesh.geometry.dispose();mesh.geometry=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:48});};
+ const outer=makeStadiumArchShape(headHalfW,350,headTopY,radius);
+ outer.holes.push(makeStadiumArchShape(headHalfW-45.6,350,headTopY-45,radius-45));replace('frame',outer,95.6);
+ const haloShape=makeStadiumArchShape(headHalfW+10,355,headTopY+10,radius+10);
+ haloShape.holes.push(makeStadiumArchShape(headHalfW-4,355,headTopY-4,radius-4));replace('halo',haloShape,18);
+ replace('cushion',makeStadiumArchShape(headHalfW-45.6,350,headTopY-45,radius-45),100);
+ headSpandrels.forEach((mesh,index)=>{const shape=new THREE.Shape(),base=headTopY-radius;if(index===0){shape.moveTo(-headHalfW,base);shape.lineTo(-headHalfW,headTopY);shape.lineTo(-headHalfW+radius,headTopY);shape.absarc(-headHalfW+radius,base,radius,Math.PI/2,Math.PI,false);}else{shape.moveTo(headHalfW-radius,headTopY);shape.lineTo(headHalfW,headTopY);shape.lineTo(headHalfW,base);shape.absarc(headHalfW-radius,base,radius,0,Math.PI/2,false);}replace('spandrel-'+index,shape,83.6);});
+}
+await window.installModelEditor({THREE,scene,renderer,roots:Object.fromEntries(Object.entries(groups).filter(([name])=>!['labels','dimensions','section','cabinet','component'].includes(name))),records:componentRecords,getCamera:()=>activeCamera,getControls:()=>controls,prepare:()=>{stopTour();if(currentView==='component')setView('overview');},curves:[{object:groups.headboard,value:520,min:60,max:1000,apply:setHeadRestRadius}]});
 renderer.setAnimationLoop(time=>{const delta=Math.min((time-lastTime)/1000,.1);lastTime=time;setStates();if(touring){tourTime+=delta;const first=tourStops[tourIndex],second=tourStops[(tourIndex+1)%tourStops.length];const fraction=Math.min(tourTime/6,1),smooth=fraction*fraction*(3-2*fraction);camera.position.lerpVectors(new THREE.Vector3(...first.position),new THREE.Vector3(...second.position),smooth);camera.lookAt(new THREE.Vector3(...first.target).lerp(new THREE.Vector3(...second.target),smooth));if(fraction>=1)setTourView(tourIndex+1);}else controls.update();renderer.render(scene,activeCamera);});
 }catch(error){loading.hidden=false;loading.textContent='The 3D room could not load. Internet access to cdn.jsdelivr.net and WebGL are required. '+error.message;console.error(error);}
 </script>
