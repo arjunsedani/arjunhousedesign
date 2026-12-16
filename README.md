@@ -13,11 +13,11 @@ Interactive 3D WebGL digital twin, architectural coordination model, and millwor
 |---|---|---|---|
 | **All Rooms Portal** | [`index.html`](index.html) | Whole 3BHK | Central hub with specs schedule & room cards |
 | **Room Workshop** | [room-planner.html](room-planner.html) | Editable millimetre geometry | Draw rooms and walls, place doors/windows, resize modules, edit cabinet internals, review fit and save projects |
-| **Living & Dining Hall** | [`living-dining.html`](living-dining.html) | 8,975 x 3,300 mm | Curved PU TV capsule (360° halo), fluted glass vitrine, sofa-cum-bed, 600 mm mandir, quartz dining |
-| **Parallel Kitchen** | [`kitchen-design.html`](kitchen-design.html) | 2,630 x 3,525 mm | 1,230 mm aisle, 15 tandem drawers, Bosch oven tower, A1 shutter, P1/P2 rear elevators |
-| **Master Bedroom** | [`master-bedroom.html`](master-bedroom.html) | 4,150 x 4,350 mm | 4-in cushioned stadium bed rest, 7 arched niches, 2,600 mm Pink Merino dresser, 4-bay wardrobe |
-| **Bedroom 1 (Kids)** | [`bedroom-1.html`](bedroom-1.html) | 3,630 x 3,560 mm | Murphy fold-away wall bed, window daybed with drawers, 780 mm study desk |
-| **Bedroom 2 (Guest)** | [`bedroom-2.html`](bedroom-2.html) | 3,300 x 3,560 mm | 7-ft (2,133.6 mm) wardrobe with entrance-facing used-clothes cabinet, queen storage bed |
+| **Living & Dining Hall** | [`living-dining.html`](living-dining.html) | 8,975 x 3,300 x 2,790 mm | 3,920 mm TV wall (620 DB + 600 Glass at 2,560 H + 2,700 Wave/4x600+300 R190), 590x2,120 Mandir, 10 ft sofa-bed, quartz dining |
+| **Parallel Kitchen** | [`kitchen-design.html`](kitchen-design.html) | 2,630 x 3,500 x 2,790 mm | 900 H counter (120+740+40), 780 O1/A1 tower, 750/575 banks, 1,775 wet run, 2,140..2,780 lofts (200 end margins) |
+| **Master Bedroom** | [`master-bedroom.html`](master-bedroom.html) | 4,150 x 4,350 x 2,770 mm | 2,850x570 wardrobe (7 full doors, no loft), 120 dummy ceiling (2,650 soffit), 6x6.6 ft cot, 900 W dresser (600 knee) |
+| **Bedroom 1 (Kids)** | [`bedroom-1.html`](bedroom-1.html) | 3,630 x 3,560 x 2,810 mm | 2,380 west run (880 ward + 1,500 Murphy, 6 lofts) + 3,550 east wall (875 mirror + 1,800 seat 910 sill + 875 study) |
+| **Bedroom 2 (Guest)** | [`bedroom-2.html`](bedroom-2.html) | 3,300 x 3,560 x 2,810 mm | 2,300 wardrobe (2,220 3-bay + 80 scribe) under 120 dummy ceiling (2,690 soffit), used-clothes pocket, storage bed |
 | **Source CAD Review** | [`source-review.html`](source-review.html) | In-browser PDF | Vector PDF inspection tool with text extraction and zoom |
 
 ---

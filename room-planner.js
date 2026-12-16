@@ -11,7 +11,7 @@ const storageKey = 'kitc-room-workshop-v1';
 let catalogData=await RoomCatalog.load();
 if(!catalogData)throw new Error('Catalog not initialized. Open Catalog Manager, import assets/catalog/catalog.json, then reload this page');
 let catalog=catalogData.items;
-const roomSpecs = {master:['Master bedroom',4150,4350,'#e1e9e1'],bed1:['Bedroom 1',3630,3560,'#e0e9ed'],bed2:['Bedroom 2',3300,3560,'#eee3de'],kitchen:['Kitchen',2630,3525,'#e6e9df'],living:['Living + dining',8975,3300,'#e2e8e5']};
+const roomSpecs = {master:['Master bedroom',4150,4350,'#e1e9e1',2770],bed1:['Bedroom 1',3630,3560,'#e0e9ed',2810],bed2:['Bedroom 2',3300,3560,'#eee3de',2810],kitchen:['Kitchen',2630,3500,'#e6e9df',2790],living:['Living + dining',8975,3300,'#e2e8e5',2790]};
 let project = {version:1,rooms:[],walls:[],openings:[],items:[],library:[]};
 let selected = null, activeRoom = '', view = 'plan', tool = 'select', anchor = null, drag = null, transformMode = 'xyz', selectionPress = null;
 let drawingDraft = null, clipboard = null;
@@ -145,15 +145,15 @@ function loadPreset(key) {
   project={version:1,rooms:[],walls:[],openings:[],items:[],library:project.library};selected=null;drawingDraft=null;
   const placements=key==='home' ? [['master',0,0],['bed1',4650,0],['bed2',8780,0],['living',0,4900],['kitchen',9475,4900]] : key==='blank'?[]:[[key,0,0]];
   placements.forEach(([preset,x,z])=>{
-    const [name,width,depth,color]=roomSpecs[preset], room=makeRoom(name,x,z,width,depth,2794,color);activeRoom=room.id;
+    const [name,width,depth,color,height]=roomSpecs[preset], room=makeRoom(name,x,z,width,depth,height||2790,color);activeRoom=room.id;
     const wall=project.walls.find(entry=>entry.room===room.id);
     project.openings.push({id:uid('D'),kind:'door',name:'Entrance',wall:wall.id,offset:width-1000,w:915,h:2100,sill:0,side:1,hinge:1,exterior:false});
     const add=(moduleKey,px,pz,angle=0)=>{const item=moduleFrom(moduleKey,{x:x+px,z:z+pz,angle,room:room.id});project.items.push(item);if(item.kind==='cabinet')populate(item);return item;};
-    if(preset==='master'){add('master',1574,315);add('bed',2998.4,2290.6,90);add('dresser',width-210,depth-482.2,-90);}
-    if(preset==='bed1'){add('bay',450,315);add('murphy',width-800,depth-235,180);add('desk',width-310,1550,-90);}
-    if(preset==='bed2'){add('seven',1150,depth-315,180);add('double',width-900,1450,0);}
-    if(preset==='kitchen'){add('tandem-bank',345,900,90);add('tandem-bank',345,1700,90);add('sink',width-345,1400,-90);add('fridge',width-410,depth-450,0);add('upper',185,1700,90);}
-    if(preset==='living'){add('sofa',3000,depth-510,180);add('tv',2730,220);add('glass',1230,200);add('mandir',width-435,300);add('dining',6850,1850);for(const offset of [-500,500]){add('chair',6850+offset,1050,180);add('chair',6850+offset,2650,0);}add('chair',5700,1850,90);add('chair',8000,1850,-90);}
+    if(preset==='master'){add('master',1475,295);add('bed',3025,2215,90);add('dresser',width-210,depth-475,-90);}
+    if(preset==='bed1'){add('bay',505,315);add('murphy',width-800,depth-235,180);add('desk',width-285,3112.5,-90);}
+    if(preset==='bed2'){add('seven',1190,depth-315,180);add('double',width-900,1450,0);}
+    if(preset==='kitchen'){add('tandem-bank',345,1175,90);add('tandem-bank',345,1925,90);add('sink',width-345,1375,-90);add('fridge',width-410,depth-450,0);add('upper',185,1700,90);}
+    if(preset==='living'){add('sofa',3000,depth-510,180);add('tv',2600,220);add('glass',1100,200);add('mandir',width-305,300);add('dining',6850,1850);for(const offset of [-500,500]){add('chair',6850+offset,1050,180);add('chair',6850+offset,2650,0);}add('chair',5700,1850,90);add('chair',8000,1850,-90);}
   });
   activeRoom=project.rooms[0]?.id||'';changed('Layout study loaded / room dimensions from reference models');frame(true);
 }
