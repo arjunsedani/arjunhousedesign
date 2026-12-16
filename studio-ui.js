@@ -82,11 +82,12 @@ vec3 StudioInteriorToneMapping(vec3 light) {
           await new Promise((res,rej)=>{const s=document.createElement('script');s.src='cutlist-data.js';s.onload=res;s.onerror=rej;document.head.append(s);});
         }
         const plan=window.CutoutEngine.computeProjectCutPlan({boardThick:19,ebThick:1,sheetMode:'mixed',scope:cutRoom==='all'?'pooled':'per-room',room:cutRoom});
-        const p19=plan.packs['19mm'],p12=plan.packs['12mm'],p8=plan.packs['8mm'];
+        const p19=plan.packs['19mm'],pH=plan.packs['HDHMR'],p12=plan.packs['12mm'],p8=plan.packs['8mm'];
         cutBody.innerHTML=`
           <div style="background:#f3f8f4;border:1px solid #c4d5c8;border-radius:4px;padding:9px 11px;margin-bottom:10px;font:11px/1.6 Verdana,sans-serif">
-            <strong>Green Gold BWP Requirement (${cutRoom==='all'?'Full Apartment':plan.ROOM_META[cutRoom].name}):</strong><br>
+            <strong>Green Gold BWP &amp; HDHMR Requirement (${cutRoom==='all'?'Full Apartment':plan.ROOM_META[cutRoom].name}):</strong><br>
             &bull; <b>19mm BWP:</b> ${p19.totalSheets} sheets (${p19.sheetCount8}x 8x4${p19.sheetCount10?` + ${p19.sheetCount10}x 10x4`:''}, ${p19.wastePct.toFixed(1)}% waste)<br>
+            ${pH.totalSheets?`&bull; <b>HDHMR CNC (TV Back / Bed Rest):</b> ${pH.totalSheets} sheets (8x4)<br>`:''}
             &bull; <b>12mm Drawer Bottom:</b> ${p12.totalSheets} sheets &bull; <b>8mm Back:</b> ${p8.totalSheets} sheets<br>
             &bull; <b>1mm PVC Edge Banding:</b> ${plan.totalEbMetres} m (${plan.totalPieces} labeled pieces)<br>
             <a href="cutlist.html?room=${cutRoom}" style="display:inline-block;margin-top:6px;padding:5px 10px;background:#1f4336;color:#fff;text-decoration:none;border-radius:3px;font-weight:bold">Open Visual Sheet Maps &amp; CSV &rarr;</a>

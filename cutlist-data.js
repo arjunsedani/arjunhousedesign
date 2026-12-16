@@ -136,9 +136,9 @@
     add('living', 'TV-TALL-GLASS (600W)', 'LIV-GLS-TB', 'Tall Display Top & Bottom', 2, `${T}mm`, 600 - T2, 360, 0, 1, `ICW 600 - ${T2} = ${600 - T2}; front -1mm EB`);
     add('living', 'TV-TALL-GLASS (600W)', 'LIV-GLS-BACK', 'Tall Display Walnut Back Panel', 1, `${BACK_T}mm`, 2556, 596, 0, 0, `4mm perimeter inset + LED channel groove`);
 
-    // 1C. TV-WAVE BACK WALL (2700 x 1960 = 3x 900W modules, 19mm base + 19mm CNC front)
-    add('living', 'TV-WAVE-WALL (2700W)', 'LIV-WAVE-BASE', 'Wavy Wall French-Cleat Backing Panels', 3, `${T}mm`, 1960, 900, 0, 0, `3 equal 900mm modules across 2700W`);
-    add('living', 'TV-WAVE-WALL (2700W)', 'LIV-WAVE-CNC', '3D Wavy CNC Front Relief Panels', 3, `${T}mm`, 1960, 900, 2, 2, `3x 900W PU/HDHMR wavy panels; -2mm EB at perimeter`, true);
+    // 1C. TV-WAVE BACK WALL (2700 x 1960 = 3x 900W modules -> CNC HDHMR Cutout)
+    add('living', 'TV-WAVE-WALL (2700W)', 'LIV-WAVE-BASE', 'TV Unit Wavy Wall Sub-Back Panel (HDHMR)', 3, 'HDHMR', 1960, 900, 0, 0, `3 equal 900mm modules across 2700W (HDHMR sub-back)`);
+    add('living', 'TV-WAVE-WALL (2700W)', 'LIV-WAVE-CNC', 'TV Unit 3D Wavy CNC Relief Panel (HDHMR)', 3, 'HDHMR', 1960, 900, 2, 2, `3x 900W CNC wavy carved HDHMR; -2mm EB perimeter`, true);
 
     // 1D. TV-FLOATING CREDENZA (2700W x 380H x 420D) + 4x 600mm Drawers
     add('living', 'TV-FLOATING (2700W)', 'LIV-TV-TOPBOT', 'Floating Credenza Top & Bottom Carcass', 2, `${T}mm`, 2700, 401, 0, 1, `2400 rect + 300 R190 curved right end; 420 - 19 front = 401 D`);
@@ -273,11 +273,12 @@
     add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-CROSS', 'Under-Bed Cross Partition', 1, `${T}mm`, 1892, 290, 0, 0, `Cross stiffening web`);
     add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-DECK', 'Hydraulic Mattress Lifting Deck (Split Pair)', 2, `${T}mm`, 1930, 1025, 2, 2, `Split 2x 1930x1025 for zero-waste 8x4 nesting + strength`);
 
-    // 3C. East Wall 4-In CNC Arch Cladding Panels + N1 Bedside
-    add('master', 'MB-H1/N1 East Wall Arches', 'MB-N1-PNL1', 'Bedside CNC 4-Arch Cladding Panel (NC-1..4)', 1, `${T}mm`, 2200, 250, 2, 2, `CNC 4x 200x300 arches; 4E 1mm EB`, true);
-    add('master', 'MB-H1/N1 East Wall Arches', 'MB-H1-PNL2', 'Left Headboard CNC Arch Cladding Panel', 1, `${T}mm`, 1230, 676, 2, 2, `CNC 320x480 arch NB-1; 4E 1mm EB`, true);
-    add('master', 'MB-H1/N1 East Wall Arches', 'MB-H1-PNL3', 'Center Headboard CNC Arch Cladding Panel', 1, `${T}mm`, 1230, 676, 2, 2, `CNC 320x480 arch NB-2; 4E 1mm EB`, true);
-    add('master', 'MB-H1/N1 East Wall Arches', 'MB-H1-PNL4', 'Right Headboard CNC Arch Cladding Panel', 1, `${T}mm`, 1230, 678, 2, 2, `CNC 320x480 arch NB-3; 4E 1mm EB`, true);
+    // 3C. East Wall 4-In CNC Arch Cladding & Stadium Bed Rest (HDHMR CNC Cutout) + N1 Bedside
+    add('master', 'MB-H1/N1 Bed Rest & Wall Arches (HDHMR)', 'MB-H1-ARCH-FRM', '4-In Stadium-Arch Bed Rest CNC HDHMR Frame', 1, 'HDHMR', 2030, 1070, 2, 2, `2030W x 1070H R=500 CNC stadium arch bed rest frame; HDHMR`, true);
+    add('master', 'MB-H1/N1 Bed Rest & Wall Arches (HDHMR)', 'MB-N1-PNL1', 'Bedside CNC 4-Arch Cladding Panel (NC-1..4)', 1, 'HDHMR', 2200, 250, 2, 2, `CNC 4x 200x300 arches on HDHMR; 4E 1mm EB`, true);
+    add('master', 'MB-H1/N1 Bed Rest & Wall Arches (HDHMR)', 'MB-H1-PNL2', 'Left Bed-Rest CNC Arch Panel (HDHMR)', 1, 'HDHMR', 1230, 676, 2, 2, `CNC 320x480 arch NB-1 on HDHMR; 4E 1mm EB`, true);
+    add('master', 'MB-H1/N1 Bed Rest & Wall Arches (HDHMR)', 'MB-H1-PNL3', 'Center Bed-Rest CNC Arch Panel (HDHMR)', 1, 'HDHMR', 1230, 676, 2, 2, `CNC 320x480 arch NB-2 on HDHMR; 4E 1mm EB`, true);
+    add('master', 'MB-H1/N1 Bed Rest & Wall Arches (HDHMR)', 'MB-H1-PNL4', 'Right Bed-Rest CNC Arch Panel (HDHMR)', 1, 'HDHMR', 1230, 678, 2, 2, `CNC 320x480 arch NB-3 on HDHMR; 4E 1mm EB`, true);
     add('master', 'MB-N1 Bedside (250W)', 'MB-N1-TB', 'Bedside Table Top & Bottom', 2, `${T}mm`, 400, 250, 2, 1, `Floating 400D x 250W`);
     add('master', 'MB-N1 Bedside (250W)', 'MB-N1-SIDE', 'Bedside Table Vertical Sides', 2, `${T}mm`, 400, 202, 0, 1, `240 - ${T2} = 202`);
     add('master', 'MB-N1 Bedside (250W)', 'MB-N1-DRW', 'Bedside Drawer Front (246 x 218)', 1, `${T}mm`, 246, 218, 2, 2, `4mm reveal; 4E 1mm EB`, true);
@@ -647,7 +648,7 @@
     const catalog = roomFilter === 'all' ? catalogAll : catalogAll.filter(c => c.room === roomFilter);
 
     const packs = {};
-    for (const th of [`${T}mm`, `${DRW_BTM_T}mm`, `${BACK_T}mm`]) {
+    for (const th of [`${T}mm`, 'HDHMR', `${DRW_BTM_T}mm`, `${BACK_T}mm`]) {
       if (scope === 'per-room' && roomFilter === 'all') {
         const roomKeys = Object.keys(ROOM_META);
         const combinedSheets = [];
@@ -702,6 +703,7 @@
       const rItems = catalogAll.filter(i => i.room === rk);
       const rEbMm = rItems.reduce((s, i) => s + i.ebLenTotalMm, 0);
       const rPack19 = optimizeSheetsByThickness(rItems, `${T}mm`, options);
+      const rPackHdmr = optimizeSheetsByThickness(rItems, 'HDHMR', options);
       const rPack12 = optimizeSheetsByThickness(rItems, `${DRW_BTM_T}mm`, options);
       const rPack8 = optimizeSheetsByThickness(rItems, `${BACK_T}mm`, options);
       byRoom[rk] = {
@@ -713,6 +715,7 @@
         sheets19_8: rPack19.sheetCount8,
         sheets19_10: rPack19.sheetCount10,
         waste19Pct: r1(rPack19.wastePct),
+        sheetsHdmr: rPackHdmr.totalSheets,
         sheets12: rPack12.totalSheets,
         sheets8: rPack8.totalSheets
       };

@@ -159,14 +159,15 @@ tr.highlight td{background:#fff6df}
 
   <section class="panel-box">
     <div class="panel-head">
-      <h2 id="table-title">Total Element Cutout Schedule (19mm + 12mm + 8mm Green Gold BWP)</h2>
+      <h2 id="table-title">Total Element Cutout Schedule (19mm BWP + HDHMR + 12mm + 8mm)</h2>
       <div style="display:flex;gap:8px;align-items:center;font:11px Verdana,sans-serif">
-        <label>Thickness:
+        <label>Material / Ply:
           <select id="opt-thick-filter" style="padding:5px 8px;border:1px solid #b9c7bd;border-radius:4px">
-            <option value="all" selected>All Thicknesses (19 / 12 / 8 mm)</option>
-            <option value="19mm">19 mm Carcass &amp; Shutters Only</option>
-            <option value="12mm">12 mm Drawer Bottoms Only</option>
-            <option value="8mm">8 mm Back Panels Only</option>
+            <option value="all" selected>All Sheets (19mm BWP / HDHMR / 12 / 8 mm)</option>
+            <option value="19mm">19 mm Green Gold BWP Carcass &amp; Shutters</option>
+            <option value="HDHMR">HDHMR CNC (TV Back Panel &amp; Master Bed Rest)</option>
+            <option value="12mm">12 mm Drawer Bottoms</option>
+            <option value="8mm">8 mm Back Panels</option>
           </select>
         </label>
         <span id="table-count" style="font-weight:bold;color:var(--ink)"></span>
@@ -195,9 +196,10 @@ tr.highlight td{background:#fff6df}
 
   <section class="panel-box">
     <div class="panel-head">
-      <h2 id="maps-title">Zero-Waste Cutting Nesting Maps (Green Gold BWP)</h2>
+      <h2 id="maps-title">Zero-Waste Cutting Nesting Maps (Green Gold BWP &amp; HDHMR)</h2>
       <div class="cl-tabs" id="sheet-thick-tabs" style="margin:0">
         <button type="button" data-thick="19mm" class="active">19 mm BWP Sheets</button>
+        <button type="button" data-thick="HDHMR">HDHMR CNC Sheets</button>
         <button type="button" data-thick="12mm">12 mm Drawer Base</button>
         <button type="button" data-thick="8mm">8 mm Back Panels</button>
       </div>
@@ -272,6 +274,7 @@ tr.highlight td{background:#fff6df}
 
   function renderKPIs(tKey) {
     const pCore = currentPlan.packs[tKey];
+    const pHdmr = currentPlan.packs['HDHMR'];
     const p12 = currentPlan.packs['12mm'];
     const p8 = currentPlan.packs['8mm'];
     const scopeText = state.room === 'all' ? (state.scope === 'pooled' ? 'Whole-House Pooled' : 'Room-by-Room Sum') : ROOM_META[state.room].name;
@@ -282,6 +285,11 @@ tr.highlight td{background:#fff6df}
         <small>Green Gold BWP ${tKey} (${scopeText})</small>
         <strong>${pCore.totalSheets} Sheets</strong>
         <span>${pCore.sheetCount8 ? `${pCore.sheetCount8}&times; 8x4` : ''}${pCore.sheetCount8 && pCore.sheetCount10 ? ' + ' : ''}${pCore.sheetCount10 ? `${pCore.sheetCount10}&times; 10x4 Tall` : ''} &bull; <b>${pCore.wastePct.toFixed(1)}%</b> waste</span>
+      </div>
+      <div class="kpi" style="border-left-color:#6b46c1;background:#faf7ff">
+        <small>HDHMR CNC (TV Back &amp; Master Bed Rest)</small>
+        <strong>${pHdmr.totalSheets} Sheets</strong>
+        <span>8x4 (2440&times;1220) HDHMR &bull; <b>${pHdmr.wastePct.toFixed(1)}%</b> waste</span>
       </div>
       <div class="kpi">
         <small>Green Gold BWP 12mm (Drawer Bottoms)</small>
@@ -312,7 +320,7 @@ tr.highlight td{background:#fff6df}
         <div class="rc-stats">
           <span><b>${r.sheets19}</b> &times; ${state.boardThick}mm ply</span>
           <span><b>${r.piecesCount}</b> cutouts</span>
-          <span><b>${r.sheets12}</b>&times;12mm &bull; <b>${r.sheets8}</b>&times;8mm</span>
+          <span><b>${r.sheetsHdmr}</b>&times;HDHMR &bull; <b>${r.sheets12}</b>&times;12m &bull; <b>${r.sheets8}</b>&times;8m</span>
           <span>EB: <b>${r.ebMetres}m</b> (${r.waste19Pct}% w)</span>
         </div>
       </div>
@@ -394,7 +402,7 @@ tr.highlight td{background:#fff6df}
     }
 
     document.getElementById('maps-summary').textContent =
-      `${pack.allSheets.length} total ${state.mapThick} Green Gold BWP sheets (${pack.sheetCount8} × 8x4 + ${pack.sheetCount10} × 10x4) • Overall waste ${pack.wastePct.toFixed(1)}% (${(100 - pack.wastePct).toFixed(1)}% ply utilized). Click any cutout piece to highlight its row in the schedule.`;
+      `${pack.allSheets.length} total ${state.mapThick} sheets (${pack.sheetCount8} × 8x4 + ${pack.sheetCount10} × 10x4) • Overall waste ${pack.wastePct.toFixed(1)}% (${(100 - pack.wastePct).toFixed(1)}% utilized). Click any cutout piece to highlight its row in the schedule.`;
 
     grid.innerHTML = pack.allSheets.map(sh => {
       const pctUsed = ((sh.usedArea / (sh.width * sh.height)) * 100).toFixed(1);
@@ -491,10 +499,11 @@ tr.highlight td{background:#fff6df}
 
   document.getElementById('btn-copy-order').addEventListener('click', async () => {
     const tKey = `${state.boardThick}mm`;
-    const pC = currentPlan.packs[tKey], p12 = currentPlan.packs['12mm'], p8 = currentPlan.packs['8mm'];
+    const pC = currentPlan.packs[tKey], pH = currentPlan.packs['HDHMR'], p12 = currentPlan.packs['12mm'], p8 = currentPlan.packs['8mm'];
     const lines = [
-      `UNIT 6_3BHK — GREEN GOLD BWP PLYWOOD ORDER (${state.room === 'all' ? 'FULL HOUSE POOLED' : ROOM_META[state.room].name.toUpperCase()})`,
+      `UNIT 6_3BHK — GREEN GOLD BWP & HDHMR ORDER (${state.room === 'all' ? 'FULL HOUSE POOLED' : ROOM_META[state.room].name.toUpperCase()})`,
       `• ${tKey} Green Gold BWP: ${pC.totalSheets} sheets (${pC.sheetCount8}x 8x4 + ${pC.sheetCount10}x 10x4 Tall) — ${pC.wastePct.toFixed(1)}% waste`,
+      `• HDHMR 18/19mm CNC (TV Back & Master Bed Rest): ${pH.totalSheets} sheets (8x4)`,
       `• 12mm Green Gold BWP (Drawer Bottoms): ${p12.totalSheets} sheets (8x4)`,
       `• 8mm Green Gold BWP (Back Panels): ${p8.totalSheets} sheets (${p8.sheetCount8}x 8x4${p8.sheetCount10 ? ` + ${p8.sheetCount10}x 10x4` : ''})`,
       `• ${state.ebThick}mm x 22mm PVC Edge Banding: ${currentPlan.totalEbMetres} m (~${Math.ceil(currentPlan.totalEbMetres * 1.1 / 50)} rolls @ 50m)`
@@ -502,7 +511,7 @@ tr.highlight td{background:#fff6df}
     if (state.room === 'all') {
       lines.push('', 'ROOM-WISE BREAKDOWN:');
       for (const r of Object.values(currentPlan.byRoom)) {
-        lines.push(`- ${r.meta.name}: ${r.sheets19}x${tKey} (${r.sheets19_8}x8x4 + ${r.sheets19_10}x10x4), ${r.sheets12}x12mm, ${r.sheets8}x8mm, ${r.ebMetres}m EB (${r.piecesCount} pcs)`);
+        lines.push(`- ${r.meta.name}: ${r.sheets19}x${tKey} (${r.sheets19_8}x8x4 + ${r.sheets19_10}x10x4), ${r.sheetsHdmr}xHDHMR, ${r.sheets12}x12mm, ${r.sheets8}x8mm, ${r.ebMetres}m EB (${r.piecesCount} pcs)`);
       }
     }
     try {
