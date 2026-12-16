@@ -13,12 +13,12 @@ vec3 StudioInteriorToneMapping(vec3 light) {
 `;
     renderer.toneMapping=THREE.CustomToneMapping;
   };
-  const pages=[['index.html','Overview'],['room-planner.html','Layout planner'],['catalog.html','Furniture catalog'],['fullhouse3d.html','Full house'],['master-bedroom.html','Master bedroom'],['bedroom-1.html','Bedroom 1'],['bedroom-2.html','Bedroom 2'],['kitchen-design.html','Kitchen'],['living-dining.html','Living & dining'],['source-review.html','Source review']];
+  const pages=[['index.html','Overview'],['room-planner.html','Layout planner'],['catalog.html','Furniture catalog'],['cutlist.html','19mm Ply Cutout'],['fullhouse3d.html','Full house'],['master-bedroom.html','Master bedroom'],['bedroom-1.html','Bedroom 1'],['bedroom-2.html','Bedroom 2'],['kitchen-design.html','Kitchen'],['living-dining.html','Living & dining'],['source-review.html','Source review']];
   const filename=location.pathname.split('/').pop()||'index.html',current=pages.find(([path])=>path===filename),panels=new Map();
   if(filename==='index.html')document.body.classList.add('studio-overview');
   if(filename==='source-review.html')document.body.classList.add('studio-source');
   const navigation=document.createElement('nav');navigation.id='studio-nav';navigation.setAttribute('aria-label','Application');
-  navigation.innerHTML='<a class="studio-brand" href="index.html">Sarang House</a><span id="studio-current"></span><a class="studio-primary" href="room-planner.html">Planner</a><a class="studio-primary" href="catalog.html">Catalog</a><button type="button" class="studio-pages-button" popovertarget="studio-pages" aria-label="All pages" title="All pages"><i data-lucide="menu"></i><span>Pages</span></button>';
+  navigation.innerHTML='<a class="studio-brand" href="index.html">Sarang House</a><span id="studio-current"></span><a class="studio-primary" href="room-planner.html">Planner</a><a class="studio-primary" href="catalog.html">Catalog</a><a class="studio-primary" href="cutlist.html">Cutouts</a><button type="button" class="studio-pages-button" popovertarget="studio-pages" aria-label="All pages" title="All pages"><i data-lucide="menu"></i><span>Pages</span></button>';
   navigation.querySelector('#studio-current').textContent=current?.[1]||'House design';
   const pageMenu=document.createElement('section');pageMenu.id='studio-pages';pageMenu.className='studio-panel studio-page-menu';pageMenu.setAttribute('popover','auto');pageMenu.setAttribute('aria-label','All pages');
   pageMenu.innerHTML='<div class="studio-panel-heading"><h2>Pages</h2><button type="button" popovertarget="studio-pages" popovertargetaction="hide" aria-label="Close Pages" title="Close Pages"><i data-lucide="x"></i></button></div>';
@@ -69,6 +69,36 @@ vec3 StudioInteriorToneMapping(vec3 light) {
     const aside=stage.parentElement.querySelector(':scope > aside');
     if(aside){const controls=panel('room','Room','sliders-horizontal'),states=aside.querySelector('#aside-controls')||[...aside.querySelectorAll('section')].find(section=>section.querySelector('input,select'));if(states)aside.prepend(states);controls.append(aside);for(const section of aside.querySelectorAll(':scope > section'))if(section!==states&&!section.querySelector('input,select,button'))group(section,section.querySelector('h2,h3')?.textContent||'Model details');}
     const inspector=panel('inspect','Inspect & edit','mouse-pointer-2'),loading=document.createElement('p');loading.className='studio-editor-loading';loading.textContent='Loading model editor...';inspector.append(loading);
+    const roomCutMap={'living-dining.html':'living','kitchen-design.html':'kitchen','master-bedroom.html':'master','bedroom-1.html':'bedroom1','bedroom-2.html':'bedroom2','fullhouse3d.html':'all'};
+    if(roomCutMap[filename]){
+      const cutRoom=roomCutMap[filename],cutPanel=panel('cutouts','Ply Cutouts','scissors');
+      const cutBody=document.createElement('div');cutBody.className='studio-cutout-body';cutBody.innerHTML='<p style="font:11px Verdana,sans-serif;color:#556b60">Open panel to calculate Green Gold BWP 19mm ply cutouts &amp; 1mm edge banding...</p>';
+      cutPanel.append(cutBody);
+      let loadedCut=false;
+      cutPanel.addEventListener('toggle',async e=>{
+        if(e.newState!=='open'||loadedCut)return;
+        loadedCut=true;
+        if(!window.CutoutEngine){
+          await new Promise((res,rej)=>{const s=document.createElement('script');s.src='cutlist-data.js';s.onload=res;s.onerror=rej;document.head.append(s);});
+        }
+        const plan=window.CutoutEngine.computeProjectCutPlan({boardThick:19,ebThick:1,sheetMode:'mixed',scope:cutRoom==='all'?'pooled':'per-room',room:cutRoom});
+        const p19=plan.packs['19mm'],p12=plan.packs['12mm'],p8=plan.packs['8mm'];
+        cutBody.innerHTML=`
+          <div style="background:#f3f8f4;border:1px solid #c4d5c8;border-radius:4px;padding:9px 11px;margin-bottom:10px;font:11px/1.6 Verdana,sans-serif">
+            <strong>Green Gold BWP Requirement (${cutRoom==='all'?'Full Apartment':plan.ROOM_META[cutRoom].name}):</strong><br>
+            &bull; <b>19mm BWP:</b> ${p19.totalSheets} sheets (${p19.sheetCount8}x 8x4${p19.sheetCount10?` + ${p19.sheetCount10}x 10x4`:''}, ${p19.wastePct.toFixed(1)}% waste)<br>
+            &bull; <b>12mm Drawer Bottom:</b> ${p12.totalSheets} sheets &bull; <b>8mm Back:</b> ${p8.totalSheets} sheets<br>
+            &bull; <b>1mm PVC Edge Banding:</b> ${plan.totalEbMetres} m (${plan.totalPieces} labeled pieces)<br>
+            <a href="cutlist.html?room=${cutRoom}" style="display:inline-block;margin-top:6px;padding:5px 10px;background:#1f4336;color:#fff;text-decoration:none;border-radius:3px;font-weight:bold">Open Visual Sheet Maps &amp; CSV &rarr;</a>
+          </div>
+          <div style="max-height:48vh;overflow:auto;border:1px solid #d8e1da;border-radius:4px">
+            <table style="width:100%;border-collapse:collapse;font:10.5px/1.45 Verdana,sans-serif">
+              <thead><tr style="background:#edf3ee;position:sticky;top:0"><th style="padding:5px;text-align:left">Label / Element</th><th style="padding:5px">Qty</th><th style="padding:5px">Ply</th><th style="padding:5px">Cutout (mm)</th></tr></thead>
+              <tbody>${plan.catalog.map(i=>`<tr style="border-bottom:1px solid #e9eeea"><td style="padding:5px"><code style="font:bold 10px monospace;color:#1b4335">${i.label}</code><br>${i.name}<br><small style="color:#586d63">${i.ebCode} &bull; ${i.gapNote}</small></td><td style="padding:5px;text-align:center"><b>${i.qty}</b></td><td style="padding:5px">${i.thick}</td><td style="padding:5px;white-space:nowrap"><b>${i.cutL}&times;${i.cutW}</b></td></tr>`).join('')}</tbody>
+            </table>
+          </div>`;
+      });
+    }
     const docs=document.getElementById('factory');if(docs){const link=document.createElement('a');link.href='#factory';link.textContent='Component register';link.className='studio-register';actions.append(link);}
   }
   function prepareEditor(){
