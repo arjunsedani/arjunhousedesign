@@ -49,6 +49,8 @@ th{background:#edf3ee;font-weight:normal;color:#355648}
 @media print{header{padding:0}.toolbar,aside,.stage-footer,.factory-controls,.factory-link{display:none}.workspace{display:block}#viewport{height:150mm}.doc{padding:0;border:0}table{min-width:0}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="studio-ui.css">
+<script defer src="studio-ui.js"></script>
 </head>
 <body>
 <header>
@@ -169,12 +171,13 @@ try {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  setInteriorToneMapping(THREE,renderer);
+  renderer.toneMappingExposure = 1;
   viewport.prepend(renderer.domElement);
 
   const envGen = new THREE.PMREMGenerator(renderer);
   scene.environment = envGen.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = .52;
   envGen.dispose();
 
   const camera = new THREE.PerspectiveCamera(48, 1, 10, 50000);
@@ -1649,8 +1652,8 @@ try {
   // ============================================================================
   // 9. LIGHTING & ENVIRONMENT
   // ============================================================================
-  scene.add(new THREE.HemisphereLight('#fff8ea', '#6a7d71', 1.85));
-  const sunLight = new THREE.DirectionalLight('#ffeed0', 2.3);
+  scene.add(new THREE.HemisphereLight('#f5f9ff', '#978d80', .7));
+  const sunLight = new THREE.DirectionalLight('#fff4e6', 2.3);
   sunLight.position.set(6500, 9500, 7500);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
@@ -1658,7 +1661,7 @@ try {
   sunLight.shadow.bias = -0.0002;
   scene.add(sunLight);
 
-  const fillLight = new THREE.DirectionalLight('#e6f0ea', 1.1);
+  const fillLight = new THREE.DirectionalLight('#eaf2ff', .4);
   fillLight.position.set(-4500, 4500, -3500);
   scene.add(fillLight);
 
@@ -2329,6 +2332,7 @@ try {
   loading.hidden = true;
   document.getElementById('render-status').textContent = `WebGL Active / ${viewport.clientWidth} x ${viewport.clientHeight} px`;
 
+  installInteriorPanorama({THREE,scene,renderer,getCamera:()=>activeCamera,overlays:[groups.dimensions],viewpoint:()=>{const config=roomConfigs[currentRoom],stop=config.subviews.find(view=>view.id==='entry')||config.subviews.find(view=>view.pos[1]>=1400&&view.pos[1]<=1800);return stop?{position:stop.pos,target:stop.target}:currentRoom==='apartment'?{position:[550,1620,1050],target:[4200,1250,1600]}:{position:[config.camera.target[0],1600,config.camera.target[2]+850],target:config.camera.target};}});
   await window.installModelEditor({THREE,scene,renderer,roots:Object.fromEntries(Object.entries(groups).filter(([name])=>!['dimensions','component'].includes(name))),records:Object.values(roomComponentRegisters).flat(),getCamera:()=>activeCamera,getControls:()=>controls,prepare:()=>{touring=false;controls.enabled=true;if(groups.component.visible)switchRoom(currentRoom);}});
 
   // Render Loop

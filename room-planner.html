@@ -6,6 +6,8 @@
 <title>Room Workshop / Module Planner</title>
 <link rel="stylesheet" href="room-planner.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="studio-ui.css">
+<script defer src="studio-ui.js"></script>
 </head>
 <body>
 <header><div><h1>Room Workshop</h1><span>PARAMETRIC INTERIORS / MILLIMETRES</span></div><nav aria-label="Project"><a href="index.html">Room studies</a><button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><i data-lucide="undo-2"></i></button><button id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><i data-lucide="redo-2"></i></button><button id="save" title="Download editable project"><i data-lucide="save"></i>Save</button><button id="load" title="Open project JSON"><i data-lucide="folder-open"></i>Open</button><input id="file" type="file" accept=".json,application/json" hidden><button id="csv" title="Download placed-module schedule"><i data-lucide="sheet"></i>Schedule</button></nav></header>
@@ -20,6 +22,8 @@
 <div class="tools"><div class="segment"><button id="plan" aria-pressed="true"><i data-lucide="layout-template"></i>Plan</button><button id="three" aria-pressed="false"><i data-lucide="box"></i>3D</button></div><div class="segment"><button data-tool="select" aria-pressed="true" title="Select and drag in plan"><i data-lucide="mouse-pointer-2"></i><span>Select</span></button><button data-tool="room" title="Draw a room using two opposite corners"><i data-lucide="square-dashed"></i><span>Room</span></button><button data-tool="wall" title="Draw a wall using two endpoints; Escape cancels"><i data-lucide="brick-wall"></i><span>Wall</span></button><button data-tool="door" title="Place an interior door on a wall"><i data-lucide="door-open"></i><span>Door</span></button><button data-tool="window" title="Place a window on a wall"><i data-lucide="panels-top-left"></i><span>Window</span></button></div><button id="png" title="Export current drawing" aria-label="Export PNG"><i data-lucide="camera"></i></button></div>
 <div class="tools" role="group" aria-label="3D component movement and rotation">
 <button data-tool="carcass" aria-pressed="false" title="Draw a wardrobe carcass with two opposite corners"><i data-lucide="archive"></i>Carcass</button>
+<button data-tool="wardrobe" aria-pressed="false" title="Build a complete wardrobe with adjustable compartments"><i data-lucide="panels-top-left"></i>Wardrobe</button>
+<button data-tool="tandem-bank" aria-pressed="false" title="Build a two- or three-drawer kitchen bank with countertop"><i data-lucide="rows-3"></i>Tandem bank</button>
 <button data-tool="drawer-box" aria-pressed="false" title="Draw an open-top drawer box with two opposite corners"><i data-lucide="box"></i>Drawer box</button>
 <button data-tool="tandem-box" aria-pressed="false" title="Draw a custom-size tandem with two opposite corners"><i data-lucide="container"></i>Tandem box</button>
 <div class="segment transform-options" role="group" aria-label="3D transforms">

@@ -1,20 +1,22 @@
 window.catalogDoorStyle = item => !['cabinet','murphy'].includes(item.kind)||item.openFront?'none':item.doorStyle&&item.doorStyle!=='auto'?item.doorStyle:item.tandem||item.h<650&&item.drawers>0?'none':item.glass?'glass':'hinged';
+window.catalogShutters = item => Array.from({length:item.bays},(_,index)=>{const bay=RoomCatalog.bayFor(item,index),left=index?bay.x-bay.w/2-item.board/2:-item.w/2,right=index===item.bays-1?item.w/2:bay.x+bay.w/2+item.board/2,width=(right-left)/2;return [{x:left,width,direction:1},{x:right,width,direction:-1}];}).flat();
 window.buildCatalogGeometry = function(THREE,item,{box,material,internals=false,hasChildren=false}) {
   const group=new THREE.Group(),{w,h,d}=item,color=item.carcassColor||item.color,board=item.board;
   const piece=(width,height,depth,x,y,z,tint=color,glass=false,rounded=false)=>box(group,width,height,depth,x,y,z,tint,glass,rounded);
   if(item.kind==='assembly'){
     if(!hasChildren)group.add(new THREE.Box3Helper(new THREE.Box3(new THREE.Vector3(-w/2,0,-d/2),new THREE.Vector3(w/2,h,d/2)),'#779788'));
   }else if(item.kind==='cabinet'||item.kind==='murphy'){
-    const base=item.plinth,clearHeight=h-base;
+    const base=item.plinth,bodyHeight=h-(item.countertop||0),clearHeight=bodyHeight-base;
     piece(w-60,base,d-50,0,base/2,0,'#666e65');
     for(const direction of [-1,1])piece(board,clearHeight,d,direction*(w-board)/2,base+clearHeight/2,0);
     piece(w-2*board,board,d,0,base+board/2,0);
-    if(item.openFront||!internals)piece(w-2*board,board,d,0,h-board/2,0);
+    if(item.openFront||!internals)piece(w-2*board,board,d,0,bodyHeight-board/2,0);
+    if(item.countertop)piece(w,item.countertop,d,0,h-item.countertop/2,0,item.shutterColor||item.color);
     piece(w-2*board,clearHeight,item.back,0,base+clearHeight/2,-(d-item.back)/2);
-    for(let index=1;index<item.bays;index++)piece(board,clearHeight-2*board,d-item.back,-w/2+board+index*((w-(item.bays+1)*board)/item.bays)+(index-.5)*board,base+clearHeight/2,item.back/2);
+    for(let index=1;index<item.bays;index++){const bay=RoomCatalog.bayFor(item,index);piece(board,clearHeight-2*board,d-item.back,bay.x-bay.w/2-board/2,base+clearHeight/2,item.back/2);}
     const doorStyle=catalogDoorStyle(item),angle=THREE.MathUtils.degToRad(item.doorAngle||0);
-    if(doorStyle!=='none'&&!internals)for(let index=0;index<item.bays*2;index++){
-      const width=w/(item.bays*2),direction=index%2?-1:1,hinge=new THREE.Group();hinge.name='Shutter '+(index+1);hinge.userData.shutter=true;hinge.userData.closedAngle=0;hinge.position.set(-w/2+width*(index+(index%2?1:0)),base,(d-item.front)/2);hinge.rotation.y=-direction*angle;group.add(hinge);
+    if(doorStyle!=='none'&&!internals)for(const [index,{width,direction,x}]of catalogShutters(item).entries()){
+      const hinge=new THREE.Group();hinge.name='Shutter '+(index+1);hinge.userData.shutter=true;hinge.userData.closedAngle=0;hinge.position.set(x,base,(d-item.front)/2);hinge.rotation.y=-direction*angle;group.add(hinge);
       box(hinge,width-4,clearHeight-4,item.front,direction*width/2,clearHeight/2,0,item.shutterColor||item.color,doorStyle==='glass');
       box(hinge,8,Math.min(150,clearHeight*.5),12,direction*(width-25),clearHeight*.45,item.front/2-6,'#7f7061');
     }

@@ -144,7 +144,7 @@ window.installModelEditor = async function (options) {
   }
   function refresh() {list();fields();updatePivot();find('[data-action="undo"]').disabled=!undoStack.length;find('[data-action="redo"]').disabled=!redoStack.length;find('[data-action="paste"]').disabled=!clipboard;render();}
   function enable() {if(!enabled){prepare();enabled=true;find('#edit-enabled').checked=true;}gizmo.camera=getCamera();}
-  function select(entry) {selected=entry||null;if(selected)enable();refresh();}
+  function select(entry) {selected=entry||null;if(selected)enable();refresh();if(selected)document.dispatchEvent(new Event('studio:selection'));}
   function commit() {invalidate();persist();refresh();}
   function moveCenter(object,center) {const before=worldCenter(object),parent=object.parent;object.position.add(parent.worldToLocal(center.clone()).sub(parent.worldToLocal(before)));object.updateWorldMatrix(true,true);}
   function resizeEntry(entry,desired) {const current=dimensions(entry),order=entry.axis==='z'?['z','y','x']:['x','y','z'];order.forEach((axis,index)=>{if(current[index]>.0001)entry.object.scale[axis]*=desired[index]/current[index];});entry.object.updateWorldMatrix(true,true);}

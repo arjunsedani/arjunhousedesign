@@ -72,14 +72,15 @@
     const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = .9;
+    setInteriorToneMapping(THREE,renderer);
+    renderer.toneMappingExposure = 1;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.setAttribute('aria-label', `${config.name} interactive 3D interior`);
     viewport.prepend(renderer.domElement);
     const environmentGenerator = new THREE.PMREMGenerator(renderer);
     scene.environment = environmentGenerator.fromScene(new RoomEnvironment(), .04).texture;
+    scene.environmentIntensity = .52;
     environmentGenerator.dispose();
     const perspective = new THREE.PerspectiveCamera(48, 1, 10, 35000);
     const orthographic = new THREE.OrthographicCamera(-3000, 3000, 3000, -3000, 1, 35000);
@@ -399,10 +400,10 @@
       const ceiling = box(groups.ceiling, length, spec.ceilingDrop, 180, (start[0] + end[0]) / 2, spec.soffit + spec.ceilingDrop / 2, (start[1] + end[1]) / 2, 'ivory'); ceiling.rotation.y = -Math.atan2(end[1] - start[1], end[0] - start[0]);
     }
     for (const lightX of [config.width * .25, config.width * .75]) box(groups.ceiling, 180, 12, 180, lightX, spec.soffit - 6, 1800, 'glow');
-    const ambient = new THREE.HemisphereLight('#ffffff', '#abbba8', 1.5); scene.add(ambient);
+    const ambient = new THREE.HemisphereLight('#f7faff', '#978d80', .7); scene.add(ambient);
     const sun = new THREE.DirectionalLight('#fff5e4', 2); sun.position.set(3000, 7000, 2000); sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -6500, right: 6500, top: 6500, bottom: -6500, near: 100, far: 15000}); sun.shadow.bias = -.0002; scene.add(sun);
-    const fill = new THREE.DirectionalLight('#e3f0ed', .8); fill.position.set(-3000, 4000, 5000); scene.add(fill);
+    const fill = new THREE.DirectionalLight('#ebf2fc', .38); fill.position.set(-3000, 4000, 5000); scene.add(fill);
     const planDimensions = new THREE.Group(), wardrobeDimensions = new THREE.Group(), bedDimensions = new THREE.Group(), seatDimensions = new THREE.Group();
     const planFixtures = new THREE.Group(); planDimensions.add(planFixtures);
     if (roomNumber === 2) label(planFixtures, 'TOILET / EXISTING', [4280, 20, 1900]);
@@ -668,6 +669,7 @@
       }
       pose(1 - Math.exp(-delta * 9)); controls.update(); render();
     });
+    installInteriorPanorama({THREE,scene,renderer,getCamera:()=>activeCamera,overlays:[groups.dimensions,groups.section],viewpoint:()=>({position:tourStops[0],target:[config.width*.5,1450,1400]})});
     window.bedroomModel = {config, spec, checks, records, furnitureBounds, states, groups, renderer, scene, setView, inspectComponent, pixelCheck, tourStops};
   } catch (error) {
     loading.hidden = false; loading.textContent = `3D could not load: ${error.message}. Internet access and WebGL are required.`;

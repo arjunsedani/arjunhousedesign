@@ -11,6 +11,8 @@
 .factory-controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.factory-controls select{flex:1;min-width:0;max-width:800px}.factory-controls button{white-space:nowrap}.factory-link{align-self:center;padding:8px;color:#315c46;font:12px Verdana,sans-serif}#part-size{overflow-wrap:anywhere}#factory .table-scroll{overflow:auto}#factory td:first-child{min-width:210px}#factory th,#factory td{vertical-align:top}#factory-checks{font:12px/1.6 Verdana,sans-serif;color:#315c46}@media print{.factory-controls,.factory-link{display:none}#factory{break-before:page}#factory .table-scroll{overflow:visible}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="studio-ui.css">
+<script defer src="studio-ui.js"></script>
 </head>
 <body>
 <header><div><h1>Parallel Kitchen / 04</h1><p>2,630 x 3,525 x 2,794 mm &nbsp; / &nbsp; Rear-wall pull-downs</p><nav style="margin-top:6px;font:11px Verdana,sans-serif;display:flex;gap:8px;"><a href="index.html" style="color:#315c46;text-decoration:none;">Overview</a> &bull; <a href="living-dining.html" style="color:#315c46;text-decoration:none;">Living &amp; Dining</a> &bull; <a href="master-bedroom.html" style="color:#315c46;text-decoration:none;">Master Bedroom</a> &bull; <a href="bedroom-1.html" style="color:#315c46;text-decoration:none;">Bedroom 1</a> &bull; <a href="bedroom-2.html" style="color:#315c46;text-decoration:none;">Bedroom 2</a></nav></div><span class="status">FACTORY REVIEW<br>Not a cutting list</span></header>
@@ -75,8 +77,11 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+setInteriorToneMapping(THREE,renderer);
 renderer.toneMappingExposure = 1;
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const reflectionRoom=new RoomEnvironment(),reflectionGenerator=new THREE.PMREMGenerator(renderer);
+scene.environment=reflectionGenerator.fromScene(reflectionRoom,.04).texture;scene.environmentIntensity=.5;reflectionGenerator.dispose();reflectionRoom.dispose();
 viewport.prepend(renderer.domElement);
 renderer.domElement.setAttribute('aria-label','Dimensioned parallel kitchen three-dimensional model');
 const camera = new THREE.PerspectiveCamera(43,1,10,30000);
@@ -217,7 +222,7 @@ box(section,2630,60,30,1315,-30,1200,side);
 for(const sectionX of [345,2285]){const isDry=sectionX===2285;box(section,550,150,30,isDry?2335:295,75,1200,dark);box(section,650,770,30,sectionX,535,1200,side,true);box(section,20,766,30,isDry?1950:680,535,1200,ivory);box(section,700,30,35,isDry?2280:350,935,1200,stone);}
 box(section,380,786,30,2440,1843,1200,beige,true);box(section,600,474,30,2330,2543,1200,beige,true);line(section,[[0,2794,1200],[2630,2794,1200]],'#8f988f',true);
 dimension(dimensionSets.section,[0,0,1200],[2630,0,1200],'2630',[0,-220,0]);dimension(dimensionSets.section,[700,950,1200],[1930,950,1200],'1230 CLEAR',[0,120,0]);dimension(dimensionSets.section,[0,0,1200],[0,950,1200],'950',[-230,0,0]);dimension(dimensionSets.section,[2630,0,1200],[2630,2794,1200],'2794 MAX',[330,0,0]);dimension(dimensionSets.section,[1930,950,1200],[2630,950,1200],'700 D',[0,260,0]);dimension(dimensionSets.section,[2250,1450,1200],[2630,1450,1200],'380 D',[0,-100,0]);dimension(dimensionSets.section,[2030,2306,1200],[2630,2306,1200],'600 D',[0,-40,0]);dimension(dimensionSets.section,[2030,2306,1200],[2030,2780,1200],'474 H',[-250,0,0]);text(section,'SECTION A-A / 1200 FROM REAR',[1315,3020,1200],80);
-scene.add(new THREE.HemisphereLight('#fff8e9','#728174',1.6));const sunlight=new THREE.DirectionalLight('#fff2d6',2);sunlight.position.set(3800,6000,4800);sunlight.castShadow=true;sunlight.shadow.mapSize.set(2048,2048);Object.assign(sunlight.shadow.camera,{left:-5000,right:5000,top:5000,bottom:-5000,near:100,far:14000});sunlight.shadow.bias=-.0003;sunlight.shadow.normalBias=3;scene.add(sunlight);scene.add(new THREE.AmbientLight('#ffffff',.4));
+scene.add(new THREE.HemisphereLight('#f5f9ff','#978d80',.78));const sunlight=new THREE.DirectionalLight('#fff4e6',2.2);sunlight.position.set(3800,6000,4800);sunlight.castShadow=true;sunlight.shadow.mapSize.set(2048,2048);Object.assign(sunlight.shadow.camera,{left:-5000,right:5000,top:5000,bottom:-5000,near:100,far:14000});sunlight.shadow.bias=-.0003;sunlight.shadow.normalBias=3;scene.add(sunlight);
 let currentView='axon', currentSpan=5000;
 const viewSettings={axon:{position:[6500,5600,8200],target:[1300,1050,1700],name:'01 / AXONOMETRIC'},entry:{position:[1450,1680,5700],target:[1330,1400,1100],name:'02 / ENTRANCE'},plan:{position:[1315,9500,1762],target:[1315,0,1762.5],span:4700,name:'03 / PLAN'},dry:{position:[-7000,1350,1762.5],target:[2630,1350,1762.5],span:4600,name:'04 / DRY-SIDE ELEVATION'},wet:{position:[9000,1350,1762.5],target:[0,1350,1762.5],span:4600,name:'05 / WET-SIDE ELEVATION'},rear:{position:[1315,1400,9000],target:[1315,1400,0],span:3900,name:'06 / REAR ELEVATION'},section:{position:[1315,1400,9000],target:[1315,1400,1200],span:4000,name:'07 / SECTION A-A'}};
 function resize(){const width=viewport.clientWidth,height=viewport.clientHeight,aspect=width/height;renderer.setSize(width,height);camera.aspect=aspect;camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(43)/2)*Math.max(1,1.32/aspect)));camera.updateProjectionMatrix();const visibleHeight=Math.max(currentSpan*.78,currentSpan/aspect);ortho.left=-visibleHeight*aspect/2;ortho.right=visibleHeight*aspect/2;ortho.top=visibleHeight/2;ortho.bottom=-visibleHeight/2;ortho.updateProjectionMatrix();}
@@ -313,6 +318,7 @@ if(!checks.registerPass){checks.pass=false;document.getElementById('check-status
 document.getElementById('factory-checks').textContent=checks.registerPass?'REGISTER PASS / 15 tandem assemblies, 15 fronts, unique IDs, valid dimensions and 4 cabinet-envelope checks. Geometry checks: '+(checks.pass?'PASS.':'FAILED.'):'REGISTER CHECK FAILED / do not use for fabrication.';
 document.getElementById('part-size').textContent=componentRecords.length+' component groups. Supplier mechanisms and solid cabinet bodies are envelopes, not board blanks.';
 window.kitchenModel={checks,layout,hardware,drawerPatterns,measuredHardware,setView,setExpansion,setGroceryDoors,componentRecords,inspectComponent,renderer,scene,meshBounds,modules:{fridge,crockery,tower,hood,...Object.fromEntries(cabinetModules.map(module=>[module.userData.module,module]))},get camera(){return activeCamera;},get expansion(){return expansion;}};
+installInteriorPanorama({THREE,scene,renderer,getCamera:()=>activeCamera,overlays:[groups.labels,groups.dimensions,groups.section],viewpoint:()=>({position:[1315,1600,3170],target:[1315,1370,1000]})});
 const requested=new URLSearchParams(location.search);if(requested.has('part')||requested.get('view')==='component')inspectComponent(requested.get('part'));else setView(viewSettings[requested.get('view')]?requested.get('view'):'axon');loading.hidden=true;pixelCheck();
 const sourceExpansion=setExpansion,sourceDoors=setGroceryDoors;
 setExpansion=(...args)=>{if(!window.roomEditor?.locked)sourceExpansion(...args);};
