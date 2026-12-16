@@ -40,6 +40,26 @@ th{background:#edf3ee;font-weight:normal;color:#355648}
 .factory-controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .factory-controls select{flex:1;min-width:0;max-width:760px;padding:6px}
 .factory-link{align-self:center;padding:6px;color:#2e5843;font:11px Verdana,sans-serif;text-decoration:none}
+#fpv-quick-btn{position:absolute;top:14px;right:15px;z-index:12;background:#1f483a;color:#fff;border:1px solid #16362b;font:600 12px Verdana,sans-serif;padding:8px 13px;border-radius:4px;box-shadow:0 2px 10px #0003}
+#fpv-quick-btn:hover{background:#295c4b}
+#fpv-hud{position:absolute;bottom:14px;left:15px;z-index:12;display:none;flex-direction:column;gap:8px;max-width:calc(100% - 190px)}
+#fpv-hud.active{display:flex}
+.fpv-card{background:#fafaf3ee;border-left:3px solid #2e6d58;padding:9px 12px;border-radius:3px;box-shadow:0 2px 10px #0002;font:12px/1.5 Verdana,sans-serif}
+.fpv-card small{display:block;font:10px monospace;color:#4f685d;text-transform:uppercase}
+.fpv-card strong{font:bold 15px Georgia,serif;color:#17392e}
+.fpv-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fpv-actions button{min-height:32px;padding:5px 10px;font:11px Verdana,sans-serif;background:#fff;border:1px solid #9eb5a7;border-radius:3px}
+.fpv-actions button.primary{background:#234438;color:#fff;border-color:#234438}
+#fpv-msg{font:11px Verdana,sans-serif;background:#ffffffeb;padding:4px 8px;border-radius:3px;color:#234438}
+#fpv-wasd-pad{position:absolute;bottom:14px;right:15px;z-index:12;display:none;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:5px;touch-action:none;user-select:none}
+#fpv-wasd-pad.active{display:grid}
+#fpv-wasd-pad button{width:44px;height:44px;min-height:44px;padding:0;font:bold 13px Verdana,sans-serif;background:#fafaf4ee;color:#1c3d32;border:1px solid #8ea699;border-radius:5px;box-shadow:0 2px 6px #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+#fpv-wasd-pad button span{font-size:9px;font-weight:normal;opacity:.75}
+#fpv-wasd-pad button.pressed,#fpv-wasd-pad button:active{background:#234438;color:#fff;border-color:#234438}
+#fpv-wasd-pad .fpv-w{grid-column:2;grid-row:1}
+#fpv-wasd-pad .fpv-a{grid-column:1;grid-row:2}
+#fpv-wasd-pad .fpv-s{grid-column:2;grid-row:2}
+#fpv-wasd-pad .fpv-d{grid-column:3;grid-row:2}
 @media(max-width:920px){
   .workspace{grid-template-columns:1fr}#viewport{height:62vh;min-height:430px}
   aside{border-left:0;border-top:1px solid var(--line);max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -77,6 +97,7 @@ th{background:#edf3ee;font-weight:normal;color:#355648}
     <span id="subview-title" style="font-weight:bold;color:var(--ink);margin-right:4px">View Angle:</span>
     <div id="subview-buttons" style="display:inline-flex;gap:5px;flex-wrap:wrap"></div>
     <span class="spacer"></span>
+    <button id="fpv-toolbar-btn" type="button" aria-pressed="false" title="Enter Real First-Person WASD Walkthrough"><i data-lucide="footprints"></i><span id="fpv-toolbar-text">WASD Walk</span></button>
     <button id="tour" aria-pressed="false" title="Start guided apartment walkthrough"><i data-lucide="play"></i><span id="tour-text">Walkthrough</span></button>
     <button id="reset" title="Reset view and close all doors/drawers"><i data-lucide="rotate-ccw"></i>Reset</button>
     <button id="download" title="Save current view as PNG"><i data-lucide="download"></i>PNG</button>
@@ -84,6 +105,22 @@ th{background:#edf3ee;font-weight:normal;color:#355648}
   </nav>
   <div id="viewport">
     <div id="view-label">01 / APARTMENT OVERVIEW / mm</div>
+    <button id="fpv-quick-btn" type="button" title="Walk inside full house with WASD &amp; mouse look">Walk Inside (WASD)</button>
+    <div id="fpv-hud" role="region" aria-label="First-person walkthrough HUD">
+      <div class="fpv-card"><small>UNIT 06 / FIRST-PERSON 3D</small><strong id="fpv-room">Living</strong></div>
+      <div class="fpv-actions">
+        <button id="fpv-lock" class="primary" type="button">Mouse Look</button>
+        <button id="fpv-entry" type="button">Return to entry</button>
+        <button id="fpv-exit" type="button">Exit Walk</button>
+        <span id="fpv-msg">WASD / Arrows · Drag or click view to look</span>
+      </div>
+    </div>
+    <div id="fpv-wasd-pad" aria-label="On-screen WASD movement buttons">
+      <button type="button" class="fpv-w" data-k="w" aria-label="Walk forward (W)">▲<span>W</span></button>
+      <button type="button" class="fpv-a" data-k="a" aria-label="Strafe left (A)">◀<span>A</span></button>
+      <button type="button" class="fpv-s" data-k="s" aria-label="Walk backward (S)">▼<span>S</span></button>
+      <button type="button" class="fpv-d" data-k="d" aria-label="Strafe right (D)">▶<span>D</span></button>
+    </div>
     <div id="loading" class="loading">Loading Unit 6_3BHK full-house 3D interior coordination model...</div>
   </div>
   <div class="stage-footer">
@@ -471,13 +508,33 @@ try {
   box(groups.floor, 5185, 70, 3560, 2592.5, -35, -1780, tileMat);
   box(groups.floor, 1575, 70, 2465, 4207.5, -35, -2500, tileMat);
 
-  // Exterior Perimeter Masonry Walls & Partitions (120mm / 200mm)
-  const wallMeshes = [];
-  function wallBlock(w, h, d, cx, cy, cz, side = 'general') {
+  // Exterior & Interior Masonry Walls, Skirting & Collision Registration (in mm)
+  const wallMeshes = [], walkSolids = [], walkDoorPivots = [], walkSliders = [];
+  const skirtMat = mat('#c2b9aa', { roughness: 0.72 });
+  const ceilingSlabMat = mat('#f4f1e8', { roughness: 0.90 });
+  function addWalkSolid(minX, maxX, minZ, maxZ) { walkSolids.push([minX, maxX, minZ, maxZ]); }
+  function wallBlock(w, h, d, cx, cy, cz, side = 'general', doorGap = false) {
     const m = box(groups.walls, w, h, d, cx, cy, cz, wallMat);
     m.userData.side = side;
     wallMeshes.push(m);
+    if (cy - h / 2 < 20) {
+      const sk = box(groups.walls, w + (w < d ? 14 : 0), 100, d + (d <= w ? 14 : 0), cx, 50, cz, skirtMat);
+      sk.userData.side = side;
+      wallMeshes.push(sk);
+    }
+    if (!doorGap && cy - h / 2 < 1400) addWalkSolid(cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2);
     return m;
+  }
+  function makePassableDoor(w, h, thk, hx, hz, closedAngle, openAngle, matl) {
+    const piv = new THREE.Group();
+    piv.position.set(hx, 0, hz);
+    piv.rotation.y = closedAngle;
+    groups.walls.add(piv);
+    const leaf = box(piv, w, h, thk, w / 2, h / 2, 0, matl, true);
+    box(piv, 110, 22, thk + 22, w - 110, 1050, 0, brassMat);
+    wallMeshes.push(leaf);
+    walkDoorPivots.push({ pivot: piv, closed: closedAngle, open: openAngle });
+    return piv;
   }
   // Living & Dining Enclosure (2790 slab)
   wallBlock(120, 2790, 450, -60, 1395, 225, 'west');
@@ -494,7 +551,7 @@ try {
   wallBlock(2630, 390, 120, 7660, 2595, 3360, 'south'); // Kitchen opening lintel
 
   // Kitchen & Utility Partition Walls (2790 slab)
-  wallBlock(120, 2790, 3525, 6215, 1395, 5062.5, 'west'); // Kitchen dry wall
+  wallBlock(120, 2790, 3525, 6285, 1395, 5062.5, 'west'); // Kitchen dry wall
   wallBlock(2630, 2790, 120, 7660, 1395, 6885, 'south'); // Kitchen rear wall
   wallBlock(120, 2790, 700, 9035, 1395, 3650); // Kitchen wet wall start
   wallBlock(120, 1050, 900, 9035, 525, 4450); // KW Window sill
@@ -505,31 +562,50 @@ try {
   wallBlock(1525, 2790, 120, 9737.5, 1395, 6725); // Utility balcony rear
   wallBlock(120, 1100, 3365, 10560, 550, 4982.5); // Utility outer parapet
 
-  // Master Bedroom Partition Walls (2770 slab)
-  wallBlock(120, 2770, 4350, 1975, 1385, 5595); // M.Bed West wall (shared with Toilet)
-  wallBlock(120, 2770, 4350, 6245, 1385, 5595); // M.Bed East headboard wall
-  wallBlock(1260, 2770, 120, 2665, 1385, 7830); // M.Bed South left return
-  wallBlock(790, 2770, 120, 5790, 1385, 7830); // M.Bed South right return
-  wallBlock(2100, 520, 120, 4345, 2510, 7830); // SLD2 Balcony slider lintel
+  // Master Bedroom & Master Toilet Partition Walls (2770 slab)
+  wallBlock(120, 2770, 925, 2015, 1385, 3762.5); // M.Bed West upper
+  wallBlock(120, 520, 750, 2015, 2510, 4600); // M.Toilet D2 lintel (Z 4225..4975)
+  wallBlock(120, 2770, 2675, 2015, 1385, 6312.5); // M.Bed West lower
+  wallBlock(120, 2770, 2465, -60, 1385, 4532.5); // M.Toilet West exterior wall
+  wallBlock(2035, 2770, 120, 957.5, 1385, 5825); // M.Toilet South wall
+  wallBlock(120, 2770, 4350, 6285, 1385, 5475); // M.Bed East headboard wall
+  wallBlock(1260, 2770, 120, 2705, 1385, 7710); // M.Bed South left return
+  wallBlock(790, 2770, 120, 5830, 1385, 7710); // M.Bed South right return
+  wallBlock(2100, 520, 120, 4385, 2510, 7710); // SLD2 Balcony slider lintel
 
-  // Bedroom 1 & 2 Enclosure (2810 slab)
+  // Bedroom 1, Bedroom 2, Vestibule & Toilets Enclosure (2810 slab)
   wallBlock(3630, 2810, 120, 8765, 1405, -3620); // Bed 1 North wall
-  wallBlock(120, 2810, 3560, 10640, 1405, -1780); // Bed 1 East window wall
+  wallBlock(120, 2810, 875, 10560, 1405, -3122.5); // Bed 1 East north solid
+  wallBlock(120, 910, 1800, 10560, 455, -1785); // Bed 1 East window sill (910 H)
+  wallBlock(120, 700, 1800, 10560, 2460, -1785); // Bed 1 East window lintel
+  wallBlock(120, 2810, 885, 10560, 1405, -442.5); // Bed 1 East south solid
   wallBlock(120, 2810, 3560, -60, 1405, -1780); // Bed 2 West wall
-  wallBlock(3300, 2810, 120, 1650, 1405, -3620); // Bed 2 North window wall
-  wallBlock(1525, 2810, 120, 5100, 1405, -3620); // Shaft back
+  wallBlock(750, 2810, 120, 375, 1405, -3620); // Bed 2 North west solid
+  wallBlock(1850, 750, 120, 1675, 375, -3620); // Bed 2 North window sill
+  wallBlock(1850, 560, 120, 1675, 2530, -3620); // Bed 2 North window lintel
+  wallBlock(700, 2810, 120, 2950, 1405, -3620); // Bed 2 North east solid
+  wallBlock(3570, 2810, 120, 5085, 1405, -3620); // Toilet 2 & Toilet 1 North wall
+  wallBlock(120, 2810, 2625, 3360, 1405, -2247.5); // Bed 2 / Toilet 2 wall
+  wallBlock(120, 2810, 2625, 5125, 1405, -2247.5); // Toilet 2 / Toilet 1 divider
+  wallBlock(120, 2810, 2625, 6770, 1405, -2247.5); // Toilet 1 / Bed 1 wall
+  wallBlock(175, 2810, 120, 3387.5, 1405, -995); // Toilet 2 south left
+  wallBlock(750, 710, 120, 3850, 2455, -995); // Toilet 2 D2 lintel
+  wallBlock(2545, 2810, 120, 5497.5, 1405, -995); // Passage north wall
+  wallBlock(120, 710, 935, 5125, 2455, -467.5); // Bed 2 D1 entry lintel
+  wallBlock(120, 710, 935, 6770, 2455, -467.5); // Bed 1 D1 entry lintel
 
-  // Doors & Openings: MD Main Door (1050 x 2400) + D1 Master (915 x 2100) + D1 Bed 1 & 2
-  box(groups.walls, 1010, 2360, 42, 520, 1180, 475, walnutMat, true); // MD Door
-  box(groups.walls, 120, 24, 22, 920, 1050, 505, brassMat);
-  box(groups.walls, 885, 2060, 38, 5627.5, 1030, 3315, walnutMat, true); // M.Bed D1
-  box(groups.walls, 38, 2100, 840, 5140, 1050, -450, walnutMat, true); // Bed 2 Door
-  box(groups.walls, 38, 2100, 840, 6755, 1050, -450, walnutMat, true); // Bed 1 Door
+  // Hinged Passable Interior Doors (closed in orbit / automatically swung open in First-Person Walk!)
+  makePassableDoor(1010, 2360, 42, 0, 450, -Math.PI / 2, -Math.PI * 0.05, walnutMat); // MD Main Entrance (stays closed in walk? swings slightly ajar)
+  makePassableDoor(885, 2060, 38, 5170, 3300, 0, -Math.PI * 0.48, walnutMat); // Master Bedroom D1
+  makePassableDoor(840, 2100, 38, 5125, -25, -Math.PI / 2, -Math.PI * 0.04, walnutMat); // Bedroom 2 D1
+  makePassableDoor(840, 2100, 38, 6770, -25, -Math.PI / 2, -Math.PI * 0.96, walnutMat); // Bedroom 1 D1
+  makePassableDoor(730, 2080, 38, 9035, 5115, -Math.PI / 2, -Math.PI * 0.05, walnutMat); // Kitchen D3 Utility Door
 
-  // SLD1 Sitout 1 Slider (2100 x 2100)
+  // SLD1 Sitout 1 Slider (2100 x 2100) — front leaf slides open in Walk mode
   for (const fz of [600, 1650, 2700]) box(groups.walls, 55, 2150, 38, 8975, 1075, fz, blackMetal);
   box(groups.walls, 18, 2110, 1030, 8968, 1075, 1125, glassMat);
-  box(groups.walls, 18, 2110, 1030, 8982, 1075, 2175, glassMat);
+  const sld1Movable = box(groups.walls, 18, 2110, 1030, 8982, 1075, 2175, glassMat);
+  walkSliders.push({ mesh: sld1Movable, axis: 'z', closed: 2175, open: 1125 });
 
   // ============================================================================
   // 2. LIVING & DINING ROOM (STUDY 13 — EXACT RESTORATION FROM living-dining.html)
@@ -973,7 +1049,9 @@ try {
 
   // SLD2 Balcony Slider (X = 1260..3360, Z = 4350) + Taupe & Sheer Drapery + Sitout 2 Railing
   for (const fx of [1260, 2310, 3360]) box(mbedRoot, 35, 2250, 45, fx, 1125, 4340, blackMetal);
-  for (const cx of [1785, 2835]) box(mbedRoot, 1015, 2210, 8, cx, 1125, 4340, glassMat);
+  box(mbedRoot, 1015, 2210, 8, 1785, 1125, 4340, glassMat);
+  const sld2Movable = box(mbedRoot, 1015, 2210, 8, 2835, 1125, 4340, glassMat);
+  walkSliders.push({ mesh: sld2Movable, axis: 'x', closed: 2835, open: 1785 });
   box(mbedRoot, 2520, 110, 110, 2310, 2635, 4285, mbedCladding, true);
   for (const [sX, eX] of [[1080, 1480], [3140, 3540]]) {
     for (let p = 0; p < 6; p++) box(mbedRoot, 48, 2570, 55, sX + (p + 0.5) * (eX - sX) / 6, 1290, 4285, drapeMat);
@@ -1669,6 +1747,49 @@ try {
     cylinder(groups.ceiling, 24, 16, 65, [ax, 2120, az], glowMat, 12);
   }
 
+  // Full Overhead Interior Ceiling Slabs & Recessed Downlights (visible in First-Person Walk mode)
+  const fullCeilings = new THREE.Group();
+  fullCeilings.visible = false;
+  groups.ceiling.add(fullCeilings);
+  const addCeilingSlab = (w, d, cx, slabY, cz) => box(fullCeilings, w, 80, d, cx, slabY + 40, cz, ceilingSlabMat);
+  const addDownlight = (cx, y, cz, r = 68) => {
+    cylinder(fullCeilings, r + 14, r + 14, 10, [cx, y - 5, cz], blackMetal, 20);
+    cylinder(fullCeilings, r, r, 12, [cx, y - 8, cz], glowMat, 20);
+  };
+  addCeilingSlab(9095, 3420, 4487.5, 2790, 1650); // Living & Dining (2790 slab)
+  addCeilingSlab(2690, 3585, 7660, 2790, 5062.5); // Kitchen (2790 slab)
+  addCeilingSlab(4270, 4470, 4110, 2770, 5475);   // Master Bedroom (2770 slab)
+  addCeilingSlab(2195, 2585, 977.5, 2770, 4532.5); // Master Toilet (2770 slab)
+  addCeilingSlab(10620, 3680, 5250, 2810, -1780);  // Bedrooms 1 & 2, Passage & Toilets (2810 slab)
+  for (const [lx, ly, lz] of [
+    [1600, 2790, 950], [4100, 2790, 950], [1600, 2790, 2350], [4100, 2790, 2350],
+    [5700, 2790, 850], [7900, 2790, 850], [5700, 2790, 2450], [7900, 2790, 2450],
+    [7660, 2790, 4200], [7660, 2790, 5800],
+    [3500, 2770, 4600], [5100, 2770, 4600], [3500, 2770, 6400], [5100, 2770, 6400], [1000, 2770, 4500],
+    [5900, 2810, -450], [4200, 2810, -450],
+    [8200, 2810, -1100], [9500, 2810, -2400],
+    [1200, 2810, -1100], [2200, 2810, -2400], [4200, 2810, -2300], [5950, 2810, -2300]
+  ]) addDownlight(lx, ly, lz);
+
+  // Furniture Collision Solids for Real First-Person Walkthrough (keeps walkways >= 600mm clear)
+  [
+    [180, 4100, 0, 420],       // Living TV Credenza + Tall Unit + DB
+    [8385, 8975, 0, 580],      // Pooja Mandir
+    [1050, 4873, 2335, 3300],  // Living 12.5-Ft Sofa
+    [2506, 3406, 1030, 1930],  // Coffee Table
+    [5770, 7930, 1210, 2490],  // Dining Table & Chairs
+    [8295, 8975, 3300, 6800],  // Kitchen Dry Run
+    [6345, 7045, 3300, 5075],  // Kitchen Wet Run
+    [6345, 7145, 5885, 6805],  // Kitchen Fridge & C1
+    [2125, 4975, 3300, 3870],  // Master Wardrobe
+    [4073, 6225, 4626, 6556],  // Master Bed
+    [5825, 6225, 6725, 7625],  // Master Dresser
+    [6870, 7610, -3500, -1100],// Bedroom 1 Murphy + Wardrobe
+    [9980, 10500, -3560, 0],   // Bedroom 1 East Desk & Window Seat
+    [80, 2300, -610, 0],       // Bedroom 2 Wardrobe
+    [0, 2200, -3130, -1500]    // Bedroom 2 Bed
+  ].forEach(b => addWalkSolid(...b));
+
   // ============================================================================
   // 9. LIGHTING & ENVIRONMENT
   // ============================================================================
@@ -1986,7 +2107,10 @@ try {
     document.querySelectorAll('[data-room]').forEach(b => b.classList.toggle('active', b.dataset.room === roomKey));
   }
 
+  let fpvActive = false;
+
   function setSubview(sv) {
+    if (fpvActive) exitFirstPerson(false);
     activeSubview = sv.id;
     document.querySelectorAll('#subview-buttons button').forEach(b => b.classList.toggle('active', b.dataset.subview === sv.id));
     const isOrtho = !!sv.span;
@@ -2154,10 +2278,16 @@ try {
     for (const dr of br2Refs.drawers) dr.group.position.z = kinematics.br2Drawers * dr.travel;
     if (br2Refs.usedClothesPivot) br2Refs.usedClothesPivot.rotation.y = -kinematics.br2UsedClothes * Math.PI / 2;
     br2Refs.bedLift.rotation.x = -kinematics.br2Bed * Math.PI / 6;
+
+    // Passable Interior Doors & Balcony Sliders
+    const openWalkDoors = fpvActive || kinematics.allDoors;
+    for (const d of walkDoorPivots) d.pivot.rotation.y = openWalkDoors ? d.open : d.closed;
+    for (const s of walkSliders) s.mesh.position[s.axis] = openWalkDoors ? s.open : s.closed;
   }
 
   // 3D Component Inspector
   function inspectComponent(partId) {
+    if (fpvActive) exitFirstPerson(false);
     const list = roomComponentRegisters[currentRoom];
     const rec = list.find(r => r.id === partId) || list[0];
     if (!rec) return;
@@ -2243,6 +2373,7 @@ try {
   ];
 
   function startWalkthrough() {
+    if (fpvActive) exitFirstPerson(false);
     touring = true;
     tourIdx = 0;
     tourTime = 0;
@@ -2278,6 +2409,7 @@ try {
 
   // Global Action Buttons
   document.getElementById('reset').addEventListener('click', () => {
+    if (fpvActive) exitFirstPerson(false);
     stopWalkthrough();
     switchRoom('apartment');
     document.querySelectorAll('input[type=checkbox]').forEach(cb => {
@@ -2345,13 +2477,185 @@ try {
     ? 'ALL 5 ROOM CHECKS PASS / Carpenter-measured dimensions across Living/Pooja, Kitchen, Master Bedroom, Bedroom 1 & Bedroom 2 are coordinated.'
     : 'CHECK NOTICE: Verify dimensions.';
 
+  // First-Person Real Walkthrough Mode (WASD + On-Screen Pad + Pointer Lock / Drag Look)
+  const EYE_Y = 1600, WALK_SPEED = 1950, WALK_RADIUS = 170;
+  const walkFloors = [
+    ['Living', 0, 0, 4440, 3300],
+    ['Dining', 4440, 0, 9035, 3300],
+    ['Sitout 1', 8975, 0, 10500, 3300],
+    ['Kitchen', 6345, 3300, 8975, 6825],
+    ['Utility', 8975, 3300, 10500, 6665],
+    ['Master Bedroom', 2015, 3300, 6225, 7710],
+    ['Master Sitout', 1875, 7650, 6345, 9175],
+    ['Master Toilet', 0, 3300, 2075, 5765],
+    ['Bedroom Vestibule', 5125, -995, 6830, 0],
+    ['Bedroom 1 (Kids)', 6770, -3560, 10500, 0],
+    ['Bedroom 2 Corridor', 3300, -995, 5185, 0],
+    ['Bedroom 2 (Guest)', 0, -3560, 3300, 0],
+    ['Toilet 2 (Attached)', 3360, -3560, 5125, -935],
+    ['Toilet 1', 5125, -3560, 6770, -935]
+  ];
+  function roomAt(x, z) {
+    for (const [name, x0, z0, x1, z1] of walkFloors) {
+      if (x >= x0 && x <= x1 && z >= z0 && z <= z1) return name;
+    }
+    return 'Doorway';
+  }
+  function allowedWalk(x, z) {
+    if (!walkFloors.some(([, x0, z0, x1, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1)) return false;
+    for (const [minX, maxX, minZ, maxZ] of walkSolids) {
+      if (x + WALK_RADIUS > minX && x - WALK_RADIUS < maxX && z + WALK_RADIUS > minZ && z - WALK_RADIUS < maxZ) return false;
+    }
+    return true;
+  }
+
+  let yaw = -Math.PI * 0.45, pitch = -0.04, draggingLook = false, lastDragX = 0, lastDragY = 0;
+  let savedWallsVis = true, savedCeilVis = true;
+  const walkKeys = new Set();
+  const fpvQuickBtn = document.getElementById('fpv-quick-btn');
+  const fpvToolbarBtn = document.getElementById('fpv-toolbar-btn');
+  const fpvToolbarText = document.getElementById('fpv-toolbar-text');
+  const fpvHud = document.getElementById('fpv-hud');
+  const fpvRoomEl = document.getElementById('fpv-room');
+  const fpvMsgEl = document.getElementById('fpv-msg');
+  const fpvPad = document.getElementById('fpv-wasd-pad');
+
+  function applyWalkLook(dx, dy) {
+    yaw -= dx * 0.0024;
+    pitch = Math.max(-1.25, Math.min(1.25, pitch - dy * 0.0021));
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+  }
+  function resetFirstPerson() {
+    camera.position.set(480, EYE_Y, 1080);
+    yaw = -Math.PI * 0.45;
+    pitch = -0.04;
+    camera.rotation.order = 'YXZ';
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+    fpvRoomEl.textContent = roomAt(camera.position.x, camera.position.z);
+  }
+  function enterFirstPerson() {
+    if (touring) stopWalkthrough();
+    if (groups.component.visible) switchRoom(currentRoom);
+    savedWallsVis = groups.walls.visible;
+    savedCeilVis = groups.ceiling.visible;
+    fpvActive = true;
+    groups.walls.visible = true;
+    groups.ceiling.visible = true;
+    fullCeilings.visible = true;
+    updateKinematics();
+    activeCamera = camera;
+    controls.enabled = false;
+    camera.up.set(0, 1, 0);
+    camera.fov = 68;
+    camera.near = 25;
+    camera.updateProjectionMatrix();
+    resetFirstPerson();
+    fpvQuickBtn.hidden = true;
+    fpvHud.classList.add('active');
+    fpvPad.classList.add('active');
+    fpvToolbarBtn.setAttribute('aria-pressed', 'true');
+    fpvToolbarText.textContent = 'Exit Walk';
+    document.getElementById('view-label').textContent = 'FIRST-PERSON 3D WALKTHROUGH / WASD + MOUSE LOOK / mm';
+    document.getElementById('tour-state').textContent = 'Walk Inside Mode Active';
+  }
+  function exitFirstPerson(restoreView = true) {
+    if (!fpvActive) return;
+    fpvActive = false;
+    draggingLook = false;
+    walkKeys.clear();
+    fpvPad.querySelectorAll('button').forEach(b => b.classList.remove('pressed'));
+    if (document.pointerLockElement === renderer.domElement) document.exitPointerLock?.();
+    fullCeilings.visible = false;
+    groups.walls.visible = savedWallsVis;
+    groups.ceiling.visible = savedCeilVis;
+    updateKinematics();
+    camera.fov = 48;
+    camera.near = 10;
+    camera.rotation.order = 'XYZ';
+    camera.updateProjectionMatrix();
+    controls.enabled = true;
+    fpvQuickBtn.hidden = false;
+    fpvHud.classList.remove('active');
+    fpvPad.classList.remove('active');
+    fpvToolbarBtn.setAttribute('aria-pressed', 'false');
+    fpvToolbarText.textContent = 'WASD Walk';
+    document.getElementById('tour-state').textContent = roomConfigs[currentRoom]?.title || 'Overview';
+    if (restoreView) setSubview(roomConfigs[currentRoom].subviews[0]);
+  }
+
+  fpvQuickBtn.addEventListener('click', () => enterFirstPerson());
+  fpvToolbarBtn.addEventListener('click', () => fpvActive ? exitFirstPerson(true) : enterFirstPerson());
+  document.getElementById('fpv-exit').addEventListener('click', () => exitFirstPerson(true));
+  document.getElementById('fpv-entry').addEventListener('click', () => {
+    if (!fpvActive) enterFirstPerson(); else resetFirstPerson();
+  });
+  document.getElementById('fpv-lock').addEventListener('click', () => {
+    if (!fpvActive) enterFirstPerson();
+    renderer.domElement.requestPointerLock?.();
+  });
+
+  document.addEventListener('pointerlockchange', () => {
+    const locked = document.pointerLockElement === renderer.domElement;
+    fpvMsgEl.textContent = locked ? 'Mouse locked — Esc to unlock · Shift to walk faster' : 'WASD / Arrows · Drag or click Mouse Look';
+  });
+  renderer.domElement.addEventListener('pointerdown', e => {
+    if (!fpvActive) return;
+    draggingLook = true;
+    lastDragX = e.clientX;
+    lastDragY = e.clientY;
+  });
+  window.addEventListener('pointerup', () => { draggingLook = false; });
+  window.addEventListener('pointermove', e => {
+    if (!fpvActive) return;
+    if (document.pointerLockElement === renderer.domElement) applyWalkLook(e.movementX, e.movementY);
+    else if (draggingLook) {
+      applyWalkLook(e.clientX - lastDragX, e.clientY - lastDragY);
+      lastDragX = e.clientX;
+      lastDragY = e.clientY;
+    }
+  });
+
+  const walkKeyCodes = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight']);
+  window.addEventListener('keydown', e => {
+    if (!fpvActive) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (walkKeyCodes.has(e.code)) {
+      walkKeys.add(e.code);
+      if (e.code.startsWith('Arrow')) e.preventDefault();
+    }
+  });
+  window.addEventListener('keyup', e => { walkKeys.delete(e.code); });
+  window.addEventListener('blur', () => {
+    walkKeys.clear();
+    draggingLook = false;
+    fpvPad.querySelectorAll('button').forEach(b => b.classList.remove('pressed'));
+  });
+
+  const padKeyMap = { w: 'KeyW', a: 'KeyA', s: 'KeyS', d: 'KeyD' };
+  fpvPad.querySelectorAll('button[data-k]').forEach(btn => {
+    const code = padKeyMap[btn.dataset.k];
+    const release = () => { btn.classList.remove('pressed'); walkKeys.delete(code); };
+    btn.addEventListener('pointerdown', e => {
+      if (!fpvActive) return;
+      e.preventDefault();
+      e.stopPropagation();
+      btn.setPointerCapture?.(e.pointerId);
+      btn.classList.add('pressed');
+      walkKeys.add(code);
+    });
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('lostpointercapture', release);
+  });
+
   // Initial Boot
   switchRoom('apartment');
   loading.hidden = true;
   document.getElementById('render-status').textContent = `WebGL Active / ${viewport.clientWidth} x ${viewport.clientHeight} px`;
 
   installInteriorPanorama({THREE,scene,renderer,getCamera:()=>activeCamera,overlays:[groups.dimensions],viewpoint:()=>{const config=roomConfigs[currentRoom],stop=config.subviews.find(view=>view.id==='entry')||config.subviews.find(view=>view.pos[1]>=1400&&view.pos[1]<=1800);return stop?{position:stop.pos,target:stop.target}:currentRoom==='apartment'?{position:[550,1620,1050],target:[4200,1250,1600]}:{position:[config.camera.target[0],1600,config.camera.target[2]+850],target:config.camera.target};}});
-  await window.installModelEditor({THREE,scene,renderer,roots:Object.fromEntries(Object.entries(groups).filter(([name])=>!['dimensions','component'].includes(name))),records:Object.values(roomComponentRegisters).flat(),getCamera:()=>activeCamera,getControls:()=>controls,prepare:()=>{touring=false;controls.enabled=true;if(groups.component.visible)switchRoom(currentRoom);}});
+  await window.installModelEditor({THREE,scene,renderer,roots:Object.fromEntries(Object.entries(groups).filter(([name])=>!['dimensions','component'].includes(name))),records:Object.values(roomComponentRegisters).flat(),getCamera:()=>activeCamera,getControls:()=>controls,prepare:()=>{if(fpvActive)exitFirstPerson(false);touring=false;controls.enabled=true;if(groups.component.visible)switchRoom(currentRoom);}});
 
   // Render Loop
   renderer.setAnimationLoop(time => {
@@ -2360,7 +2664,22 @@ try {
 
     updateKinematics();
 
-    if (touring) {
+    if (fpvActive) {
+      const fwd = (walkKeys.has('KeyW') || walkKeys.has('ArrowUp') ? 1 : 0) - (walkKeys.has('KeyS') || walkKeys.has('ArrowDown') ? 1 : 0);
+      const str = (walkKeys.has('KeyD') || walkKeys.has('ArrowRight') ? 1 : 0) - (walkKeys.has('KeyA') || walkKeys.has('ArrowLeft') ? 1 : 0);
+      if (fwd || str) {
+        const len = Math.hypot(fwd, str) || 1;
+        const step = WALK_SPEED * delta * (walkKeys.has('ShiftLeft') || walkKeys.has('ShiftRight') ? 1.55 : 1);
+        const nf = fwd / len, ns = str / len;
+        const dx = (-Math.sin(yaw) * nf + Math.cos(yaw) * ns) * step;
+        const dz = (-Math.cos(yaw) * nf - Math.sin(yaw) * ns) * step;
+        if (allowedWalk(camera.position.x + dx, camera.position.z)) camera.position.x += dx;
+        if (allowedWalk(camera.position.x, camera.position.z + dz)) camera.position.z += dz;
+        camera.position.y = EYE_Y;
+        const rName = roomAt(camera.position.x, camera.position.z);
+        if (fpvRoomEl.textContent !== rName) fpvRoomEl.textContent = rName;
+      }
+    } else if (touring) {
       tourTime += delta;
       const cur = walkthroughStops[tourIdx], nxt = walkthroughStops[(tourIdx + 1) % walkthroughStops.length];
       const prog = Math.min(tourTime / 5.2, 1), smooth = prog * prog * (3 - 2 * prog);
