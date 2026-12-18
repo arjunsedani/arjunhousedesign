@@ -4,8 +4,8 @@
   'use strict';
 
   const ROOM_META = {
-    living: { id: 'living', name: 'Living & Dining', color: '#2b6cb0', badge: 'LIV' },
-    kitchen: { id: 'kitchen', name: 'Kitchen & Utility', color: '#c05621', badge: 'KIT' },
+    living: { id: 'living', name: 'Living (TV & Mandir)', color: '#2b6cb0', badge: 'LIV' },
+    kitchen: { id: 'kitchen', name: 'Kitchen', color: '#c05621', badge: 'KIT' },
     master: { id: 'master', name: 'Master Bedroom', color: '#2f855a', badge: 'MB' },
     bedroom1: { id: 'bedroom1', name: 'Bedroom 1 (Kids)', color: '#6b46c1', badge: 'BR1' },
     bedroom2: { id: 'bedroom2', name: 'Bedroom 2 (Guest)', color: '#2c7a7b', badge: 'BR2' }
@@ -97,7 +97,7 @@
       const mod = `${id} (${W}W Tandem Bank)`;
       const icw = W - T2; // 750->712, 700->662, 575->537
       const sideD = 630;  // 650 total - 20 front
-      add(id === 'UT' ? 'kitchen' : 'kitchen', mod, `KIT-${id}-SIDE`, `${id} Carcass Vertical Sides (L/R)`, 2, `${T}mm`, 740, sideD, 0, 1,
+      add('kitchen', mod, `KIT-${id}-SIDE`, `${id} Carcass Vertical Sides (L/R)`, 2, `${T}mm`, 740, sideD, 0, 1,
         `860 base - 120 plinth = 740 H; Depth 650 - 20 front = 630; front -1mm EB`, false);
       add('kitchen', mod, `KIT-${id}-BTM`, `${id} Carcass Bottom Panel`, 1, `${T}mm`, icw, sideD, 0, 1,
         `ICW = ${W} - ${T2} (2x${T}) = ${icw}; front -1mm EB`, false);
@@ -122,7 +122,7 @@
     }
 
     // =========================================================================
-    // 1. LIVING & DINING ('living')
+    // 1. LIVING — TV UNIT & POOJA MANDIR ('living')
     // =========================================================================
     // 1A. DB-HIDDEN (620 x 2560 x 380)
     add('living', 'DB-HIDDEN (620W)', 'LIV-DB-SIDE', 'DB Cabinet Vertical Sides (L/R)', 2, `${T}mm`, 2560, 361, 0, 1, `380 total - 19mm flush door = 361 D; front -1mm EB`);
@@ -171,7 +171,7 @@
     add('living', 'P1-MANDIR (590W)', 'LIV-P1-BACK', 'Mandir Structural Back Panel', 1, `${BACK_T}mm`, 2110, 580, 0, 0, `Supports backlit onyx sanctum`);
 
     // =========================================================================
-    // 2. PARALLEL KITCHEN & UTILITY ('kitchen')
+    // 2. PARALLEL KITCHEN ('kitchen')
     // =========================================================================
     addKitchenTandemBank('T2', 750, [315, 250, 175], [184, 138, 84], 600);
     addKitchenTandemBank('T3', 750, [315, 250, 175], [184, 138, 84], 600);
@@ -233,17 +233,6 @@
       add('kitchen', `${id} Deep Lofts (${qty}x ${w}W)`, `KIT-${id}-BACK`, `${id} Loft Backs`, qty, `${BACK_T}mm`, w - 10, 630, 0, 0, `Loft back`);
     }
 
-    // Utility Balcony BWP Sink Base (1200W) & Wall Cab (1200W)
-    add('kitchen', 'UT-SINK Utility Base (1200W)', 'KIT-UTB-SIDE', 'Utility Sink Carcass Verticals', 3, `${T}mm`, 850, 580, 0, 1, `L/Center/R marine BWP verticals`);
-    add('kitchen', 'UT-SINK Utility Base (1200W)', 'KIT-UTB-BTM', 'Utility Sink Carcass Bottom', 1, `${T}mm`, 1200 - T2, 580, 0, 1, `Spans between outer verticals`);
-    add('kitchen', 'UT-SINK Utility Base (1200W)', 'KIT-UTB-RAIL', 'Utility Sink Granite Top Stretchers', 2, `${T}mm`, 1200 - T2, 100, 0, 1, `Front/rear rails under granite counter`);
-    add('kitchen', 'UT-SINK Utility Base (1200W)', 'KIT-UTB-DOOR', 'Utility Sink Marine BWP Doors', 3, `${T}mm`, 846, 396, 2, 2, `1200/3 - 4 = 396W; 4E 1mm EB`, true);
-    add('kitchen', 'UT-WALL Utility Cab (1200W)', 'KIT-UTW-SIDE', 'Utility Wall Cab Verticals', 3, `${T}mm`, 650, 330, 0, 1, `L/Center/R verticals`);
-    add('kitchen', 'UT-WALL Utility Cab (1200W)', 'KIT-UTW-TB', 'Utility Wall Cab Top & Bottom', 2, `${T}mm`, 1200 - T2, 330, 0, 1, `ICW ${1200 - T2}`);
-    add('kitchen', 'UT-WALL Utility Cab (1200W)', 'KIT-UTW-SHF', 'Utility Wall Cab Shelves', 2, `${T}mm`, 570, 310, 0, 1, `2 bay clear shelves`);
-    add('kitchen', 'UT-WALL Utility Cab (1200W)', 'KIT-UTW-DOOR', 'Utility Wall Cab Shutters', 3, `${T}mm`, 646, 396, 2, 2, `1200/3 - 4 = 396W; 4E 1mm EB`, true);
-    add('kitchen', 'UT-WALL Utility Cab (1200W)', 'KIT-UTW-BACK', 'Utility Wall Cab Back', 1, `${BACK_T}mm`, 1190, 640, 0, 0, `Marine BWP back`);
-
     // =========================================================================
     // 3. MASTER BEDROOM ('master')
     // =========================================================================
@@ -260,7 +249,7 @@
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W4-PKT-SHF', 'W4 Side-Pocket Shelves', 2, `${T}mm`, 510, 150, 1, 0, `150mm pocket width`);
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-BACK-758', 'W1..W3 Bay Back Panels', 3, `${BACK_T}mm`, 2548, 777, 0, 0, `3 bays x 8mm BWP back`);
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-BACK-481', 'W4 Bay Back Panel', 1, `${BACK_T}mm`, 2548, 500, 0, 0, `W4 bay back`);
-    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-7-DOORS', '7 Full-Height Seamless Wardrobe Doors', 7, `${T}mm`, 2544, 403, 2, 2, `2850/7 - 4 = 403.1W; -2mm 4E EB + straighteners`, true);
+    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-7-DOORS', '7 Full-Height Seamless Wardrobe Doors', 7, `${T}mm`, 2544, 403, 2, 2, `2850/7 - 4 = 403.1W; -2mm 4E EB + straighteners`, true, 'Single-Color Merino 27164 LV Ballet (#b18282) all 7 doors (EB 27164LV)');
 
     // 18 Concealed Drawers (4+5+5 = 14x in 758mm bays, 4x in 481mm W4 bay on 480mm runner)
     addTelescopicDrawer('master', 'MB-C1..C4 Drawers (18x)', 'MB-DRW-LG', 14, 758, 38, 203.2, 480, 152, 'W1-W3 Bay');

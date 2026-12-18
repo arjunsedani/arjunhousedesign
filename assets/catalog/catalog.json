@@ -2,7 +2,7 @@
   "version": 1,
   "defaults": {"board":18,"back":8,"front":18,"plinth":101.6,"bays":1,"drawers":0,"shelves":0,"loft":0,"runner":20,"clearance":600,"opened":false,"doorStyle":"auto","doorAngle":0,"x":0,"y":0,"z":0,"angle":0,"tiltX":0,"tiltZ":0,"parent":null},
   "items": [
-    {"key":"master","name":"Master four-bay wardrobe (7 full doors)","category":"Wardrobes","kind":"cabinet","w":2850,"h":2650,"d":570,"bays":4,"drawers":4,"shelves":3,"loft":0,"pattern":[4,5,5,4],"color":"#a7b5a2"},
+    {"key":"master","name":"Master four-bay wardrobe (7 full doors)","category":"Wardrobes","kind":"cabinet","w":2850,"h":2650,"d":570,"bays":4,"drawers":4,"shelves":3,"loft":0,"pattern":[4,5,5,4],"color":"#b18282"},
     {"key":"bay","name":"Bedroom 1 wardrobe / 2 doors","category":"Wardrobes","kind":"cabinet","w":880,"h":2810,"d":610,"bays":1,"drawers":4,"shelves":3,"loft":682,"color":"#a7b5a2"},
     {"key":"seven","name":"Bedroom 2 / three-bay wardrobe","category":"Wardrobes","kind":"cabinet","w":2220,"h":2690,"d":610,"bays":3,"drawers":4,"shelves":2,"loft":304.8,"pattern":[4,5,4],"color":"#b8c5cb"},
     {"key":"open","name":"Empty wardrobe carcass","category":"Wardrobes","kind":"cabinet","w":900,"h":2400,"d":610,"bays":1,"drawers":0,"shelves":0,"loft":0,"color":"#b7c5b7"},

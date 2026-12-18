@@ -254,7 +254,7 @@ try {
   const oak = mbedOak, oakEdge = mbedOakEdge;
   const ivory = mat('#eee8da');
   const wardrobeIvory = mat('#eeeade', { roughness: 0.94 });
-  const wardrobeSage = mat('#7f9276', { roughness: 0.94 });
+  const wardrobeSage = mat('#b18282', { roughness: 0.94 }); // Merino 27164 LV Ballet
   const sage = mat('#4a5838', { roughness: 0.82 });
   const fabric = mat('#cabfa9', { roughness: 0.85 });
   const linen = mat('#f5f0e4', { roughness: 0.80 });
@@ -1144,7 +1144,7 @@ try {
     mbedRoot.add(piv);
     const off = sign === -1 ? leafW / 2 : -leafW / 2;
     const isOuterColor = dIdx < 2 || dIdx >= 5;
-    const dMesh = box(piv, leafW, mbedDoorH, 20, off, mbedCarcCenter, -10, isOuterColor ? mbedSage : mbedIvory, true);
+    const dMesh = box(piv, leafW, mbedDoorH, 20, off, mbedCarcCenter, -10, mbedSage, true);
     for (const go of [-leafW * 0.25, leafW * 0.25]) box(piv, 14, 2100, 8, off + go, mbedCarcCenter, -24, steelMat);
     box(piv, 13, 310, 25, off + (sign === -1 ? leafW / 2 - 24 : -leafW / 2 + 24), 1270, 16, brassMat);
     mbedWardrobeDoors.push({ pivot: piv, sign });
@@ -1152,7 +1152,7 @@ try {
     if (!isOuterColor && !mbedDoorCenterSample) mbedDoorCenterSample = dMesh;
   }
   registerPart('master', 'MB-C1..C4-DRW', 'Concealed Wardrobe Drawer Assembly (18x: 4/5/5/4 Stack on 480mm Runner)', 'Wardrobe (W1–W4)', mbedDrwSample, '18mm Ivory Front + Dark Walnut Box + 480 Quadro Runner (570mm Wardrobe Depth)', 18, [720, 203.2, 508], true);
-  registerPart('master', 'MB-7-DOORS', '7 Full-Height Seamless Wardrobe Doors (No Loft; 7x 403.1 W x 2544.4 H x 20 T)', 'Wardrobe Doors (D)', mbedDoorOuterSample, '20mm HDHMR in Matte Soft Sage & Ivory + Dual Straighteners', 7, [403.1, 2544.4, 20]);
+  registerPart('master', 'MB-7-DOORS', '7 Full-Height Seamless Wardrobe Doors (No Loft; 7x 403.1 W x 2544.4 H x 20 T)', 'Wardrobe Doors (D)', mbedDoorOuterSample, '19mm BWP/HDHMR in Single-Color Merino 27164 LV Ballet (#b18282) + EB 27164LV', 7, [403.1, 2544.4, 20]);
 
   // W4 Entry-Facing Side Pocket
   const mbedSideCenterX = 2882 - 75;
@@ -1836,7 +1836,7 @@ try {
         { color: '#dccbb8', label: 'Warm Beige Credenza & Lofts' },
         { color: '#ede6da', label: 'Wavy Alabaster HDHMR' },
         { color: '#c87d65', label: 'Terracotta Kitchen & Leaf Mural' },
-        { color: '#7f9276', label: 'Soft Sage M.Bed Wardrobe' },
+        { color: '#b18282', label: 'Merino 27164 LV Ballet M.Bed Wardrobe' },
         { color: '#e6c0c4', label: 'Pink Merino Dresser' },
         { color: '#b1b9aa', label: 'Bed 1 Sage-Grey' },
         { color: '#a9b8bc', label: 'Bed 2 Blue-Slate' }
@@ -1944,7 +1944,7 @@ try {
       swatches: [
         { color: '#e6c0c4', label: 'Light Pink Merino Dresser' },
         { color: '#c4724e', label: 'Sleek Brushed Copper Handles' },
-        { color: '#7f9276', label: 'Soft Sage Wardrobe Doors' },
+        { color: '#b18282', label: 'Merino 27164 LV Ballet Wardrobe' },
         { color: '#d8cfc2', label: 'FR Stucco Arched Niche Wall' },
         { color: '#4a5838', label: 'Olive-Green Quilted Runner' }
       ],
