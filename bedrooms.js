@@ -6,17 +6,18 @@
       outline: [[0, 0], [3630, 0], [3630, 3560], [-160, 3560], [-160, 2625], [0, 2625]],
       window: {side: 'east', start: 875, width: 1800, sill: 910, height: 1200},
       entrance: {hinge: [-160, 3560], width: 935, closed: -Math.PI / 2, open: 0},
-      wardrobe: {position: [0, 945], rotation: Math.PI / 2, width: 880, bays: 1},
+      wardrobe: {position: [0, 920], rotation: Math.PI / 2, width: 880, bays: 1},
       bed: {x: 520, z: 2360, rotation: Math.PI / 2, width: 1300, mattress: 1220, length: 1950, mattressLength: 1880},
       seat: {position: [3630, 875], rotation: -Math.PI / 2, width: 1800},
-      dresser: {position: [3630, 0], rotation: -Math.PI / 2, width: 875},
+      dresser: {position: [3630, 2675], rotation: -Math.PI / 2, width: 875},
+      study: {position: [3630, 0], rotation: -Math.PI / 2, width: 875},
       overview: [1900, 6600, 8600], entryCamera: [350, 1650, 3250], entryTarget: [2350, 1250, 1100],
       wardrobeCamera: [2250, 1550, 1100], bedCamera: [1750, 1450, 3450], seatCamera: [900, 1400, 1850],
-      palette: {front: '#b1b9aa', panel: '#a8b39d', fabric: '#d0d3c8', accent: '#7b8c72'},
-      roomNote: '3630 x 3560 nominal room (carpenter east window run 3550 = 875 + 1800 + 875; total slab height 2810 = 2110 main + 700 loft). The 3790 lower dimension is modelled as a 160 entrance offset. Offset depth 935 = 3560 - 2625.',
-      openingNote: 'Carpenter measurement: East wall 875 dresser/wardrobe + 1800 window (910 sill x 1200 H to 2110) + 875 study (with switchboard on south return). West wall 2380 fitted run = 880 2-door wardrobe + 1500 Murphy bay, 2110 main H + 700 loft (6 loft shutters: 4 bed + 2 wardrobe).',
+      palette: {front: '#4997d0', panel: '#fc8eac', fabric: '#f5b8c8', accent: '#fc8eac'},
+      roomNote: '3630 x 3560 nominal room (carpenter east window run 3550 = 875 + 1800 + 875; 2810 slab with 120 curvy perimeter false ceiling -> 2690 soffit). Kids Vastu design in Merino Celestial Blue (21082), Flamingo Pink (22134), Chalk HDHMR & Kids Sky Wallpaper — zero alternating pink/blue checkerboards.',
+      openingNote: 'East wall: NE 875 study with closed flush HDHMR upper dummy (Y 2110..2690, zero storage above study) + 1800 rectangular bay window crowned by curved-ends rectangular HDHMR dummy & 3-door loft + SE 875 Flamingo Pink mirror dresser & 2-door loft. West wall: 880 wardrobe (2 external drawers + full-height doors to 2690 ceiling) + 1500 Murphy bed + 160 thick curved HDHMR entrance dummy column.',
       clearances: [['Bed foot to window seat', 640], ['Wardrobe to entry recess', 165], ['West run (880 + 1500)', 2380]],
-      intent: 'Kids room (KBR): 2380-wide west wall fits an 880 two-door wardrobe + 1500 Murphy bed cabinet (640 clear corridor to seat; 6 loft shutters above: 4 over bed + 2 over wardrobe). East 3550 window wall fits an 875 mirror storage unit, 1800 window seat (910 sill), and 875 study desk with upper glass cabinet and south-wall switchboard under a full-length 700-high loft (2110..2810).'
+      intent: 'Modern Curvy Kids Vastu Room (Merino Celestial Blue 21082 + Flamingo Pink 22134 + Kids Sky Wallpaper): West 880 wardrobe features 2 external bottom drawers and full-height Celestial Blue doors to the 2690 false ceiling (no loft split), joined to the 1500 Celestial Blue Murphy cabinet and a thicker 160 curved HDHMR dummy column on the entrance side. East wall places the NE study under a flush HDHMR dummy, crowns the 1800 rectangular bay window with a curved-corner rectangular HDHMR pelmet dummy + 5 unified Celestial Blue loft doors spanning bay & SE Flamingo Pink mirror dresser.'
     },
     2: {
       name: 'Bedroom 2', width: 3300, length: 3560, entryWidth: 5185,
@@ -41,13 +42,13 @@
   if (!config) { app.textContent = 'Unknown room configuration.'; return; }
   const spec = {
     height: 2810,
-    soffit: roomNumber === 1 ? 2810 : 2690,
-    ceilingDrop: roomNumber === 1 ? 100 : 120,
+    soffit: 2690,
+    ceilingDrop: 120,
     board: 18,
     depth: 610,
     plinth: 101.6,
-    loftClear: roomNumber === 1 ? 682 : 304.8,
-    drawerFront: 203.2,
+    loftClear: roomNumber === 1 ? 562 : 304.8,
+    drawerFront: roomNumber === 1 ? 220 : 203.2,
     runner: 508,
     bedWidth: config.bed.width,
     bedLength: config.bed.length,
@@ -57,16 +58,16 @@
   app.innerHTML = `
     <header class="page-header"><div><h1>${config.name} / 04${roomNumber === 1 ? ' / Kids Room' : ' / Guest Room'}</h1><p>${config.width} x ${config.length} mm / Carpenter-measured fitout</p></div><nav aria-label="Room models"><a href="index.html">Overview</a><a href="living-dining.html">Living &amp; Dining</a><a href="bedroom-1.html" ${roomNumber === 1 ? 'aria-current="page"' : ''}>Bedroom 1</a><a href="bedroom-2.html" ${roomNumber === 2 ? 'aria-current="page"' : ''}>Bedroom 2</a><a href="master-bedroom.html">Master bedroom</a><a href="kitchen-design.html">Kitchen</a></nav><div class="revision">CARPENTER MEASURED<br>Revision 04</div></header>
     <div class="workbench"><section class="drawing" aria-label="Room drawing"><div class="toolbar"><select id="view" aria-label="Drawing view"><option value="overview">3D overview</option><option value="entry">Entrance perspective</option><option value="plan">Dimensioned plan</option><option value="wardrobe">Wardrobe elevation</option><option value="bed">Bed / headboard</option><option value="window">Window seat</option><option value="section">Wardrobe section</option><option value="component">Component dimensions</option></select><div class="actions"><button class="icon-button" id="reset" title="Reset room" aria-label="Reset room"><i data-lucide="rotate-ccw"></i></button><button class="icon-button" id="walk" title="Room walkthrough" aria-label="Room walkthrough" aria-pressed="false"><i data-lucide="footprints"></i></button><button class="icon-button" id="png" title="Export current view PNG" aria-label="Export current view PNG"><i data-lucide="camera"></i></button><button class="icon-button" id="print" title="Print coordination drawings" aria-label="Print coordination drawings"><i data-lucide="printer"></i></button></div></div><div id="viewport"><div id="loading" role="status">Loading ${config.name.toLowerCase()}...</div><div class="view-caption" id="view-caption"></div></div><div class="view-footer"><span>Millimetres / X right, Z down the supplied plan</span><span id="view-status" role="status"></span></div></section>
-    <aside><section><h3>Room Schedule</h3><dl><div><dt>Main room</dt><dd>${config.width} x ${config.length}</dd></div><div><dt>Wardrobe W x D</dt><dd>${roomNumber === 1 ? '880 x 610 (2380 w/ bed)' : '2300 overall (2220+80) x 610'}</dd></div><div><dt>Wardrobe doors / bays</dt><dd>${config.wardrobe.bays * 2} main${roomNumber === 1 ? ' + 6 west lofts' : ''} / ${config.wardrobe.bays}</dd></div><div><dt>Slab / cabinet top</dt><dd>${spec.height} / ${spec.soffit}${roomNumber === 2 ? ' (120 FC)' : ' (2110+700)'}</dd></div><div><dt>Loft clear height</dt><dd>${spec.loftClear} (${roomNumber === 1 ? '700 gross' : '1 ft*'})</dd></div><div><dt>Drawers per bay</dt><dd>${roomNumber === 1 ? '4 / W1 layout' : '4 / 5 / 4'}*</dd></div><div><dt>Drawer fronts W x H</dt><dd>${roomNumber === 1 ? '804' : '676'} x 203.2*</dd></div><div><dt>${roomNumber === 1 ? 'Wall-bed' : 'Storage-bed'} frame</dt><dd>${spec.bedWidth} x ${spec.bedLength}*</dd></div><div><dt>Mattress</dt><dd>${config.bed.mattress} x ${spec.mattressLength}*</dd></div>${roomNumber === 1 ? '<div><dt>East window wall</dt><dd>875 + 1800 + 875 = 3550</dd></div><div><dt>Murphy cabinet W x D</dt><dd>1500 x 740 (4 loft doors)</dd></div>' : '<div><dt>Wardrobe clear bay width</dt><dd>716</dd></div><div><dt>Used-clothes side clear</dt><dd>150*</dd></div><div><dt>Mirror / window seat</dt><dd>Removed</dd></div>'}</dl><p class="note">${roomNumber === 1 ? 'KBR carpenter sheet: 2810 total height = 2110 main + 700 loft. West wall 2380 (880 wardrobe + 1500 bed), east wall 3550 (875 + 1800 + 875) + south switchboard.' : 'GBR carpenter sheet: 2810 slab with 120 dummy false ceiling (2690 soffit) and 2300 fitted wardrobe run (2220 3-bay carcass + 80 scribe).'}</p></section>
+    <aside><section><h3>Room Schedule</h3><dl><div><dt>Main room</dt><dd>${config.width} x ${config.length}</dd></div><div><dt>Wardrobe W x D</dt><dd>${roomNumber === 1 ? '880 x 610 (2380 w/ bed)' : '2300 overall (2220+80) x 610'}</dd></div><div><dt>Wardrobe doors / bays</dt><dd>${config.wardrobe.bays * 2} main${roomNumber === 1 ? ' (to false ceiling)' : ''} / ${config.wardrobe.bays}</dd></div><div><dt>Slab / cabinet top</dt><dd>${spec.height} / ${spec.soffit}${roomNumber === 2 ? ' (120 FC)' : ' (120 curvy FC)'}</dd></div><div><dt>Loft clear height</dt><dd>${spec.loftClear} (${roomNumber === 1 ? 'Murphy & East lofts' : '1 ft*'})</dd></div><div><dt>Drawers per bay</dt><dd>${roomNumber === 1 ? '2 external (W1)' : '4 / 5 / 4'}*</dd></div><div><dt>Drawer fronts W x H</dt><dd>${roomNumber === 1 ? '876 x 220 (out)' : '676 x 203.2*'}</dd></div><div><dt>${roomNumber === 1 ? 'Wall-bed' : 'Storage-bed'} frame</dt><dd>${spec.bedWidth} x ${spec.bedLength}*</dd></div><div><dt>Mattress</dt><dd>${config.bed.mattress} x ${spec.mattressLength}*</dd></div>${roomNumber === 1 ? '<div><dt>East Vastu window run</dt><dd>875 NE Study + 1800 Bay + 875 SE Mirror</dd></div><div><dt>Curvy HDHMR dummies</dt><dd>Study upper + Bay curved ends + 160 door side</dd></div>' : '<div><dt>Wardrobe clear bay width</dt><dd>716</dd></div><div><dt>Used-clothes side clear</dt><dd>150*</dd></div><div><dt>Mirror / window seat</dt><dd>Removed</dd></div>'}</dl><p class="note">${roomNumber === 1 ? '2810 slab with 120 curvy false ceiling (2690 soffit): W1 wardrobe has 2 external drawers + full-height doors to ceiling, thick curved entrance dummy beside bed, HDHMR study dummy, curved-corner rectangular bay dummy & kids sky wallpaper.' : 'GBR carpenter sheet: 2810 slab with 120 dummy false ceiling (2690 soffit) and 2300 fitted wardrobe run (2220 3-bay carcass + 80 scribe).'}</p></section>
     <section><h3>Model States</h3><label class="toggle"><input type="checkbox" id="dimensions" checked>Dimensions</label><label class="toggle"><input type="checkbox" id="shell">Full room shell</label><label class="toggle"><input type="checkbox" id="wardrobe-doors">Wardrobe doors open</label><label class="toggle"><input type="checkbox" id="drawers">Wardrobe drawers open</label><label class="toggle"><input type="checkbox" id="bed-storage">${roomNumber === 1 ? 'Wall bed folded up' : 'Bed storage open'}</label><label class="toggle"><input type="checkbox" id="seat-storage">Window seat drawers open</label><label class="toggle"><input type="checkbox" id="dresser-storage">Mirror storage open</label><label class="toggle"><input type="checkbox" id="entry-door" checked>Entrance door open</label><label class="toggle"><input type="checkbox" id="ceiling">Ceiling</label></section>
-    <section class="checks-section"><h3>Clearances</h3><dl>${config.clearances.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl><div class="swatches"><span class="swatch"><i style="background:${config.palette.front}"></i>Matte colour</span><span class="swatch"><i style="background:#eeeade"></i>Ivory</span><span class="swatch"><i style="background:#b99570"></i>Oak</span></div><div class="checks"><output id="checks" role="status">Checks pending</output><small id="render-status">Renderer pending</small></div><p class="note">${roomNumber === 1 ? 'Kids room: adult-operated wall-bed hardware with anti-tip anchors, positive locks, controlled descent and pinch protection is essential. 1950 vertical frame keeps folded top (2070) clear under the 2110 loft datum. Pull-down hardware, window safety and safety-backed mirror need approval.' : 'Full wardrobe drawer extension leaves standing gap to bed; existing north window retained without bay seat or mirror cabinet.'} Model checks do not certify hardware or accessibility.</p></section></aside></div>
-    <section class="doc"><h2>Plan Interpretation</h2><p>${config.roomNote}</p><div class="table-wrap"><table><thead><tr><th>Basis</th><th>Model interpretation / hold</th></tr></thead><tbody><tr><td>Measurement screenshot</td><td>${config.openingNote}</td></tr><tr><td>Revised arrangement</td><td>${config.intent}</td></tr><tr><td>Window wall</td><td>${roomNumber === 1 ? '875-wide hidden-mirror wardrobe/storage, 1800-wide window seat (910 sill, 1200 window to 2110), and right-side 875-wide study = 3550 overall inside 3560 wall (+10 south scribe). Study desktop 550 deep, top 750; upper tinted glass storage 1250..2110; electrical switchboard on south return wall. Full-width 700-high window loft spans 3550 (5 shutters, Y 2110..2810).' : 'Existing north window only; no bay-seat furniture, overhead window cabinets or separate mirror cabinet. Bed remains X 100-2200, Z 430-2060. Bedside moved to the window end so the west wardrobe drawers can extend without striking it.'}</td></tr><tr><td>Bed and finish</td><td>${roomNumber === 1 ? 'West wall 2380 fitted run = flush 880 two-door wardrobe (Z 80..960) + 1500 Murphy cabinet (Z 960..2460, 740 D, 2810 H). Frame 1300 x 1950 with 1220 x 1880 mattress; fold pivot 120 clears under the 2110 loft shelf (2070 folded max). Four Murphy loft shutters + two wardrobe loft shutters = 6 west-wall loft doors.' : 'Storage bed 1630 x 2100 with 1524 x 2030 mattress; rounded headboard 1830 W x 2400 H x 100 D. Wardrobe fitted run = 2300 W (2220 three-bay carcass + 80 wall scribe) spanning X 0..2300 under the 120 false ceiling drop (2690 soffit).'}</td></tr><tr><td>Slab / ceiling datum</td><td>Carpenter height 2810 mm. ${roomNumber === 1 ? 'In KBR, 2110 mm main height + 700 mm loft reaches full 2810 mm slab; door tops at 2808 retain a 2 mm working joint.' : 'In GBR, a 120 mm dummy false ceiling drops finished wardrobe soffit to 2690 mm (2688 mm door tops).'} Confirm slab plumbness and ceiling framing before cutting.</td></tr><tr><td>Factory hold</td><td>Clean fitted appearance does not mean zero mechanical clearance. Retain 2-4 mm door joints and supplier movement tolerances. Verify wall plumb, ceiling framing, anchors, laminate thickness, glazing, edge bands, hinges and runners. Model only, not a cutting release.</td></tr></tbody></table></div></section>
+    <section class="checks-section"><h3>Clearances</h3><dl>${config.clearances.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl><div class="swatches"><span class="swatch"><i style="background:${config.palette.front}"></i>${roomNumber === 1 ? 'Celestial Blue 21082' : 'Matte colour'}</span><span class="swatch"><i style="background:${config.palette.panel}"></i>${roomNumber === 1 ? 'Flamingo Pink 22134' : 'Accent'}</span><span class="swatch"><i style="background:#b99570"></i>Oak</span></div><div class="checks"><output id="checks" role="status">Checks pending</output><small id="render-status">Renderer pending</small></div><p class="note">${roomNumber === 1 ? 'Kids room: adult-operated wall-bed hardware with anti-tip anchors, positive locks, controlled descent and pinch protection is essential. Study occupies the North-East corner under a closed HDHMR upper dummy (no open/glass storage over study); bay window features a rectangular loft plus curved-ends rectangular HDHMR dummy frame, W1 wardrobe has 2 external drawers with full-height doors to 2690 false ceiling, and unified Celestial Blue / Flamingo Pink blocking avoids checkerboard lofts.' : 'Full wardrobe drawer extension leaves standing gap to bed; existing north window retained without bay seat or mirror cabinet.'} Model checks do not certify hardware or accessibility.</p></section></aside></div>
+    <section class="doc"><h2>Plan Interpretation</h2><p>${config.roomNote}</p><div class="table-wrap"><table><thead><tr><th>Basis</th><th>Model interpretation / hold</th></tr></thead><tbody><tr><td>Measurement screenshot</td><td>${config.openingNote}</td></tr><tr><td>Revised arrangement</td><td>${config.intent}</td></tr><tr><td>Window wall</td><td>${roomNumber === 1 ? 'Vastu east-wall swap: North-East 875-wide study desk (Z 0..875, 550 deep, top 750, under-desk drawer) beneath a flush closed HDHMR upper dummy panel (Y 2110..2690) and kids sky wallpaper; center 1800-wide bay window seat crowned by a rectangular-with-curved-ends HDHMR dummy pelmet &amp; 3 unified Celestial Blue loft shutters (Y 2110..2690); South-East 875-wide Flamingo Pink hidden-mirror dresser + 2 upper loft doors.' : 'Existing north window only; no bay-seat furniture, overhead window cabinets or separate mirror cabinet. Bed remains X 100-2200, Z 430-2060. Bedside moved to the window end so the west wardrobe drawers can extend without striking it.'}</td></tr><tr><td>Bed and finish</td><td>${roomNumber === 1 ? 'West wall: Celestial Blue 880 wardrobe (2 external drawers Y 105..550 + full-height hinged doors Y 572..2688 up to the 2690 curvy false ceiling, no loft split) + 1500 Celestial Blue Murphy bed (4 unified loft doors 2110..2690) + 160 mm thick curved HDHMR dummy pillar (Z 2460..2620) closing the entrance side of the bed up to ceiling. Frame 1300 x 1950 with 1220 x 1880 mattress; fold pivot 120 clears under the 2110 loft shelf (2070 folded max).' : 'Storage bed 1630 x 2100 with 1524 x 2030 mattress; rounded headboard 1830 W x 2400 H x 100 D. Wardrobe fitted run = 2300 W (2220 three-bay carcass + 80 wall scribe) spanning X 0..2300 under the 120 false ceiling drop (2690 soffit).'}</td></tr><tr><td>Slab / ceiling datum</td><td>Carpenter height 2810 mm. ${roomNumber === 1 ? 'In KBR, a 120 mm curvy perimeter false ceiling drops finished soffits to 2690 mm (`2810 - 120`) so W1 wardrobe doors, Murphy loft, SE dresser loft, entrance dummy pillar, and NE study HDHMR dummy align along one sleek horizon.' : 'In GBR, a 120 mm dummy false ceiling drops finished wardrobe soffit to 2690 mm (2688 mm door tops).'} Confirm slab plumbness and ceiling framing before cutting.</td></tr><tr><td>Factory hold</td><td>Clean fitted appearance does not mean zero mechanical clearance. Retain 2-4 mm door joints and supplier movement tolerances. Verify wall plumb, ceiling framing, anchors, laminate thickness, glazing, edge bands, hinges and runners. Model only, not a cutting release.</td></tr></tbody></table></div></section>
     <section class="doc"><h2>Wardrobe / Internal Schedule</h2><p>${roomNumber === 1 ? '880-wide two-door wardrobe with 2110 main doors, 700-high 2-shutter loft, four 8-inch drawers, pull-down hanging rail and right-side 1500 Murphy cabinet (4 loft shutters).' : '2300-wide (2220 + 80 scribe) three-bay wardrobe, six full-height doors up to 2690 false ceiling soffit and 4 / 5 / 4 drawers with concealed entrance-side used-clothes pocket.'}</p><div class="table-wrap"><table><thead><tr><th>Item</th><th>Proposed size / quantity</th><th>Coordination note</th></tr></thead><tbody><tr><td>Carcass / doors</td><td>${roomNumber === 1 ? '880' : '2220 (+80 scribe = 2300)'} W x 610 D x ${spec.soffit} H; 18 panels, 8 back, 101.6 plinth</td><td>${roomNumber === 1 ? 'Main door height 1986.4 (Y 103.6..2090) + 2 loft doors 714 H (2110..2810); each leaf 436 wide.' : 'Full-height door 2584.4 H under 120 false ceiling drop (2690 soffit); each leaf 366 wide.'}</td></tr><tr><td>Clear bays / lofts</td><td>${roomNumber === 1 ? '1 x 844' : '3 x 716'} clear bay width; loft clear ${spec.loftClear}</td><td>Loft shelf 18 thick, top ${spec.soffit - 18 - spec.loftClear}; roof underside ${spec.soffit - 18}.</td></tr><tr><td>Drawer fronts</td><td>${roomNumber === 1 ? '4 x 804' : '13 x 676'} W x 203.2 H x 18</td><td>207.2 pitch with 4 separation. Outer stack allocation top 948.4, cap 966.4; centre top 1155.6, cap 1173.6.</td></tr><tr><td>Outer shelves / hanging</td><td>${roomNumber === 1 ? 'Pull-down rail 2000 (pivot 1580, 420 arms)' : 'Shelf centres 1170, 1390, 1610; rail 2110 / 2210'}</td><td>${roomNumber === 1 ? 'Pull-down rail clears under the 2110 loft datum (lowered ~1300). Short garments only.' : 'Entrance-end upper clear width reduces by 150 side pocket + 18 divider. Short garments only.'}</td></tr>${roomNumber === 2 ? '<tr><td>Hidden used-clothes pocket</td><td>150 clear X-depth x 565 along Z; starts above cap 966.4</td><td>Side door 550 along Z x ' + ((spec.soffit - spec.board - spec.loftClear - 18) - 1100).toFixed(1) + ' H x 18, Y 1100..' + (spec.soffit - spec.board - spec.loftClear - 18).toFixed(1) + ', flush opaque finish.</td></tr>' : ''}<tr><td>Hardware</td><td>${roomNumber === 1 ? '4' : '13'} pairs nominal 508 runners; ${config.wardrobe.bays * 4} straighteners</td><td>Exact Quadro SKU, hinge swing, notching, depth, loads, clips, safety locks and glass specification remain unapproved. No certified drilling or cutting dimensions.</td></tr></tbody></table></div></section>
     <section class="doc" id="factory"><h2>Component Dimensions / Factory Review</h2><p><strong>MODEL ENVELOPES ONLY / NOT RELEASED FOR CUTTING.</strong> W x H x D are in the component's local axes, not the rotated room axes. Assemblies and their constituent panels must not be added together. Grain direction, joints, edge-band deductions, laminate thickness, glass rebates and hardware machining are not defined.</p><div class="part-controls"><select id="part-select" aria-label="Component"></select><button id="inspect-part"><i data-lucide="box"></i>Inspect</button><button id="parts-csv"><i data-lucide="download"></i>Dimensions CSV</button></div><p id="part-size" role="status"></p><div class="table-wrap"><table id="parts-table"><thead><tr><th>ID / module / component</th><th>Type / quantity</th><th>Model W x H x D</th><th>Finish / release</th></tr></thead><tbody id="part-rows"></tbody></table></div></section>
     <section class="doc"><h2>Reference Direction</h2><p>Original images alongside the proposed model. Perspective renders are not dimensioned shop drawings.</p><div class="reference-grid"><figure><a href="bedroom${roomNumber}-1.png"><img src="bedroom${roomNumber}-1.png" alt="Bedroom ${roomNumber} first supplied design reference" loading="lazy"></a><figcaption>Bedroom ${roomNumber} / supplied reference 1</figcaption></figure><figure><a href="bedroom${roomNumber}-2.png"><img src="bedroom${roomNumber}-2.png" alt="Bedroom ${roomNumber} second supplied design reference" loading="lazy"></a><figcaption>Bedroom ${roomNumber} / supplied reference 2</figcaption></figure></div></section>
     <footer>Revision 03 / Interactive HTML model, not a native SketchUp file. Three.js and icons load from the internet. <a href="floor%20plan%20measurement.pdf">Floor-plan source</a></footer>`;
   const loading = document.getElementById('loading');
-  document.getElementById('dresser-storage').closest('section').insertAdjacentHTML('beforeend', `<div ${roomNumber === 2 ? 'hidden' : ''}><label class="toggle"><input type="checkbox" id="pull-down">Lower W1 hanging rail</label><label class="toggle"><input type="checkbox" id="study-glass">Open study glass</label><label class="toggle"><input type="checkbox" id="loft-doors">Open window / bed lofts</label></div>`);
+  document.getElementById('dresser-storage').closest('section').insertAdjacentHTML('beforeend', `<div ${roomNumber === 2 ? 'hidden' : ''}><label class="toggle"><input type="checkbox" id="pull-down">Lower W1 hanging rail</label><label class="toggle" hidden><input type="checkbox" id="study-glass">Open study glass</label><label class="toggle"><input type="checkbox" id="loft-doors">Open bed &amp; bay/dresser lofts</label></div>`);
   if (roomNumber === 2) {
     for (const name of ['seat-storage', 'dresser-storage']) document.getElementById(name).closest('label').style.display = 'none';
     document.getElementById('wardrobe-doors').closest('section').insertAdjacentHTML('beforeend', '<label class="toggle"><input type="checkbox" id="used-clothes">Open used-clothes side storage</label>');
@@ -101,13 +102,39 @@
     let controls = new OrbitControls(activeCamera, renderer.domElement);
     controls.enableDamping = true;
     const groups = {};
-    for (const name of ['floor', 'walls', 'openings', 'wardrobe', 'bed', 'headboard', 'bedside', 'seat', 'dresser', 'study', 'bridge', 'ceiling', 'dimensions', 'section', 'component']) {
+    for (const name of ['floor', 'walls', 'openings', 'wardrobe', 'bed', 'headboard', 'bedside', 'seat', 'dresser', 'study', 'activity', 'bridge', 'ceiling', 'dimensions', 'section', 'component']) {
       groups[name] = new THREE.Group(); groups[name].name = name; scene.add(groups[name]);
     }
     const material = (color, extra = {}) => new THREE.MeshStandardMaterial({color, roughness: .78, ...extra});
+    function makeKidsWallpaperMat() {
+      const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#faf5ee'; ctx.fillRect(0, 0, 512, 512);
+      const drawCloud = (x, y, s, c) => {
+        ctx.fillStyle = c; ctx.beginPath();
+        ctx.arc(x, y, 24 * s, 0, Math.PI * 2); ctx.arc(x + 22 * s, y - 10 * s, 28 * s, 0, Math.PI * 2);
+        ctx.arc(x + 48 * s, y, 22 * s, 0, Math.PI * 2); ctx.fill();
+      };
+      ctx.globalAlpha = 0.28;
+      drawCloud(70, 120, 1.0, '#7ab8e8'); drawCloud(310, 95, 0.85, '#fcabc1');
+      drawCloud(190, 270, 0.9, '#fcabc1'); drawCloud(380, 320, 1.1, '#7ab8e8');
+      drawCloud(85, 420, 0.8, '#7ab8e8'); drawCloud(290, 445, 0.95, '#fcabc1');
+      ctx.globalAlpha = 0.35; ctx.strokeStyle = '#c49d62'; ctx.lineWidth = 2.5;
+      for (const [sx, sy] of [[180, 75], [430, 185], [60, 245], [275, 195], [160, 370], [440, 430]]) {
+        ctx.beginPath(); ctx.moveTo(sx - 8, sy); ctx.lineTo(sx + 8, sy); ctx.moveTo(sx, sy - 8); ctx.lineTo(sx, sy + 8); ctx.stroke();
+      }
+      ctx.globalAlpha = 0.16; ctx.strokeStyle = '#fc8eac'; ctx.lineWidth = 4;
+      for (const ax of [128, 384]) { ctx.beginPath(); ctx.arc(ax, 512, 95, Math.PI, 0); ctx.stroke(); }
+      const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 2); tex.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshStandardMaterial({map: tex, roughness: .92});
+    }
     const finishes = {
       ivory: material('#eeeade'), oak: material('#b99570'), edge: material('#8c775e'),
+      dummy: material('#f0ebe3', {roughness: .88}),
       front: material(config.palette.front, {roughness: .94}), panel: material(config.palette.panel),
+      blue: material('#4997d0', {roughness: .88}), pink: material('#fc8eac', {roughness: .88}),
+      kidsWall: roomNumber === 1 ? makeKidsWallpaperMat() : material('#f2f1e9'),
       fabric: material(config.palette.fabric), accent: material(config.palette.accent), linen: material('#f4f3ec'),
       dark: material('#424b46'), wall: material('#f2f1e9'), floor: material('#d6d6cb'),
       metal: material('#9da8a2', {metalness: .7, roughness: .25}), brass: material('#a8864d', {metalness: .65, roughness: .35}),
@@ -191,8 +218,8 @@
     for (const frameX of [0, windowWidth / 2, windowWidth]) box(windowGroup, 30, winH, 55, frameX, winMid, 0, 'metal');
     for (const frameY of [winSill, winTop]) box(windowGroup, windowWidth + 30, 30, 55, windowWidth / 2, frameY, 0, 'metal');
     for (const paneX of [windowWidth / 4, windowWidth * .75]) box(windowGroup, windowWidth / 2 - 30, winH - 30, 8, paneX, winMid, 0, 'glass');
-    const pelmetY = roomNumber === 1 ? winTop - 30 : 2390;
-    box(windowGroup, windowWidth + 160, 45, 120, windowWidth / 2, pelmetY, 30, 'oak');
+    const pelmetY = roomNumber === 1 ? winTop - 24 : 2390;
+    if (roomNumber !== 1) box(windowGroup, windowWidth + 160, 45, 120, windowWidth / 2, pelmetY, 30, 'oak');
     for (const curtainX of [80, windowWidth - 80]) for (let pleat = 0; pleat < 5; pleat++) rod(windowGroup, [curtainX + (pleat - 2) * 24, 480, 55], [curtainX + (pleat - 2) * 24, pelmetY - 20, 55], 19, 'linen');
     const doorPivot = new THREE.Group(); doorPivot.position.set(config.entrance.hinge[0], 0, config.entrance.hinge[1]); groups.openings.add(doorPivot);
     box(doorPivot, config.entrance.width - 25, 2210, 35, config.entrance.width / 2, 1105, 0, 'ivory');
@@ -215,7 +242,7 @@
     const wardrobeWidth = config.wardrobe.width, bayCount = config.wardrobe.bays, clearBay = (wardrobeWidth - (bayCount + 1) * spec.board) / bayCount;
     const loftTop = spec.soffit - spec.board, loftBottom = loftTop - spec.loftClear;
     const carcassHeight = spec.soffit - spec.plinth, carcassCenter = (spec.soffit + spec.plinth) / 2;
-    const doorHeight = roomNumber === 1 ? (loftBottom - spec.board - spec.plinth - 4) : (carcassHeight - 4);
+    const doorHeight = roomNumber === 1 ? (spec.soffit - 574) : (carcassHeight - 4);
     const wardrobeDoors = [], drawers = [], loftShelves = [], loftDoors = [], studyDoors = [];
     let pullDownPivot = null, pullDownClothes = null, murphyLoftShelf = null, usedClothesPivot = null;
     box(wardrobe, wardrobeWidth, 101.6, 550, wardrobeWidth / 2, 50.8, 275, 'dark', 'Recessed plinth envelope', 'W');
@@ -228,33 +255,39 @@
       } else box(wardrobe, 18, carcassHeight, 610, 9 + division * (clearBay + 18), carcassCenter, 305, 'ivory', 'Vertical carcass panel', 'W');
     }
     for (const shelfY of [110.6, spec.soffit - 9]) box(wardrobe, wardrobeWidth - 36, 18, 592, wardrobeWidth / 2, shelfY, 304, 'ivory', 'Base / roof panel', 'W');
-    function drawer(parent, module, width, bottom, centerX, frontZ, travel, collection, frontHeight = 203.2, depth = 508) {
+    function drawer(parent, module, width, bottom, centerX, frontZ, travel, collection, frontHeight = 203.2, depth = 508, frontFinish = 'ivory', boxWidth = width) {
       const group = new THREE.Group(); parent.add(group); group.position.set(centerX, bottom, 0);
-      box(group, width, frontHeight, 18, 0, frontHeight / 2, frontZ, 'ivory', 'Drawer front', module);
-      box(group, width - 36, 12, depth, 0, 24, frontZ - depth / 2 - 9, 'ivory', 'Drawer bottom', module);
-      for (const sideX of [-(width - 18) / 2, (width - 18) / 2]) box(group, 18, frontHeight - 51, depth, sideX, (frontHeight - 51) / 2 + 30, frontZ - depth / 2 - 9, 'ivory', 'Drawer side', module);
-      box(group, width - 36, frontHeight - 51, 18, 0, (frontHeight - 51) / 2 + 30, frontZ - depth, 'ivory', 'Drawer rear', module);
-      box(group, width - 30, 22, 8, 0, frontHeight - 25, frontZ + 28, 'dark');
-      for (const railX of [-(width - 70) / 2, (width - 70) / 2]) box(group, 20, 16, depth, railX, 10, frontZ - depth / 2 - 9, 'metal');
-      register(group, module, 'Drawer assembly including pull', [width, frontHeight, depth + 41], 'ivory', 'Assembly');
+      box(group, width, frontHeight, 18, 0, frontHeight / 2, frontZ, frontFinish, 'Drawer front', module);
+      box(group, boxWidth - 36, 12, depth, 0, 24, frontZ - depth / 2 - 9, 'ivory', 'Drawer bottom', module);
+      for (const sideX of [-(boxWidth - 18) / 2, (boxWidth - 18) / 2]) box(group, 18, frontHeight - 51, depth, sideX, (frontHeight - 51) / 2 + 30, frontZ - depth / 2 - 9, 'ivory', 'Drawer side', module);
+      box(group, boxWidth - 36, frontHeight - 51, 18, 0, (frontHeight - 51) / 2 + 30, frontZ - depth, 'ivory', 'Drawer rear', module);
+      box(group, width - 30, 22, 8, 0, frontHeight - 25, frontZ + 28, frontFinish === 'ivory' ? 'dark' : 'brass');
+      for (const railX of [-(boxWidth - 70) / 2, (boxWidth - 70) / 2]) box(group, 20, 16, depth, railX, 10, frontZ - depth / 2 - 9, 'metal');
+      register(group, module, 'Drawer assembly including pull', [width, frontHeight, depth + 41], frontFinish, 'Assembly');
       collection.push({group, travel, width, frontHeight}); return group;
     }
     for (let bay = 0; bay < bayCount; bay++) {
-      const left = 18 + bay * (clearBay + 18), center = left + clearBay / 2, count = bay === 1 ? 5 : 4;
-      const capTop = 119.6 + count * 207.2 + 18;
+      const left = 18 + bay * (clearBay + 18), center = left + clearBay / 2, count = roomNumber === 1 ? 2 : (bay === 1 ? 5 : 4);
+      const capTop = roomNumber === 1 ? 568 : (119.6 + count * 207.2 + 18);
       const upperLeft = left + (roomNumber === 2 && bay === 0 ? 168 : 0), upperWidth = left + clearBay - upperLeft, upperCenter = upperLeft + upperWidth / 2;
-      for (let index = 0; index < count; index++) drawer(wardrobe, `C${bay + 1}`, clearBay - 40, 121.6 + index * 207.2, center, 550, 508, drawers);
-      box(wardrobe, clearBay, 18, 565, center, capTop - 9, 290.5, 'ivory', 'Drawer stack cap', 'W');
-      loftShelves.push(box(wardrobe, clearBay, 18, 565, center, loftBottom - 9, 290.5, 'ivory', 'One-foot loft shelf', 'W'));
-      box(wardrobe, clearBay * .65, 180, 380, center, loftBottom + 90, 230, 'fabric');
-      const railY = roomNumber === 1 ? 2000 : (bay === 1 ? 2110 : 2210);
       if (roomNumber === 1) {
-        pullDownPivot = new THREE.Group(); pullDownPivot.position.set(center, 1580, 300); wardrobe.add(pullDownPivot);
+        for (let index = 0; index < 2; index++) drawer(wardrobe, 'C1', 876, 105.6 + index * 224, center, 602, 508, drawers, 220, 508, 'blue', clearBay - 40);
+        box(wardrobe, clearBay, 18, 565, center, 559, 290.5, 'ivory', 'External drawer cap shelf', 'W');
+        box(wardrobe, clearBay, 18, 500, center, 2190, 280, 'ivory', 'Upper full-height shelf', 'W');
+      } else {
+        for (let index = 0; index < count; index++) drawer(wardrobe, `C${bay + 1}`, clearBay - 40, 121.6 + index * 207.2, center, 550, 508, drawers);
+        box(wardrobe, clearBay, 18, 565, center, capTop - 9, 290.5, 'ivory', 'Drawer stack cap', 'W');
+        loftShelves.push(box(wardrobe, clearBay, 18, 565, center, loftBottom - 9, 290.5, 'ivory', 'One-foot loft shelf', 'W'));
+        box(wardrobe, clearBay * .65, 180, 380, center, loftBottom + 90, 230, 'fabric');
+      }
+      const railY = roomNumber === 1 ? 1980 : (bay === 1 ? 2110 : 2210);
+      if (roomNumber === 1) {
+        pullDownPivot = new THREE.Group(); pullDownPivot.position.set(center, 1560, 300); wardrobe.add(pullDownPivot);
         rod(pullDownPivot, [-clearBay / 2 + 35, 420, 0], [clearBay / 2 - 35, 420, 0], 12, 'metal');
         for (const armX of [-clearBay / 2 + 45, clearBay / 2 - 45]) rod(pullDownPivot, [armX, 0, 0], [armX, 420, 0], 12, 'metal');
         rod(pullDownPivot, [0, 420, 0], [0, -100, 0], 9, 'dark');
       } else rod(wardrobe, [upperLeft + 35, railY, 290], [left + clearBay - 35, railY, 290], 12, 'metal');
-      if (bay !== 1) for (const shelfY of [1170, 1390, 1610]) {
+      if (bay !== 1) for (const shelfY of (roomNumber === 1 ? [860, 1180] : [1170, 1390, 1610])) {
         box(wardrobe, upperWidth, 18, 500, upperCenter, shelfY, 280, 'ivory', 'Outer shelf', 'W');
         box(wardrobe, Math.min(370, upperWidth - 40), 75, 330, upperCenter, shelfY + 47, 240, 'fabric');
       }
@@ -270,20 +303,13 @@
         const doorWidth = wardrobeWidth / (bayCount * 2) - 4;
         const pivot = new THREE.Group(); wardrobe.add(pivot);
         const hingeX = bay * wardrobeWidth / bayCount + (leaf ? wardrobeWidth / bayCount - 2 : 2), direction = leaf ? -1 : 1;
-        pivot.position.set(hingeX, 103.6, 602);
+        pivot.position.set(hingeX, roomNumber === 1 ? 572 : 103.6, 602);
         const centerX = direction * doorWidth / 2;
-        box(pivot, doorWidth, doorHeight, 19, centerX, doorHeight / 2, 0, bay === 1 ? 'ivory' : 'front', roomNumber === 1 ? 'Main wardrobe door' : 'Full-height door', 'D');
-        box(pivot, 12, 420, 28, direction * (doorWidth - 45), Math.min(1270, doorHeight - 300), 25, 'brass');
-        const rodLen = Math.min(2200, doorHeight - 160);
+        box(pivot, doorWidth, doorHeight, 19, centerX, doorHeight / 2, 0, bay === 1 ? 'ivory' : 'front', roomNumber === 1 ? 'Full-height door above 2 drawers' : 'Full-height door', 'D');
+        box(pivot, 12, 420, 28, direction * (doorWidth - 45), Math.min(920, doorHeight - 300), 25, 'brass');
+        const rodLen = Math.min(2000, doorHeight - 160);
         for (const inset of [55, doorWidth - 55]) box(pivot, 14, rodLen, 8, direction * inset, doorHeight / 2, -13.5, 'metal', 'Door straightener envelope', 'H');
         wardrobeDoors.push({pivot, angle: direction * -Math.PI * .5});
-        if (roomNumber === 1) {
-          const loftDoorH = spec.soffit - loftBottom + 14;
-          const loftPivot = new THREE.Group(); wardrobe.add(loftPivot);
-          loftPivot.position.set(hingeX, loftBottom - 16, 602);
-          box(loftPivot, doorWidth, loftDoorH, 19, centerX, loftDoorH / 2, 0, 'front', 'Wardrobe loft shutter', 'D');
-          loftDoors.push({pivot: loftPivot, angle: direction * -Math.PI / 2});
-        }
       }
     }
     footprint(wardrobe, wardrobeWidth, 641, 'Wardrobe including pulls');
@@ -310,13 +336,66 @@
     box(bedLift, bedWidth, 25, bedLength, bedCenter, 337.5, bedMidZ, 'oak', 'Bed deck', 'B');
     box(bedLift, config.bed.mattress, 200, spec.mattressLength, bedCenter, 450, bedMidZ, 'linen');
     box(bedLift, config.bed.mattress + 6, 35, Math.min(820, bedLength * .39), bedCenter, 565, bedLength * .73, 'fabric');
-    for (const pillowX of [bedWidth * .26, bedWidth * .74]) { const pillow = box(bedLift, 550, 115, 400, pillowX, 600, 280, 'linen'); pillow.rotation.x = -.12; }
-    box(bedLift, 420, 130, 250, bedCenter, 620, 480, 'accent');
+    for (const pillowX of [bedWidth * .26, bedWidth * .74]) { const pillow = box(bedLift, 550, roomNumber === 1 ? 80 : 115, 400, pillowX, roomNumber === 1 ? 565 : 600, 280, 'linen'); pillow.rotation.x = -.08; }
+    box(bedLift, 420, roomNumber === 1 ? 75 : 130, 250, bedCenter, roomNumber === 1 ? 575 : 620, 480, 'accent');
     const wallBedFold = new THREE.Group();
     if (roomNumber === 1) {
       const children = [...bed.children]; bed.add(wallBedFold); wallBedFold.position.y = 120;
       for (const child of children) { wallBedFold.add(child); child.position.y -= 120; }
-      box(wallBedFold, bedWidth, 18, bedLength, bedCenter, -110, bedMidZ, 'front', 'Murphy flush fascia panel', 'WB');
+      box(wallBedFold, bedWidth, 14, bedLength, bedCenter, -104, bedMidZ, 'blue', 'Murphy Princess Celestial Blue 21082 backing panel', 'WB');
+      // Princess Round-Round Fold-Up Fascia Design (Celestial Blue 21082 + Flamingo Pink 22134 + Chalk + Brass)
+      const pArchOuter = new THREE.Shape();
+      pArchOuter.moveTo(75, 75); pArchOuter.lineTo(1225, 75); pArchOuter.lineTo(1225, 1270);
+      pArchOuter.absarc(bedCenter, 1270, 575, 0, Math.PI, false); pArchOuter.closePath();
+      const pArchHole = new THREE.Path();
+      pArchHole.moveTo(145, 145); pArchHole.lineTo(1155, 145); pArchHole.lineTo(1155, 1270);
+      pArchHole.absarc(bedCenter, 1270, 505, 0, Math.PI, false); pArchHole.closePath();
+      pArchOuter.holes.push(pArchHole);
+      const pArchMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(pArchOuter, {depth: 4, bevelEnabled: false, curveSegments: 36}), finishes.pink);
+      pArchMesh.rotation.x = Math.PI / 2; pArchMesh.position.y = -111;
+      wallBedFold.add(pArchMesh);
+      register(pArchMesh, 'WB', 'Murphy Princess Flamingo Pink Scalloped Portal Arch', [1150, 4, 1770], 'pink');
+      const pInnerSh = new THREE.Shape();
+      pInnerSh.moveTo(155, 155); pInnerSh.lineTo(1145, 155); pInnerSh.lineTo(1145, 1270);
+      pInnerSh.absarc(bedCenter, 1270, 495, 0, Math.PI, false); pInnerSh.closePath();
+      const pInnerMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(pInnerSh, {depth: 2.5, bevelEnabled: false, curveSegments: 32}), finishes.dummy);
+      pInnerMesh.rotation.x = Math.PI / 2; pInnerMesh.position.y = -111;
+      wallBedFold.add(pInnerMesh);
+      // Layered Concentric Round Circles & Princess Cloud Bubbles (y >= -119.5 so clears floor when bed open)
+      const roundDiscs = [
+        [bedCenter, 1090, 260, 3.5, -112.8, 'blue'],
+        [bedCenter, 1090, 205, 3.5, -114.8, 'pink'],
+        [bedCenter, 1090, 145, 3.5, -116.5, 'dummy'],
+        [bedCenter, 1090, 88, 3.0, -118.0, 'blue'],
+        [440, 1510, 95, 3.5, -114.0, 'blue'],
+        [860, 1510, 95, 3.5, -114.0, 'blue'],
+        [bedCenter, 1585, 122, 4.0, -115.5, 'pink'],
+        [305, 1405, 38, 3.0, -114.5, 'brass'],
+        [995, 1405, 38, 3.0, -114.5, 'brass'],
+        [375, 580, 165, 3.5, -113.8, 'pink'],
+        [375, 580, 102, 3.5, -115.8, 'blue'],
+        [375, 580, 48, 3.0, -117.5, 'dummy'],
+        [915, 620, 180, 3.5, -113.8, 'blue'],
+        [915, 620, 112, 3.5, -115.8, 'pink'],
+        [915, 620, 52, 3.0, -117.5, 'dummy'],
+        [610, 310, 118, 3.5, -113.8, 'pink'],
+        [610, 310, 66, 3.0, -116.0, 'blue'],
+        [225, 890, 34, 4.0, -116.0, 'brass'],
+        [1075, 890, 34, 4.0, -116.0, 'brass']
+      ];
+      for (const [dx, dz, dr, dh, dy, dmat] of roundDiscs) {
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(dr, dr, dh, 32), finishes[dmat]);
+        disc.position.set(dx, dy, dz);
+        wallBedFold.add(disc);
+      }
+      // 3-Peak Princess Tiara Crown Accent at Center of Hero Medallion
+      const crownSh = new THREE.Shape();
+      crownSh.moveTo(598, 1065); crownSh.lineTo(702, 1065); crownSh.lineTo(712, 1118);
+      crownSh.lineTo(680, 1094); crownSh.lineTo(bedCenter, 1132);
+      crownSh.lineTo(620, 1094); crownSh.lineTo(588, 1118); crownSh.closePath();
+      const crownMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(crownSh, {depth: 2.5, bevelEnabled: false}), finishes.brass);
+      crownMesh.rotation.x = Math.PI / 2; crownMesh.position.y = -117.0;
+      wallBedFold.add(crownMesh);
     }
     footprint(bed, bedWidth, bedLength, 'Deployed bed frame');
     positionGroup(groups.headboard, [config.bed.x, config.bed.z], config.bed.rotation);
@@ -330,14 +409,26 @@
       for (let leaf = 0; leaf < 4; leaf++) {
         const pivot = new THREE.Group(); groups.headboard.add(pivot); const direction = leaf < 2 ? 1 : -1;
         pivot.position.set(leaf < 2 ? -100 + leaf * murphyLoftW / 4 + 2 : -100 + (leaf + 1) * murphyLoftW / 4 - 2, loftBottom - 16, 210);
-        box(pivot, murphyLeafW, murphyLoftH, 19, direction * murphyLeafW / 2, murphyLoftH / 2, 0, 'front', 'Murphy loft shutter', 'WB');
+        box(pivot, murphyLeafW, murphyLoftH, 19, direction * murphyLeafW / 2, murphyLoftH / 2, 0, 'blue', 'Murphy loft shutter', 'WB');
         loftDoors.push({pivot, angle: direction * -Math.PI / 2});
       }
       box(groups.headboard, bedWidth - 20, 430, 30, bedCenter, 650, -490, 'fabric', 'Wall-bed head cushion', 'WB');
-      if (loftBottom - 18 > 2080) box(groups.headboard, bedWidth + 164, loftBottom - 18 - 2080, 19, bedCenter, (loftBottom - 18 + 2080) / 2, 210, 'front', 'Murphy loft transom closure', 'F');
-      for (const sideX of [-42, bedWidth + 42]) box(groups.headboard, 80, 2080, 19, sideX, 1040, 210, 'front', 'Murphy side closure', 'F');
-      box(wardrobe, 65, spec.soffit, 19, wardrobeWidth + 32.5, spec.soffit / 2, 602, 'front', 'North wall scribe filler', 'F');
-      box(wardrobe, 15, spec.soffit, 19, -7.5, spec.soffit / 2, 602, 'front', 'Wardrobe-to-Murphy 15mm hinge clearance strip', 'F');
+      box(groups.headboard, bedWidth + 140, 1210, 6, bedCenter, 1470, -499, 'kidsWall', 'Murphy alcove kids cloud wallpaper (revealed when bed open)', 'WB');
+      box(groups.headboard, bedWidth + 80, 10, 14, bedCenter, 870, -492, 'glow');
+      if (loftBottom - 18 > 2080) box(groups.headboard, bedWidth + 164, loftBottom - 18 - 2080, 19, bedCenter, (loftBottom - 18 + 2080) / 2, 210, 'blue', 'Murphy loft transom closure', 'F');
+      for (const sideX of [-42, bedWidth + 42]) box(groups.headboard, 80, 2080, 19, sideX, 1040, 210, 'blue', 'Murphy side closure', 'F');
+      box(wardrobe, 40, spec.soffit, 19, wardrobeWidth + 20, spec.soffit / 2, 602, 'blue', 'North wall scribe filler', 'F');
+      box(wardrobe, 40, spec.soffit, 19, -20, spec.soffit / 2, 602, 'blue', 'Wardrobe-to-Murphy 40mm hinge clearance strip', 'F');
+      // Thicker Curved-Corner HDHMR Dummy Pillar on Door-Entrance Side of Bed up to False Ceiling (Z 2460..2620, X 9..740)
+      const entPillarSh = new THREE.Shape();
+      entPillarSh.moveTo(-100, 511); entPillarSh.lineTo(-260, 511);
+      entPillarSh.lineTo(-260, -80); entPillarSh.quadraticCurveTo(-260, -220, -120, -220);
+      entPillarSh.lineTo(-100, -220); entPillarSh.closePath();
+      const entPillar = new THREE.Mesh(new THREE.ExtrudeGeometry(entPillarSh, {depth: spec.soffit, bevelEnabled: false, curveSegments: 24}), finishes.dummy);
+      entPillar.rotation.x = -Math.PI / 2;
+      groups.headboard.add(entPillar);
+      register(entPillar, 'DM', 'Entrance-Side Curved Thick HDHMR Dummy Pillar (160x731x2690)', [160, spec.soffit, 731], 'dummy');
+      box(groups.headboard, 16, spec.soffit - 60, 8, -245, spec.soffit / 2, 222, 'glow');
     } else {
       const arch = new THREE.Shape(); arch.moveTo(-100, 0); arch.lineTo(1730, 0); arch.lineTo(1730, 1485); arch.absarc(815, 1485, 915, 0, Math.PI, false); arch.lineTo(-100, 0);
       const back = new THREE.Mesh(new THREE.ExtrudeGeometry(arch, {depth: 92, bevelEnabled: false, curveSegments: 48}), finishes.panel); back.position.z = -100; groups.headboard.add(back);
@@ -363,6 +454,15 @@
     for (const sideX of [9, seatWidth / 2, seatWidth - 9]) box(seat, 18, 332, 500, sideX, 246, 250, 'oak', 'Seat side / divider', 'S');
     box(seat, seatWidth, 18, 500, seatWidth / 2, 403, 250, 'oak', 'Seat top', 'S');
     box(seat, seatWidth - 12, 38, 488, seatWidth / 2, 431, 250, 'fabric');
+    for (const [bx, rotZ] of [[138, 0.11], [seatWidth - 138, -0.11]]) {
+      const sideBack = box(seat, 105, 460, 420, bx, 680, 245, 'fabric', 'Bay window padded side backrest', 'S');
+      sideBack.rotation.z = rotZ;
+      const bolster = new THREE.Mesh(new THREE.CylinderGeometry(58, 58, 360, 16), finishes.blue);
+      bolster.rotation.x = Math.PI / 2;
+      bolster.position.set(bx + (rotZ > 0 ? 46 : -46), 515, 245);
+      seat.add(bolster);
+    }
+    for (const [pz, pf] of [[310, 'blue'], [1490, 'pink']]) box(seat, 260, 140, 130, pz, 520, 180, pf);
     for (let index = 0; index < 2; index++) drawer(seat, 'SD', seatWidth / 2 - 30, 91, seatWidth * (index ? .75 : .25), 485, 350, seatDrawers, 290, 400);
     footprint(seat, seatWidth, 520, 'Window seat including pulls');
     }
@@ -371,60 +471,152 @@
     const mirrorPivot = new THREE.Group();
     let hiddenMirror = null;
     if (roomNumber === 1) {
-    const mirrorH = loftBottom - 18;
+    const mirrorH = loftBottom - 18; // 2092 carcass beneath 2110..2810 rectangular loft
     for (const sideX of [9, mirrorWidth - 9]) box(dresser, 18, mirrorH, 400, sideX, mirrorH / 2, 200, 'oak', 'Mirror cabinet side', 'M');
     box(dresser, mirrorWidth - 36, mirrorH, 8, mirrorWidth / 2, mirrorH / 2, 4, 'oak', 'Mirror cabinet back', 'M');
     for (const shelfY of [110, 460, 810, 1160, 1510, 1860, mirrorH - 9]) box(dresser, mirrorWidth - 36, 18, 370, mirrorWidth / 2, shelfY, 193, 'oak', 'Mirror storage shelf', 'M');
     dresser.add(mirrorPivot); mirrorPivot.position.set(mirrorWidth - 20, 110, 405);
-    const mirrorCenter = (roomNumber === 1 ? -1 : 1) * (mirrorWidth - 40) / 2, mirrorDoorH = mirrorH - 130;
-    box(mirrorPivot, mirrorWidth - 40, mirrorDoorH, 20, mirrorCenter, mirrorDoorH / 2, 0, 'oak', 'Mirror door backing', 'M');
+    const mirrorCenter = -(mirrorWidth - 40) / 2, mirrorDoorH = mirrorH - 130;
+    box(mirrorPivot, mirrorWidth - 40, mirrorDoorH, 20, mirrorCenter, mirrorDoorH / 2, 0, 'pink', 'Mirror door Flamingo Pink', 'M');
+    box(mirrorPivot, 14, 340, 20, -mirrorWidth + 68, 950, 16, 'brass');
     hiddenMirror = box(mirrorPivot, mirrorWidth - 64, mirrorDoorH - 24, 6, mirrorCenter, mirrorDoorH / 2, -13, 'mirror', 'Hidden inside-face mirror', 'M');
     footprint(dresser, mirrorWidth, 421, 'Mirror storage');
     }
+    let rectBayLoft = null;
     if (roomNumber === 1) {
-    positionGroup(groups.bridge, [3630, 0], config.seat.rotation);
-    const bridgeWidth = 3550, bridgeHeight = spec.soffit - (loftBottom - 18), bridgeCount = 5;
-    box(groups.bridge, bridgeWidth, 18, 400, bridgeWidth / 2, loftBottom - 9, 200, 'oak', 'Full-width window loft bottom', 'O');
-    box(groups.bridge, bridgeWidth, 18, 400, bridgeWidth / 2, spec.soffit - 9, 200, 'oak', 'Window bridge roof', 'O');
-    for (let division = 0; division <= bridgeCount; division++) box(groups.bridge, 18, bridgeHeight - 36, 400, 9 + division * (bridgeWidth - 18) / bridgeCount, (loftTop + loftBottom) / 2, 200, 'oak', 'Bridge vertical panel', 'O');
-    for (let leaf = 0; leaf < bridgeCount; leaf++) {
-      const pivot = new THREE.Group(); groups.bridge.add(pivot); pivot.position.set(leaf * bridgeWidth / bridgeCount + 2, loftBottom - 16, 405);
-      box(pivot, bridgeWidth / bridgeCount - 4, bridgeHeight - 4, 19, (bridgeWidth / bridgeCount - 4) / 2, (bridgeHeight - 4) / 2, 0, 'front', 'Window loft shutter', 'O');
+    // 1) Rectangular Loft Bridge ONLY above Bay Window (1800) + SE Dresser (875) = 2675 W (Y 2110..2690) — unified Celestial Blue doors!
+    positionGroup(groups.bridge, config.seat.position, config.seat.rotation);
+    const bridgeWidth = 2675, bridgeHeight = spec.soffit - (loftBottom - 18);
+    box(groups.bridge, bridgeWidth, 18, 400, bridgeWidth / 2, loftBottom - 9, 200, 'oak', 'Bay & dresser loft bottom', 'O');
+    rectBayLoft = box(groups.bridge, bridgeWidth, 18, 400, bridgeWidth / 2, spec.soffit - 9, 200, 'oak', 'Window bridge roof', 'O');
+    const divs = [9, 600, 1200, 1800, 2237.5, bridgeWidth - 9];
+    for (const dx of divs) box(groups.bridge, 18, bridgeHeight - 36, 400, dx, (loftTop + loftBottom) / 2, 200, 'oak', 'Bridge vertical panel', 'O');
+    const bays = [[0, 600], [600, 1200], [1200, 1800], [1800, 2237.5], [2237.5, 2675]];
+    bays.forEach(([x0, x1]) => {
+      const leafW = x1 - x0 - 4, pivot = new THREE.Group();
+      groups.bridge.add(pivot);
+      pivot.position.set(x0 + 2, loftBottom - 16, 405);
+      box(pivot, leafW, bridgeHeight - 4, 19, leafW / 2, (bridgeHeight - 4) / 2, 0, 'blue', 'East unified Celestial Blue loft shutter', 'O');
       loftDoors.push({pivot, angle: -Math.PI / 2});
-    }
+    });
+    // 2) Seamless Down-to-Seat Curved-Top HDHMR Bay Window Surround (1800 W x 1675 H, Y 450..2125)
+    const rectCurvSh = new THREE.Shape();
+    rectCurvSh.moveTo(0, 450); rectCurvSh.lineTo(1800, 450);
+    rectCurvSh.lineTo(1800, 2125); rectCurvSh.lineTo(0, 2125); rectCurvSh.closePath();
+    const rectCurvHole = new THREE.Path();
+    rectCurvHole.moveTo(85, 450); rectCurvHole.lineTo(85, 1955);
+    rectCurvHole.quadraticCurveTo(85, 2085, 225, 2085);
+    rectCurvHole.lineTo(1575, 2085);
+    rectCurvHole.quadraticCurveTo(1715, 2085, 1715, 1955);
+    rectCurvHole.lineTo(1715, 450); rectCurvHole.closePath();
+    rectCurvSh.holes.push(rectCurvHole);
+    const rectCurvMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(rectCurvSh, {depth: 24, bevelEnabled: false, curveSegments: 28}), finishes.dummy);
+    rectCurvMesh.position.set(0, 0, 476);
+    groups.bridge.add(rectCurvMesh);
+    register(rectCurvMesh, 'DM', 'Bay Window Seamless Down-to-Seat Curved HDHMR Surround (1800W x 1675H)', [1800, 1675, 24], 'dummy');
+    for (const pierX of [42.5, 1757.5]) box(groups.bridge, 85, 1675, 476, pierX, 1287.5, 238, 'dummy', 'Bay Window seamless curved side return pier (Y 450..2125)', 'DM');
+    box(groups.bridge, 1340, 8, 22, 900, 2080, 464, 'glow');
+    box(groups.bridge, 10, spec.soffit, 19, 2680, spec.soffit / 2, 405, 'pink', 'South wall scribe closure', 'F');
     }
     if (roomNumber === 1) {
-      const studyWidth = 875;
-      positionGroup(groups.study, [3630, 2675], -Math.PI / 2);
+      // North-East Vastu Study Desk (Z 0..875) + Curved Bay-Side Ply + Closed HDHMR Upper Dummy (Y 2110..2690)
+      const studyWidth = config.study.width;
+      positionGroup(groups.study, config.study.position, config.study.rotation);
       box(groups.study, studyWidth, 25, 550, studyWidth / 2, 737.5, 275, 'oak', 'Study desk top', 'T');
-      box(groups.study, 18, 725, 550, studyWidth - 9, 362.5, 275, 'oak', 'Study desk end support', 'T');
-      box(groups.study, studyWidth - 36, 25, 450, studyWidth / 2, 712.5, 225, 'ivory', 'Study shallow rail', 'T');
+      box(groups.study, 18, 725, 550, 9, 362.5, 275, 'oak', 'Study desk north gable', 'T');
+      const stCurvLegSh = new THREE.Shape();
+      stCurvLegSh.moveTo(0, 0); stCurvLegSh.lineTo(360, 0);
+      stCurvLegSh.quadraticCurveTo(550, 0, 550, 220);
+      stCurvLegSh.lineTo(550, 620);
+      stCurvLegSh.quadraticCurveTo(550, 725, 450, 725);
+      stCurvLegSh.lineTo(0, 725); stCurvLegSh.closePath();
+      const stCurvLeg = new THREE.Mesh(new THREE.ExtrudeGeometry(stCurvLegSh, {depth: 18, bevelEnabled: false, curveSegments: 24}), finishes.oak);
+      stCurvLeg.rotation.y = -Math.PI / 2;
+      stCurvLeg.position.set(studyWidth, 0, 0);
+      groups.study.add(stCurvLeg);
+      register(stCurvLeg, 'T', 'Study desk bay-side curved oak gable ply (Z = 875)', [18, 725, 550], 'oak');
+      box(groups.study, studyWidth - 36, 110, 420, studyWidth / 2, 670, 240, 'blue', 'Study under-desk drawer Celestial Blue', 'T');
+      box(groups.study, 160, 12, 16, studyWidth / 2, 670, 458, 'brass');
+      // Closed Flush HDHMR Dummy Panel above Study Table (Y 2110..2690, 400 D) — zero glass/open loft storage above study!
+      box(groups.study, studyWidth, spec.soffit - (loftBottom - 18), 400, studyWidth / 2, (spec.soffit + loftBottom - 18) / 2, 200, 'dummy', 'Study HDHMR upper closed dummy (Y 2110..2690)', 'DM');
+      box(groups.study, 80, 70, 404, studyWidth - 40, loftBottom - 35, 200, 'dummy');
+      box(groups.study, studyWidth - 40, spec.soffit - 750, 4, studyWidth / 2, (spec.soffit + 750) / 2, 3, 'kidsWall');
+      box(groups.openings, 2500, spec.soffit, 4, 1815, spec.soffit / 2, 3, 'kidsWall');
       footprint(groups.study, studyWidth, 550, 'Study desk');
+      // North Wall Kids Activity Wall (X 760..2720, Z 0..220): Toy/LEGO Cubby Bench + Magnetic Whiteboard + Chalkboard + 3D LEGO Baseplate
+      const actX0 = 760;
+      const actW = 1920;
+      box(groups.activity, actW, 40, 200, actX0 + actW / 2, 20, 100, 'dark', 'Activity bench plinth', 'A');
+      for (const px of [actX0 + 9, actX0 + 640, actX0 + 1280, actX0 + actW - 9]) {
+        box(groups.activity, 18, 422, 220, px, 251, 110, 'oak', 'Activity toy cubby divider', 'A');
+      }
+      box(groups.activity, actW, 18, 220, actX0 + actW / 2, 471, 110, 'oak', 'Activity bench top', 'A');
+      for (let cIdx = 0; cIdx < 3; cIdx++) {
+        box(groups.activity, 586, 150, 195, actX0 + 320 + cIdx * 640, 128, 108, cIdx === 1 ? 'pink' : 'blue', 'Kids toy & LEGO block bin', 'A');
+      }
+      // 1) Curved-Corner Magnetic Whiteboard (700 x 760, Celestial Blue frame)
+      box(groups.activity, 700, 760, 22, 1120, 1080, 14, 'blue', 'Magnetic whiteboard Celestial Blue frame', 'A');
+      const wbSurf = new THREE.Mesh(new THREE.BoxGeometry(650, 710, 12), finishes.linen);
+      wbSurf.position.set(1120, 1080, 23); groups.activity.add(wbSurf);
+      register(wbSurf, 'A', 'Magnetic kids whiteboard panel (650 x 710)', [650, 710, 12], 'linen');
+      box(groups.activity, 620, 24, 52, 1120, 712, 36, 'oak');
+      // 2) Arch-Top Matte Chalkboard (540 x 760, Flamingo Pink frame)
+      box(groups.activity, 540, 760, 22, 1790, 1080, 14, 'pink', 'Chalkboard Flamingo Pink frame', 'A');
+      const chalkMat = new THREE.MeshStandardMaterial({color: '#2b3336', roughness: 0.9});
+      const chalkBoard = new THREE.Mesh(new THREE.BoxGeometry(490, 710, 12), chalkMat);
+      chalkBoard.position.set(1790, 1080, 23); groups.activity.add(chalkBoard);
+      register(chalkBoard, 'A', 'Kids matte black chalkboard (490 x 710)', [490, 710, 12], 'dark');
+      box(groups.activity, 460, 24, 52, 1790, 712, 36, 'oak');
+      // 3) 4-Quadrant 3D LEGO Baseplate Panel (540 x 760, Oak frame + raised LEGO studs)
+      box(groups.activity, 540, 760, 22, 2390, 1080, 14, 'oak', 'LEGO activity wall oak frame', 'A');
+      const legoMats = [
+        finishes.blue,
+        finishes.pink,
+        new THREE.MeshStandardMaterial({color: '#f3cf68', roughness: 0.35}),
+        new THREE.MeshStandardMaterial({color: '#7ec49c', roughness: 0.35})
+      ];
+      const quadCoords = [[2265, 1255, 0], [2515, 1255, 1], [2265, 905, 2], [2515, 905, 3]];
+      for (const [qx, qy, qi] of quadCoords) {
+        const quadMesh = new THREE.Mesh(new THREE.BoxGeometry(240, 345, 12), legoMats[qi]);
+        quadMesh.position.set(qx, qy, 23);
+        groups.activity.add(quadMesh);
+        for (let sx = -75; sx <= 75; sx += 50) {
+          for (let sy = -120; sy <= 120; sy += 60) {
+            const stud = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 10, 10), legoMats[qi]);
+            stud.rotation.x = Math.PI / 2;
+            stud.position.set(qx + sx, qy + sy, 32);
+            groups.activity.add(stud);
+          }
+        }
+      }
+      footprint(groups.activity, 1960, 220, 'Kids Activity Wall', [actX0, 0]);
       const chair = new THREE.Group(); groups.study.add(chair); chair.position.set(studyWidth / 2, 0, 640);
-      box(chair, 370, 65, 360, 0, 445, 0, 'accent'); box(chair, 370, 380, 45, 0, 680, 165, 'accent');
+      box(chair, 370, 65, 360, 0, 445, 0, 'pink'); box(chair, 370, 380, 45, 0, 680, 165, 'pink');
       for (const legX of [-145, 145]) for (const legZ of [-140, 140]) rod(chair, [legX, 0, legZ], [legX, 415, legZ], 15, 'dark');
       footprint(groups.study, 370, 390, 'Study chair parked', [studyWidth / 2 - 185, 460]);
       box(groups.study, 260, 12, 190, studyWidth / 2, 756, 160, 'dark');
-      const studyTop = loftBottom - 18, studyHeight = studyTop - 1250;
-      for (const sideX of [9, studyWidth - 9]) box(groups.study, 18, studyHeight, 400, sideX, (studyTop + 1250) / 2, 200, 'oak', 'Study upper side', 'TG');
-      box(groups.study, studyWidth - 36, studyHeight, 8, studyWidth / 2, (studyTop + 1250) / 2, 4, 'oak', 'Study upper back', 'TG');
-      for (const shelfY of [1259, 1540, 1820, studyTop - 9]) box(groups.study, studyWidth - 36, 18, 380, studyWidth / 2, shelfY, 200, 'oak', 'Study upper shelf', 'TG');
-      const leafSpan = (studyWidth - 4) / 2;
-      for (let leaf = 0; leaf < 2; leaf++) {
-        const pivot = new THREE.Group(); groups.study.add(pivot); const direction = leaf ? -1 : 1;
-        pivot.position.set(leaf ? studyWidth - 2 : 2, 1252, 405);
-        box(pivot, leafSpan - 38, studyHeight - 44, 6, direction * (leafSpan / 2), (studyHeight - 4) / 2, 0, 'tint', 'Tinted study glazing envelope', 'TG');
-        for (const frameX of [10, leafSpan - 10]) box(pivot, 20, studyHeight - 4, 18, direction * frameX, (studyHeight - 4) / 2, 0, 'dark', 'Study door vertical frame', 'TG');
-        for (const frameY of [10, studyHeight - 14]) box(pivot, leafSpan, 20, 18, direction * (leafSpan / 2), frameY, 0, 'dark', 'Study door horizontal frame', 'TG');
-        studyDoors.push({pivot, angle: direction * -Math.PI / 2});
-      }
-      box(groups.bridge, 10, spec.soffit, 19, 3555, spec.soffit / 2, 405, 'front', 'South wall scribe closure', 'F');
-      box(groups.openings, 200, 110, 18, 3260, 1150, 3551, 'ivory', 'Study south-wall electrical switchboard', 'EL');
+      // Small pastel desk lamp on NE study desk
+      rod(groups.study, [160, 750, 160], [160, 1020, 160], 8, 'brass');
+      box(groups.study, 110, 65, 110, 160, 1040, 185, 'pink');
+      box(groups.openings, 200, 110, 18, 3020, 1150, 3551, 'ivory', 'Study south-wall electrical switchboard', 'EL');
     }
     for (let boundary = 0; boundary < config.outline.length; boundary++) {
       const start = config.outline[boundary], end = config.outline[(boundary + 1) % config.outline.length];
       const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
-      const ceiling = box(groups.ceiling, length, spec.ceilingDrop, 180, (start[0] + end[0]) / 2, spec.soffit + spec.ceilingDrop / 2, (start[1] + end[1]) / 2, 'ivory'); ceiling.rotation.y = -Math.atan2(end[1] - start[1], end[0] - start[0]);
+      const ceiling = box(groups.ceiling, length, spec.ceilingDrop, 260, (start[0] + end[0]) / 2, spec.soffit + spec.ceilingDrop / 2, (start[1] + end[1]) / 2, 'dummy'); ceiling.rotation.y = -Math.atan2(end[1] - start[1], end[0] - start[0]);
+    }
+    if (roomNumber === 1) {
+      const fcOut = new THREE.Shape();
+      fcOut.moveTo(0, 0); fcOut.lineTo(3630, 0); fcOut.lineTo(3630, -3560); fcOut.lineTo(-160, -3560); fcOut.lineTo(-160, -2625); fcOut.lineTo(0, -2625); fcOut.closePath();
+      const fcIn = new THREE.Path();
+      fcIn.moveTo(760, -360); fcIn.lineTo(2870, -360); fcIn.quadraticCurveTo(3230, -360, 3230, -720);
+      fcIn.lineTo(3230, -2840); fcIn.quadraticCurveTo(3230, -3200, 2870, -3200);
+      fcIn.lineTo(760, -3200); fcIn.quadraticCurveTo(400, -3200, 400, -2840);
+      fcIn.lineTo(400, -720); fcIn.quadraticCurveTo(400, -360, 760, -360);
+      fcOut.holes.push(fcIn);
+      const fcMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(fcOut, {depth: spec.ceilingDrop, bevelEnabled: false, curveSegments: 24}), finishes.dummy);
+      fcMesh.rotation.x = -Math.PI / 2; fcMesh.position.y = spec.soffit;
+      groups.ceiling.add(fcMesh);
     }
     for (const lightX of [config.width * .25, config.width * .75]) box(groups.ceiling, 180, 12, 180, lightX, spec.soffit - 6, 1800, 'glow');
     const ambient = new THREE.HemisphereLight('#f7faff', '#978d80', .7); scene.add(ambient);
@@ -437,7 +629,8 @@
     label(planFixtures, roomNumber === 1 ? 'WALL BED' : 'BED', localPoint(bed, [bedCenter, 3000, 1150]));
     label(planFixtures, roomNumber === 1 ? 'W1 / 2 DOORS' : 'W1-3', localPoint(wardrobe, [wardrobeWidth / 2, 3000, 305]));
     if (roomNumber === 1) label(planFixtures, 'SEAT', localPoint(seat, [seatWidth / 2, 3000, 250]));
-    if (roomNumber === 1) label(planFixtures, 'DESK', localPoint(groups.study, [437.5, 3000, 275]));
+    if (roomNumber === 1) label(planFixtures, 'NE STUDY', localPoint(groups.study, [437.5, 3000, 275]));
+    if (roomNumber === 1) label(planFixtures, 'SE MIRROR', localPoint(dresser, [437.5, 3000, 200]));
     groups.dimensions.add(planDimensions, wardrobeDimensions, bedDimensions, seatDimensions);
     dimension(planDimensions, [0, 15, 0], [config.width, 15, 0], `${config.width} MAIN`, [0, 0, -280], 110);
     dimension(planDimensions, [roomNumber === 1 ? -160 : 0, 15, 3560], [config.entryWidth - (roomNumber === 1 ? 160 : 0), 15, 3560], `${config.entryWidth} LOWER`, [0, 0, 300], 110);
@@ -480,10 +673,10 @@
         planFixtures.visible = currentView === 'plan';
         if (currentView === 'plan') groups.bridge.visible = false;
         wardrobeDimensions.visible = currentView === 'wardrobe'; bedDimensions.visible = currentView === 'bed'; seatDimensions.visible = currentView === 'window';
-        if (currentView === 'wardrobe') for (const name of ['bed', 'bedside', 'headboard', 'seat', 'dresser', 'study', 'bridge', 'openings']) groups[name].visible = false;
-        if (currentView === 'side') for (const name of ['bed', 'bedside', 'headboard', 'seat', 'dresser', 'study', 'bridge', 'openings']) groups[name].visible = false;
-        if (currentView === 'bed') { for (const name of ['wardrobe', 'seat', 'dresser', 'study', 'bridge', 'openings']) groups[name].visible = false; if (roomNumber === 1) groups.wardrobe.visible = true; }
-        if (currentView === 'window') for (const name of ['wardrobe', 'bed', 'headboard', 'bedside', 'openings']) groups[name].visible = false;
+        if (currentView === 'wardrobe') for (const name of ['bed', 'bedside', 'headboard', 'seat', 'dresser', 'study', 'activity', 'bridge', 'openings']) groups[name].visible = false;
+        if (currentView === 'side') for (const name of ['bed', 'bedside', 'headboard', 'seat', 'dresser', 'study', 'activity', 'bridge', 'openings']) groups[name].visible = false;
+        if (currentView === 'bed') { for (const name of ['wardrobe', 'seat', 'dresser', 'study', 'activity', 'bridge', 'openings']) groups[name].visible = false; if (roomNumber === 1) groups.wardrobe.visible = true; }
+        if (currentView === 'window') for (const name of ['wardrobe', 'bed', 'headboard', 'bedside', 'activity', 'openings']) groups[name].visible = false;
         if (currentView === 'window') groups.openings.visible = true;
       }
       for (const mesh of walls) { const direction = new THREE.Vector3().subVectors(activeCamera.position, controls.target); const toward = mesh.position.clone().sub(controls.target).dot(direction); mesh.visible = currentView === 'entry' || toward < 0; }
@@ -602,7 +795,7 @@
     }
     function distanceToBounds(pointX, pointZ, bounds) { return Math.hypot(Math.max(bounds.minX - pointX, 0, pointX - bounds.maxX), Math.max(bounds.minZ - pointZ, 0, pointZ - bounds.maxZ)); }
     const checks = {room: config.name, drawers: drawers.length, doors: wardrobeDoors.length, lofts: loftShelves.length, records: records.length};
-    checks.drawerFronts = drawers.every(part => Math.abs(part.frontHeight - 203.2) < .01 && Math.abs(part.width - (clearBay - 40)) < .01);
+    checks.drawerFronts = drawers.every(part => Math.abs(part.frontHeight - spec.drawerFront) < .01 && Math.abs(part.width - (roomNumber === 1 ? 876 : clearBay - 40)) < .01);
     checks.equalLofts = loftShelves.every(shelf => Math.abs(loftTop - (shelf.position.y + 9) - spec.loftClear) < .01);
     checks.furnitureInside = furnitureBounds.every(bounds => [[bounds.minX, bounds.minZ], [bounds.maxX, bounds.minZ], [bounds.maxX, bounds.maxZ], [bounds.minX, bounds.maxZ]].every(([coordX, coordZ]) => inside(coordX, coordZ)));
     checks.closedFurnitureSeparated = furnitureBounds.every((bounds, index) => furnitureBounds.slice(index + 1).every(other => (bounds.name === 'Study desk' && other.name === 'Study chair parked') || Math.min(bounds.maxX, other.maxX) - Math.max(bounds.minX, other.minX) < 1 || Math.min(bounds.maxZ, other.maxZ) - Math.max(bounds.minZ, other.minZ) < 1));
@@ -638,7 +831,7 @@
       checks.wallBedEnvelope = folded.max.y < loftBottom - 18 && folded.min.y >= 0 && [[folded.min.x, folded.min.z], [folded.max.x, folded.max.z]].every(([coordX, coordZ]) => inside(coordX, coordZ));
       wallBedFold.rotation.x = 0; scene.updateMatrixWorld(true);
     }
-    checks.requestedLayout = roomNumber === 1 ? Math.abs(clearBay - 844) < .01 && config.bed.rotation === config.wardrobe.rotation && hiddenMirror.position.z < 0 && studyDoors.length === 2 && loftDoors.length === 11 && !!murphyLoftShelf : groups.seat.children.length === 0 && groups.bridge.children.length === 0 && groups.dresser.children.length === 0 && wardrobeWidth === 2220 && !!usedClothesPivot && config.wardrobe.rotation === Math.PI && config.bed.rotation === Math.PI / 2;
+    checks.requestedLayout = roomNumber === 1 ? Math.abs(clearBay - 844) < .01 && config.bed.rotation === config.wardrobe.rotation && config.study.position[1] === 0 && config.dresser.position[1] === 2675 && hiddenMirror.position.z < 0 && studyDoors.length === 0 && loftDoors.length === 9 && !!rectBayLoft && !!murphyLoftShelf : groups.seat.children.length === 0 && groups.bridge.children.length === 0 && groups.dresser.children.length === 0 && wardrobeWidth === 2220 && !!usedClothesPivot && config.wardrobe.rotation === Math.PI && config.bed.rotation === Math.PI / 2;
     checks.usedClothesSweep = true;
     if (usedClothesPivot) {
       for (let step = 0; step <= 24; step++) {
@@ -650,7 +843,7 @@
       usedClothesPivot.rotation.y = 0; scene.updateMatrixWorld(true);
     }
     checks.fullHeight = spec.height === 2810 && records.filter(record => ['Base / roof panel', 'Wall-bed cabinet roof', 'Window bridge roof'].includes(record.name) && record.object.position.y > 2000).every(record => Math.abs(new THREE.Box3().setFromObject(record.object).max.y - spec.soffit) < .01);
-    checks.pass = checks.drawers === (roomNumber === 1 ? 4 : 13) && checks.doors === bayCount * 2 && checks.lofts === bayCount && ['drawerFronts', 'equalLofts', 'furnitureInside', 'closedFurnitureSeparated', 'entrySwing', 'walkthrough', 'uniqueIds', 'wardrobeDoorSweep', 'wallBedEnvelope', 'hiddenMirrorSweep', 'requestedLayout', 'usedClothesSweep', 'fullHeight'].every(key => checks[key]);
+    checks.pass = checks.drawers === (roomNumber === 1 ? 2 : 13) && checks.doors === bayCount * 2 && checks.lofts === (roomNumber === 1 ? 0 : bayCount) && ['drawerFronts', 'equalLofts', 'furnitureInside', 'closedFurnitureSeparated', 'entrySwing', 'walkthrough', 'uniqueIds', 'wardrobeDoorSweep', 'wallBedEnvelope', 'hiddenMirrorSweep', 'requestedLayout', 'usedClothesSweep', 'fullHeight'].every(key => checks[key]);
     document.getElementById('checks').textContent = checks.pass ? `STATIC FIT PASS / ${checks.doors} wardrobe doors, ${checks.drawers} drawers. Requested layout, furniture bounds and sampled entry / wardrobe sweeps pass. Hardware approval required.` : 'CHECK FAILED / ' + Object.entries(checks).filter(([key, value]) => key !== 'pass' && value === false).map(([key]) => key).join(', ');
     function render() {
       syncVisibility();

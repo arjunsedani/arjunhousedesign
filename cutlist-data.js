@@ -262,12 +262,12 @@
     add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-CROSS', 'Under-Bed Cross Partition', 1, `${T}mm`, 1892, 290, 0, 0, `Cross stiffening web`);
     add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-DECK', 'Hydraulic Mattress Lifting Deck (Split Pair)', 2, `${T}mm`, 1930, 1025, 2, 2, `Split 2x 1930x1025 for zero-waste 8x4 nesting + strength`);
 
-    // 3C. East Wall 4-In CNC Arch Cladding & Stadium Bed Rest (HDHMR CNC Cutout) + N1 Bedside
-    add('master', 'MB-H1/N1 Bed Rest & Wall Arches (HDHMR)', 'MB-H1-ARCH-FRM', '4-In Stadium-Arch Bed Rest CNC HDHMR Frame', 1, 'HDHMR', 2030, 1070, 2, 2, `2030W x 1070H R=500 CNC stadium arch bed rest frame; HDHMR`, true);
-    add('master', 'MB-H1/N1 Bed Rest & Wall Arches (HDHMR)', 'MB-N1-PNL1', 'Bedside CNC 4-Arch Cladding Panel (NC-1..4)', 1, 'HDHMR', 2200, 250, 2, 2, `CNC 4x 200x300 arches on HDHMR; 4E 1mm EB`, true);
-    add('master', 'MB-H1/N1 Bed Rest & Wall Arches (HDHMR)', 'MB-H1-PNL2', 'Left Bed-Rest CNC Arch Panel (HDHMR)', 1, 'HDHMR', 1230, 676, 2, 2, `CNC 320x480 arch NB-1 on HDHMR; 4E 1mm EB`, true);
-    add('master', 'MB-H1/N1 Bed Rest & Wall Arches (HDHMR)', 'MB-H1-PNL3', 'Center Bed-Rest CNC Arch Panel (HDHMR)', 1, 'HDHMR', 1230, 676, 2, 2, `CNC 320x480 arch NB-2 on HDHMR; 4E 1mm EB`, true);
-    add('master', 'MB-H1/N1 Bed Rest & Wall Arches (HDHMR)', 'MB-H1-PNL4', 'Right Bed-Rest CNC Arch Panel (HDHMR)', 1, 'HDHMR', 1230, 678, 2, 2, `CNC 320x480 arch NB-3 on HDHMR; 4E 1mm EB`, true);
+    // 3C. Exclusive Above-Bed-Rest 5-Arch Roman-Santorini Sanctuary + Curved-Round Bed Rest (HDHMR CNC Cutout) + N1 Bedside (Clean Wall + Pendant)
+    add('master', 'MB-H1 Curved Bed Rest & Santorini Arches (HDHMR)', 'MB-H1-ROUND-FRM', 'Curved-Round HDHMR Bed Rest Surround (2-Pc Join)', 2, 'HDHMR', 1091, 1070, 2, 2, `2181.2W x 1070H R=535 curved-round CNC HDHMR surround`, true);
+    add('master', 'MB-H1 Curved Bed Rest & Santorini Arches (HDHMR)', 'MB-H1-ROMAN-L', 'Santorini-Roman Left Curved CNC HDHMR Panel (200x350 + 300x540)', 1, 'HDHMR', 1230, 724, 2, 2, `200x350 + 300x540 arched cutouts w/ overhead soffit LED (above bed Z 1200..1927)`, true);
+    add('master', 'MB-H1 Curved Bed Rest & Santorini Arches (HDHMR)', 'MB-H1-ROMAN-C', 'Santorini-Roman Center Sanctuary CNC HDHMR Panel (460x760)', 1, 'HDHMR', 1230, 724, 2, 2, `460x760 Hero Santorini arch + overhead soffit cove + sweeping halo crown (Z 1927..2654)`, true);
+    add('master', 'MB-H1 Curved Bed Rest & Santorini Arches (HDHMR)', 'MB-H1-ROMAN-R', 'Santorini-Roman Right Curved CNC HDHMR Panel (300x540 + 200x350)', 1, 'HDHMR', 1230, 724, 2, 2, `300x540 + 200x350 arched cutouts w/ overhead soffit LED (above bed Z 2654..3381.2)`, true);
+    add('master', 'MB-H1 Curved Bed Rest & Santorini Arches (HDHMR)', 'MB-H1-ROMAN-BK', 'Santorini Wall Rear HDHMR Backing Pair', 2, 'HDHMR', 1230, 1091, 0, 0, `2x 1090.6W rear overhead LED wire-groove backing (above bed only)`);
     add('master', 'MB-N1 Bedside (250W)', 'MB-N1-TB', 'Bedside Table Top & Bottom', 2, `${T}mm`, 400, 250, 2, 1, `Floating 400D x 250W`);
     add('master', 'MB-N1 Bedside (250W)', 'MB-N1-SIDE', 'Bedside Table Vertical Sides', 2, `${T}mm`, 400, 202, 0, 1, `240 - ${T2} = 202`);
     add('master', 'MB-N1 Bedside (250W)', 'MB-N1-DRW', 'Bedside Drawer Front (246 x 218)', 1, `${T}mm`, 246, 218, 2, 2, `4mm reveal; 4E 1mm EB`, true);
@@ -287,48 +287,60 @@
     add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1-BACK', 'Dresser Full Back Panels (600 + 300)', 1, `${BACK_T}mm`, 1800, 890, 0, 0, `Mounted to East wall`);
 
     // =========================================================================
-    // 4. BEDROOM 1 — KIDS ROOM ('bedroom1')
+    // 4. BEDROOM 1 — KIDS ROOM ('bedroom1' — Celestial Blue 21082, Flamingo Pink 22134 & HDHMR Curvy Dummies under 120 FC)
     // =========================================================================
     const br1Icw = 880 - T2; // 842 mm clear bay
     add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-PLINTH', 'Wardrobe Plinth Front/Back + Cross Ribs', 2, `${T}mm`, 880, 102, 0, 0, `101.6 skirting plinth`);
-    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-VERT', 'Wardrobe Full-Height Sides (L/R)', 2, `${T}mm`, 2708, 610, 0, 1, `2810 - 101.6 plinth = 2708.4H; front -1mm EB`);
-    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-HORIZ', 'Wardrobe Base, Drw Cap, Loft Shelf & Roof', 4, `${T}mm`, br1Icw, 590, 0, 1, `880 - ${T2} = ${br1Icw}; front -1mm EB`);
-    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-SHF', 'Wardrobe Storage Shelves (Above Drawers)', 3, `${T}mm`, br1Icw - 1, 500, 0, 1, `ICW - 1mm slip fit; front -1mm EB`);
-    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-SCRIBE', 'Murphy Gap + West Margin Scribe Fillers (65W + 15W)', 1, `${T}mm`, 2810, 65, 2, 2, `Seals hinge clearance beside Murphy unit`);
-    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-BACK', 'Wardrobe Back Panel', 1, `${BACK_T}mm`, 2708, 872, 0, 0, `Full height BWP back`);
-    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-DOOR', 'Lower Wardrobe Hinged Doors (L/R)', 2, `${T}mm`, 1990, 436, 2, 2, `880/2 - 4 = 436W; 4E 1mm EB`, true);
-    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-LDOOR', 'Upper 700mm Loft Hinged Doors (L/R)', 2, `${T}mm`, 696, 436, 2, 2, `700 loft shutters; 4E 1mm EB`, true);
-    addTelescopicDrawer('bedroom1', 'BR1-C1 Drawers (4x)', 'BR1-DRW', 4, br1Icw, 40, 203.2, 508, 152, 'BR1 Wardrobe');
+    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-VERT', 'Wardrobe Full-Height Sides (L/R)', 2, `${T}mm`, 2588, 610, 0, 1, `2690 false ceiling - 101.6 plinth = 2588.4H; front -1mm EB`);
+    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-HORIZ', 'Wardrobe Base, Drw Cap, Upper Shelf & Roof', 4, `${T}mm`, br1Icw, 590, 0, 1, `880 - ${T2} = ${br1Icw}; front -1mm EB`);
+    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-SHF', 'Wardrobe Storage Shelves (Above Drawers)', 2, `${T}mm`, br1Icw - 1, 500, 0, 1, `ICW - 1mm slip fit; front -1mm EB`);
+    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-SCRIBE', 'Murphy Gap + West Margin Scribe Fillers (2x 40W)', 2, `${T}mm`, 2690, 40, 2, 2, `Celestial Blue 21082; seals hinge & north clearance up to false ceiling`);
+    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-BACK', 'Wardrobe Back Panel', 1, `${BACK_T}mm`, 2588, 872, 0, 0, `Full height BWP back`);
+    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-W-DOOR', 'Full-Height Hinged Doors to False Ceiling (L/R)', 2, `${T}mm`, 2116, 436, 2, 2, `Celestial Blue 21082; Y 572..2688 (NO loft split); 4E 1mm EB`, true);
+    add('bedroom1', 'BR1-W Wardrobe (880W)', 'BR1-C1-EXT-FRONT', 'Wardrobe 2 External Pull-Out Drawer Fronts', 2, `${T}mm`, 876, 220, 2, 2, `Celestial Blue 21082 overlay external fronts (Y 105..550); 4E 1mm EB`, true);
+    addTelescopicDrawer('bedroom1', 'BR1-C1 External Drawers (2x)', 'BR1-DRW-BOX', 2, br1Icw, 40, 220, 508, 169, 'BR1 Wardrobe External Box');
 
-    // BR1 Murphy Wall-Bed Cabinet (1500W x 2810H x 740D)
-    add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-SIDE', 'Murphy Tower Vertical Sides (L/R)', 2, `${T}mm`, 2810, 740, 0, 1, `Deep 740D housing for folded bed + cushion`);
+    // BR1 Murphy Wall-Bed Cabinet (1500W x 2690H x 740D) + Thick 160W Curved Entrance HDHMR Dummy
+    add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-SIDE', 'Murphy Tower Vertical Sides (L/R)', 2, `${T}mm`, 2690, 740, 0, 1, `Deep 740D housing up to 2690 false ceiling`);
     add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-ROOF-SHF', 'Murphy Top Roof & Loft Bottom Deck', 2, `${T}mm`, 1462, 740, 0, 1, `1500 - ${T2} = 1462`);
-    add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-BACK', 'Murphy Structural Back (2x2 Jointed)', 4, `${T}mm`, 1405, Math.round((1500 - T2) / 2), 0, 0, `1462x2810 split 2x2 so all parts fit 1220mm sheet width`);
-    add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-FASCIA', 'Murphy Flush Folding Fascia (2-Pc Biscuit Join)', 2, `${T}mm`, 1950, 649, 2, 2, `1300W split into 2x 649mm flush joined on steel frame; 4E`, true);
+    add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-BACK', 'Murphy Structural Back (2x2 Jointed)', 4, `${T}mm`, 1345, Math.round((1500 - T2) / 2), 0, 0, `1462x2690 split 2x2 cleanly for 8x4 sheet`);
+    add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-FASCIA', 'Murphy Flush Folding Fascia (2-Pc Biscuit Join)', 2, `${T}mm`, 1950, 649, 2, 2, `Celestial Blue 21082; 1300W split into 2x 649mm base backing; 4E`, true);
+    add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-PRINCESS-MEDALLIONS', 'Murphy Princess Round-Round CNC Arch & Concentric Disc Overlays', 2, 'HDHMR', 1770, 575, 2, 2, `CNC scalloped arch + concentric round circles in Flamingo Pink 22134 & Celestial Blue 21082 (4-6mm overlay)`, true);
     add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-COT-SD', 'Murphy Cot Frame Long Rails (L/R)', 2, `${T}mm`, 1950, 290, 0, 1, `Heavy frame housing mattress`);
     add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-COT-FB', 'Murphy Cot Frame Head/Foot + Deck', 2, `${T}mm`, 1262, 290, 0, 1, `1300 - ${T2} = 1262`);
-    add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-LOFT-DR', 'Murphy Upper 4 Loft Shutters', 4, `${T}mm`, 696, 371, 2, 2, `1500/4 - 4 = 371W; 4E 1mm EB`, true);
+    add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-LOFT-DR', 'Murphy Upper 4 Unified Loft Shutters', 4, `${T}mm`, 576, 371, 2, 2, `All 4 Celestial Blue 21082 (NO checkerboard); 4E 1mm EB`, true);
+    add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-ENT-PILLAR', 'Entrance-Side Thick Curved HDHMR Dummy Pillar', 2, 'HDHMR', 2400, 731, 2, 2, `160W x 731D bullnose rounded entrance column beside bed to FC (spliced +290 top)`, true);
 
-    // BR1 East Wall: Mirror Cab (875W), Bay Window Seat (1800W), Study Desk & Upper (875W), Loft Bridge (3550W)
-    add('bedroom1', 'BR1-M Mirror Cab (875W)', 'BR1-M-SIDE', 'Mirror Tower Vertical Sides', 2, `${T}mm`, 2092, 400, 0, 1, `Front -1mm EB`);
-    add('bedroom1', 'BR1-M Mirror Cab (875W)', 'BR1-M-SHF', 'Mirror Tower Storage Shelves (7x)', 7, `${T}mm`, 875 - T2, 370, 0, 1, `ICW ${875 - T2}`);
-    add('bedroom1', 'BR1-M Mirror Cab (875W)', 'BR1-M-DOOR', 'Hidden-Mirror Hinged Door Leaf', 1, `${T}mm`, 1960, 833, 2, 2, `Mounts 6mm safety mirror on inside face`, true);
-    add('bedroom1', 'BR1-M Mirror Cab (875W)', 'BR1-M-BACK', 'Mirror Tower Back', 1, `${BACK_T}mm`, 2092, 867, 0, 0, `Wall mount back`);
+    // BR1 Vastu East Window Wall (3550W): NE Study + HDHMR Dummy + Curved-Ends Rectangular Bay Dummy & Loft + SE Mirror Cab & Loft
+    add('bedroom1', 'BR1-T NE Study Desk (875W)', 'BR1-T-TOP', 'Vastu NE Study Desk Working Top', 1, `${T}mm`, 875, 550, 2, 2, `Closed HDHMR dummy above (Y 2110..2690, zero storage above study); 4E`, true);
+    add('bedroom1', 'BR1-T NE Study Desk (875W)', 'BR1-T-LEG', 'Study Desk L/R End Gables (Bay-Side Curved Ply)', 2, `${T}mm`, 725, 550, 0, 2, `North flat gable + bay-side (Z=875) CNC R=200/R=105 curved front oak ply`, true);
+    add('bedroom1', 'BR1-T NE Study Desk (875W)', 'BR1-T-DRW', 'Under-Desk Stationery Drawer Front (Celestial Blue)', 1, `${T}mm`, 839, 110, 2, 2, `Merino 21082 Celestial Blue front; slim 110H pencil drawer`, true);
+    add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-STUDY-HDHMR', 'NE Study Closed HDHMR Upper Dummy Box (875W x 580H)', 2, 'HDHMR', 875, 580, 2, 2, `Flush HDHMR closed dummy fascia + bottom-right curve over Study (Y 2110..2690)`, true);
+    add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-BAY-CURVE-HDR', 'Bay Window Curved Arch Top Surround Header (1800W x 450H)', 1, 'HDHMR', 1800, 450, 2, 2, `Upper curved-corner surround header (Y=1675..2125) CNC-routed + LED groove`, true);
+    add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-BAY-CURVE-LEG', 'Bay Window Front Vertical Jamb Fascia Trims (L/R)', 2, 'HDHMR', 1225, 85, 2, 2, `Biscuit-joined down-to-seat front fascia strips (Y=450..1675) flush w/ piers`, true);
+    add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-BAY-PIER', 'Bay Seamless Return Jamb Piers (L/R Down to Seat)', 2, 'HDHMR', 1675, 476, 2, 2, `Seamless down-to-seat left/right piers (Y=450..2125) supporting dual backrests`, true);
 
-    add('bedroom1', 'BR1-S Window Seat (1800W)', 'BR1-S-TOP', 'Bay Window Seat Bench Top', 1, `${T}mm`, 1800, 500, 2, 1, `450 H incl. cushion; front & ends EB`);
-    add('bedroom1', 'BR1-S Window Seat (1800W)', 'BR1-S-VERT', 'Bay Seat End Sides & Center Divider', 3, `${T}mm`, 499, 332, 0, 1, `Supports bench & 2 drawers`);
-    add('bedroom1', 'BR1-S Window Seat (1800W)', 'BR1-S-PLINTH', 'Bay Seat Recessed Plinth', 2, `${T}mm`, 1800, 80, 0, 0, `80mm base`);
-    addTelescopicDrawer('bedroom1', 'BR1-S Window Seat (1800W)', 'BR1-SD', 2, 872, 2, 290, 400, 239, 'Window Seat');
+    add('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-S-TOP', 'Bay Window Seat Bench Top', 1, `${T}mm`, 1800, 500, 2, 1, `450 H incl. Flamingo Pink cushion; front & ends EB`);
+    add('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-S-VERT', 'Bay Seat End Sides & Center Divider', 3, `${T}mm`, 499, 332, 0, 1, `Supports bench & 2 drawers`);
+    add('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-S-PLINTH', 'Bay Seat Recessed Plinth', 2, `${T}mm`, 1800, 80, 0, 0, `80mm base`);
+    addTelescopicDrawer('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-SD', 2, 872, 2, 290, 400, 239, 'Window Seat (Celestial Blue)');
 
-    add('bedroom1', 'BR1-T/TG Study (875W)', 'BR1-T-TOP', 'Study Desk Working Top', 1, `${T}mm`, 875, 550, 2, 2, `Doubled-edge or 19mm BWP top; 4E`, true);
-    add('bedroom1', 'BR1-T/TG Study (875W)', 'BR1-T-LEG', 'Study Desk South End Gable', 1, `${T}mm`, 725, 550, 0, 2, `Floor-touching end gable`);
-    add('bedroom1', 'BR1-T/TG Study (875W)', 'BR1-TG-SIDE', 'Upper Study Storage Sides', 2, `${T}mm`, 842, 400, 0, 1, `Front -1mm EB`);
-    add('bedroom1', 'BR1-T/TG Study (875W)', 'BR1-TG-SHF', 'Upper Study Shelves', 4, `${T}mm`, 875 - T2, 380, 0, 1, `ICW ${875 - T2}`);
-    add('bedroom1', 'BR1-T/TG Study (875W)', 'BR1-TG-BACK', 'Upper Study Back', 1, `${BACK_T}mm`, 867, 834, 0, 0, `Wall back`);
+    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-SIDE', 'South-East Mirror Tower Vertical Sides (2092H)', 2, `${T}mm`, 2092, 400, 0, 1, `Swapped to SE corner (Z=2675..3550) under 580 loft; front -1mm EB`);
+    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-SHF', 'Mirror Tower Storage Shelves (7x)', 7, `${T}mm`, 875 - T2, 370, 0, 1, `ICW ${875 - T2}`);
+    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-DOOR', 'Hidden-Mirror Hinged Door Leaf (Flamingo Pink)', 1, `${T}mm`, 1960, 833, 2, 2, `Merino 22134 Flamingo Pink outer + 6mm inside safety mirror`, true);
+    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-BACK', 'Mirror Tower Back', 1, `${BACK_T}mm`, 2092, 867, 0, 0, `Wall mount back`);
 
-    add('bedroom1', 'BR1-O Window Loft Bridge (3550W)', 'BR1-O-TB', 'Loft Bridge Top & Bottom (Split Pairs)', 4, `${T}mm`, 1775, 400, 0, 1, `3550 split as 2x1775 for clean 8x4 sheet cut`);
-    add('bedroom1', 'BR1-O Window Loft Bridge (3550W)', 'BR1-O-DIV', 'Loft Bridge Vertical Dividers', 6, `${T}mm`, 662, 400, 0, 1, `5 equal 710mm bays`);
-    add('bedroom1', 'BR1-O Window Loft Bridge (3550W)', 'BR1-O-DOOR', 'Loft Bridge Hinged Shutters (5x)', 5, `${T}mm`, 706, 696, 2, 2, `710 - 4mm reveal; 4E 1mm EB`, true);
+    add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-BAY-TB', 'Bay Rectangular Loft Top & Bottom (1800W)', 2, `${T}mm`, 1800, 400, 0, 1, `Rectangular loft over 1800 bay window (Y=2110..2690)`);
+    add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-DRS-TB', 'Dresser Rectangular Loft Top & Bottom (875W)', 2, `${T}mm`, 875, 400, 0, 1, `Rectangular loft over SE 875 mirror dresser (Y=2110..2690)`);
+    add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-DIV', 'Rectangular Loft Vertical Dividers', 6, `${T}mm`, 542, 400, 0, 1, `Divides 3x600 bay + 2x437.5 dresser loft compartments`);
+    add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-BAY-DR', 'Bay Rectangular Loft Shutters (3x600W)', 3, `${T}mm`, 576, 596, 2, 2, `All 3 Celestial Blue 21082 (unified, no checkerboard); 4E 1mm EB`, true);
+    add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-DRS-DR', 'SE Dresser Loft Shutters (2x437.5W)', 2, `${T}mm`, 576, 434, 2, 2, `All 2 Celestial Blue 21082 (unified, no checkerboard); 4E 1mm EB`, true);
+
+    // BR1 North Kids Activity Wall (1920W: Cubby Bench + Whiteboard + Chalkboard + LEGO Board)
+    add('bedroom1', 'BR1-ACT North Kids Activity Wall (1920W)', 'BR1-ACT-BENCH-TOP', 'Activity Toy/LEGO Cubby Bench Top', 1, `${T}mm`, 1920, 220, 2, 1, `Low 480H play shelf along North wall clear of study & wardrobe`);
+    add('bedroom1', 'BR1-ACT North Kids Activity Wall (1920W)', 'BR1-ACT-BENCH-DIV', 'Activity Cubby Dividers & End Gables', 4, `${T}mm`, 422, 220, 0, 1, `3 open toy/block bays along 1920W`);
+    add('bedroom1', 'BR1-ACT North Kids Activity Wall (1920W)', 'BR1-ACT-WHITEBOARD', 'Magnetic Whiteboard Framed Backing (Celestial Blue)', 1, `${T}mm`, 760, 700, 2, 2, `700x760 dry-erase magnetic board w/ curved corners + tray`, true);
+    add('bedroom1', 'BR1-ACT North Kids Activity Wall (1920W)', 'BR1-ACT-CHALK-LEGO', 'Chalkboard & 4-Zone LEGO Baseplate Backings (2x)', 2, `${T}mm`, 760, 540, 2, 2, `540x760 Flamingo Pink Chalkboard + 540x760 Oak LEGO Wall`, true);
 
     // =========================================================================
     // 5. BEDROOM 2 — GUEST ROOM ('bedroom2')

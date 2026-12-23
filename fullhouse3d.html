@@ -327,11 +327,32 @@ try {
   const mbedOlive = sage;
   const linenMat = linen;
 
-  // Bedroom 1 (Kids Study 03) & Bedroom 2 (Guest Study 03) Materials
-  const b1Front = mat('#b1b9aa', { roughness: 0.94 });
-  const b1Panel = mat('#a8b39d', { roughness: 0.78 });
-  const b1Fabric = mat('#d0d3c8', { roughness: 0.85 });
-  const b1Accent = mat('#7b8c72', { roughness: 0.80 });
+  // Bedroom 1 (Kids Study 03 — Unified Celestial Blue, Flamingo Pink & Curvy HDHMR Dummies) & Bedroom 2 Materials
+  const b1Front = mat('#4997d0', { roughness: 0.88 }); // Merino 21082 Celestial Blue
+  const b1Panel = mat('#fc8eac', { roughness: 0.88 }); // Merino 22134 Flamingo Pink
+  const b1Fabric = mat('#f5b8c8', { roughness: 0.85 });
+  const b1Accent = mat('#fc8eac', { roughness: 0.82 });
+  const br1Dummy = mat('#f0ebe3', { roughness: 0.88 });
+  const br1Wallpaper = (() => {
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#faf5ee'; ctx.fillRect(0, 0, 512, 512);
+    const drawCloud = (x, y, s, c) => {
+      ctx.fillStyle = c; ctx.beginPath();
+      ctx.arc(x, y, 24 * s, 0, Math.PI * 2); ctx.arc(x + 22 * s, y - 10 * s, 28 * s, 0, Math.PI * 2);
+      ctx.arc(x + 48 * s, y, 22 * s, 0, Math.PI * 2); ctx.fill();
+    };
+    ctx.globalAlpha = 0.28;
+    drawCloud(70, 120, 1.0, '#7ab8e8'); drawCloud(310, 95, 0.85, '#fcabc1');
+    drawCloud(190, 270, 0.9, '#fcabc1'); drawCloud(380, 320, 1.1, '#7ab8e8');
+    ctx.globalAlpha = 0.35; ctx.strokeStyle = '#c49d62'; ctx.lineWidth = 2.5;
+    for (const [sx, sy] of [[180, 75], [430, 185], [60, 245], [275, 195], [160, 370], [440, 430]]) {
+      ctx.beginPath(); ctx.moveTo(sx - 8, sy); ctx.lineTo(sx + 8, sy); ctx.moveTo(sx, sy - 8); ctx.lineTo(sx, sy + 8); ctx.stroke();
+    }
+    const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 2); tex.colorSpace = THREE.SRGBColorSpace;
+    return mat('#ffffff', { map: tex, roughness: 0.92 });
+  })();
   const b1Oak = mat('#b99570', { roughness: 0.65 });
   const b2Front = mat('#a9b8bc', { roughness: 0.94 });
   const b2Panel = mat('#a8babe', { roughness: 0.78 });
@@ -1187,19 +1208,37 @@ try {
   mbedRoot.add(mbedBedProxy);
   registerPart('master', 'MB-B1-BED', 'Hydraulic Lifting Storage Bed & 6x6.6 Ft Mattress (1930 W x 550 H x 2050 L; 1830x1980 Mattress)', 'Bed (B1)', mbedBedProxy, '25mm Dark Walnut Storage Carcass + 24mm Lifting Deck (756mm Clear Dresser Aisle)', 1, [1930, 550, 2050], true);
 
-  // 5C. East Wall: N1 Bedside + 4x 200x300 Arched Niches (NC-1..4) + H1 4-In Stadium Bed Rest + 3x 320x480 Equal Arched Niches (NB-1..3)
+  // 5C. East Wall: N1 Bedside + Sculptural Hanging Pendant (Clean Wall) + Curved-Round HDHMR Bed Rest + 5-Arch Roman-Santorini Sanctuary Aligned Above Bed Rest Only
   function createMbedNiche(id, centerZ, bottomY, nicheW, nicheH) {
-    const halfW = nicheW / 2, archR = halfW;
+    const halfW = nicheW / 2, archR = halfW, springY = bottomY + nicheH - archR;
     const innerSh = makeStadiumArchShape(halfW, bottomY, bottomY + nicheH, archR);
-    const backM = new THREE.Mesh(new THREE.ShapeGeometry(innerSh, 28), mbedNicheBack);
+    const backM = new THREE.Mesh(new THREE.ShapeGeometry(innerSh, 32), mbedNicheBack);
     backM.rotation.y = -Math.PI / 2;
     backM.position.set(4131.5, 0, centerZ);
     mbedRoot.add(backM);
+    // Soft Sculpted Santorini Stucco / Plaster Arch Halo Surround
+    const ringOuter = makeStadiumArchShape(halfW + 22, bottomY, bottomY + nicheH + 22, archR + 22);
+    const ringInner = makeStadiumArchShape(halfW + 1, bottomY, bottomY + nicheH + 1, archR + 1);
+    ringOuter.holes.push(ringInner);
+    const ringM = new THREE.Mesh(new THREE.ExtrudeGeometry(ringOuter, { depth: 12, bevelEnabled: false, curveSegments: 36 }), mbedCladding);
+    ringM.rotation.y = -Math.PI / 2; ringM.position.set(4061, 0, centerZ);
+    mbedRoot.add(ringM);
+    // Concealed Overhead Arch Soffit Cove LED + Top Recessed Downlight ("above light will come")
+    const ledOuter = new THREE.Shape(), rOut = archR - 2, rIn = archR - 10;
+    ledOuter.absarc(0, springY, rOut, 0.18, Math.PI - 0.18, false);
+    ledOuter.lineTo(Math.cos(Math.PI - 0.18) * rIn, springY + Math.sin(Math.PI - 0.18) * rIn);
+    ledOuter.absarc(0, springY, rIn, Math.PI - 0.18, 0.18, true);
+    ledOuter.closePath();
+    const archGlow = new THREE.Mesh(new THREE.ExtrudeGeometry(ledOuter, { depth: 5, bevelEnabled: false, curveSegments: 32 }), glowMat);
+    archGlow.rotation.y = -Math.PI / 2; archGlow.position.set(4078, 0, centerZ);
+    mbedRoot.add(archGlow);
+    box(mbedRoot, 10, 6, nicheW * 0.52, 4079, bottomY + nicheH - 7, centerZ, glowMat);
     cylinder(mbedRoot, 14, 14, 8, [4092, bottomY + nicheH - 5, centerZ], brassMat, 16);
     cylinder(mbedRoot, 10, 10, 10, [4092, bottomY + nicheH - 6, centerZ], glowMat, 16);
     box(mbedRoot, 76, 6, nicheW - 8, 4091.4, bottomY + 3, centerZ, brassMat, true);
-    cylinder(mbedRoot, 20, 20, 90, [4088, bottomY + 51, centerZ - nicheW * 0.22], linenMat, 16);
-    cylinder(mbedRoot, 5, 5, 14, [4088, bottomY + 102, centerZ - nicheW * 0.22], glowMat, 12);
+    const sc = nicheW >= 300 ? 1.0 : 0.68;
+    cylinder(mbedRoot, 18 * sc, 18 * sc, 85 * sc, [4088, bottomY + 6 + 42 * sc, centerZ - nicheW * 0.22], linenMat, 14);
+    cylinder(mbedRoot, 4.5, 4.5, 13, [4088, bottomY + 6 + 85 * sc + 6, centerZ - nicheW * 0.22], glowMat, 10);
   }
 
   function buildMbedCncPanel(id, title, zStart, zEnd, yBot, yTop, niches) {
@@ -1207,7 +1246,7 @@ try {
     const sh = new THREE.Shape();
     sh.moveTo(-pW / 2, yBot); sh.lineTo(pW / 2, yBot); sh.lineTo(pW / 2, yTop); sh.lineTo(-pW / 2, yTop); sh.lineTo(-pW / 2, yBot);
     for (const n of niches) sh.holes.push(makeArchHolePath(n.z, pCenterZ, n.y, n.w, n.h));
-    const pm = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 18, bevelEnabled: false, curveSegments: 28 }), mbedCladding);
+    const pm = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 18, bevelEnabled: false, curveSegments: 32 }), mbedCladding);
     pm.rotation.y = -Math.PI / 2;
     pm.position.set(4066.4, 0, pCenterZ);
     mbedRoot.add(pm);
@@ -1215,42 +1254,64 @@ try {
     const proxy = new THREE.Mesh(new THREE.BoxGeometry(zEnd - zStart, yTop - yBot, 18), mbedCladding);
     proxy.visible = false;
     mbedRoot.add(proxy);
-    registerPart('master', id, title, 'East Niche Wall (4-In)', proxy, '18mm BWR/FR Ply + 1.0mm FR Matte Stucco Laminate (#d8cfc2) + Ø25mm LED & 6mm Brass Candle Tray', 1, [zEnd - zStart, yTop - yBot, 18]);
+    registerPart('master', id, title, 'East Santorini Wall (Above Bed Only)', proxy, '19mm CNC HDHMR 5-Arch Roman-Santorini Sanctuary + Overhead Arch Lighting', 1, [zEnd - zStart, yTop - yBot, 18]);
   }
 
-  buildMbedCncPanel('N1-PNL1', 'Bedside CNC 4-Arch Face Panel (250 W x 2200 H x 18 T; 4x 200x300 Niches NC-1..4)', 950, 1200, 450, 2650, [
-    { id: 'NC-1', z: 1075, y: 820, w: 200, h: 300 },
-    { id: 'NC-2', z: 1075, y: 1260, w: 200, h: 300 },
-    { id: 'NC-3', z: 1075, y: 1700, w: 200, h: 300 },
-    { id: 'NC-4', z: 1075, y: 2140, w: 200, h: 300 }
+  // 5-Arch Roman-Santorini Curved Sanctuary strictly above Bed Rest (Z 1200..3381.2)
+  buildMbedCncPanel('H1-PNL2', 'Santorini-Roman Left Curved Panel (200x350 + 300x540 overhead-lit arches)', 1200, 1927, 1420, 2650, [
+    { id: 'RA-L1', z: 1385, y: 1490, w: 200, h: 350 },
+    { id: 'RA-L2', z: 1695, y: 1500, w: 300, h: 540 }
   ]);
-  buildMbedCncPanel('H1-PNL2', 'Left Bed-Rest CNC Arch Face Panel (676 W x 1230 H x 18 T; 320x480 Niche NB-1)', 1200, 1876, 1420, 2650, [{ id: 'NB-1', z: 1538, y: 1620, w: 320, h: 480 }]);
-  buildMbedCncPanel('H1-PNL3', 'Center Bed-Rest CNC Arch Face Panel (676 W x 1230 H x 18 T; 320x480 Niche NB-2)', 1876, 2552, 1420, 2650, [{ id: 'NB-2', z: 2214, y: 1620, w: 320, h: 480 }]);
-  buildMbedCncPanel('H1-PNL4', 'Right Bed-Rest CNC Arch Face Panel (678 W x 1230 H x 18 T; 320x480 Niche NB-3)', 2552, 3230, 1420, 2650, [{ id: 'NB-3', z: 2891, y: 1620, w: 320, h: 480 }]);
+  buildMbedCncPanel('H1-PNL3', 'Santorini-Roman Center Sanctuary Panel (460x760 hero overhead-lit arch)', 1927, 2654, 1420, 2650, [
+    { id: 'RA-C', z: 2290.5, y: 1520, w: 460, h: 760 }
+  ]);
+  buildMbedCncPanel('H1-PNL4', 'Santorini-Roman Right Curved Panel (300x540 + 200x350 overhead-lit arches)', 2654, 3381.2, 1420, 2650, [
+    { id: 'RA-R2', z: 2886, y: 1500, w: 300, h: 540 },
+    { id: 'RA-R1', z: 3196, y: 1490, w: 200, h: 350 }
+  ]);
+  // Sweeping Outer Santorini-Roman Sanctuary Halo Arch + Indirect Warm Cove Glow
+  const mbedHaloOut = makeStadiumArchShape(1090.6, 1420, 2630, 1085);
+  const mbedHaloIn = makeStadiumArchShape(1090.6 - 48, 1420, 2582, 1037);
+  mbedHaloOut.holes.push(mbedHaloIn);
+  const mbedHalo = new THREE.Mesh(new THREE.ExtrudeGeometry(mbedHaloOut, { depth: 14, bevelEnabled: false, curveSegments: 52 }), mbedCladding);
+  mbedHalo.rotation.y = -Math.PI / 2; mbedHalo.position.set(4062.4, 0, mbedCenterZ);
+  mbedRoot.add(mbedHalo);
+  const mbedHaloLedOut = makeStadiumArchShape(1090.6 - 44, 1420, 2586, 1041);
+  const mbedHaloLedIn = makeStadiumArchShape(1090.6 - 54, 1420, 2576, 1031);
+  mbedHaloLedOut.holes.push(mbedHaloLedIn);
+  const mbedHaloLed = new THREE.Mesh(new THREE.ExtrudeGeometry(mbedHaloLedOut, { depth: 5, bevelEnabled: false, curveSegments: 52 }), glowMat);
+  mbedHaloLed.rotation.y = -Math.PI / 2; mbedHaloLed.position.set(4066, 0, mbedCenterZ);
+  mbedRoot.add(mbedHaloLed);
 
-  // H1 4-In Stadium-Arch Bed Rest (2030 W x 1070 H x 101.6 D at Y = 350..1420, R = 500)
-  const h1Outer = makeStadiumArchShape(1015, 350, 1420, 500);
-  const h1Inner = makeStadiumArchShape(970, 350, 1375, 455);
+  // H1 Curved-Round HDHMR Bed Rest Surround (2181.2 W x 1070 H x 101.6 D at Y = 350..1420, R = 535 Round)
+  const h1HdmrMat = mat('#d1c4b2', { roughness: 0.76 });
+  const h1Outer = makeStadiumArchShape(1090.6, 350, 1420, 535);
+  const h1Inner = makeStadiumArchShape(1022.6, 350, 1356, 471);
   h1Outer.holes.push(h1Inner);
-  const h1WalnutArch = new THREE.Mesh(new THREE.ExtrudeGeometry(h1Outer, { depth: 95.6, bevelEnabled: false, curveSegments: 36 }), darkWalnutMat);
-  h1WalnutArch.rotation.y = -Math.PI / 2;
-  h1WalnutArch.position.set(4150, 0, mbedCenterZ);
-  mbedRoot.add(h1WalnutArch);
-  const h1PadMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(h1Inner, { depth: 100, bevelEnabled: false, curveSegments: 36 }), mbedFabric);
+  const h1HdmrFrame = new THREE.Mesh(new THREE.ExtrudeGeometry(h1Outer, { depth: 95.6, bevelEnabled: false, curveSegments: 44 }), h1HdmrMat);
+  h1HdmrFrame.rotation.y = -Math.PI / 2;
+  h1HdmrFrame.position.set(4150, 0, mbedCenterZ);
+  mbedRoot.add(h1HdmrFrame);
+  const h1PadMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(h1Inner, { depth: 100, bevelEnabled: false, curveSegments: 44 }), mbedFabric);
   h1PadMesh.rotation.y = -Math.PI / 2;
   h1PadMesh.position.set(4148.4, 0, mbedCenterZ);
   mbedRoot.add(h1PadMesh);
-  const h1BedRestProxy = new THREE.Mesh(new THREE.BoxGeometry(2030, 1070, 101.6), mbedFabric);
+  const h1BedRestProxy = new THREE.Mesh(new THREE.BoxGeometry(2181.2, 1070, 101.6), h1HdmrMat);
   h1BedRestProxy.visible = false;
   mbedRoot.add(h1BedRestProxy);
-  registerPart('master', 'H1-BED-REST', '4-In Stadium-Arch Walnut Frame & Greige Upholstered Bed Rest (2030 W x 1070 H x 101.6 D, R=500)', 'Headboard (H1)', h1BedRestProxy, 'Dark Walnut Arch Frame + 50mm FR Greige Cushion + LED Halo', 1, [2030, 1070, 101.6], true);
+  registerPart('master', 'H1-BED-REST', 'Curved-Round CNC HDHMR Frame & Greige Upholstered Bed Rest (2181 W x 1070 H, R=535)', 'Headboard (H1)', h1BedRestProxy, 'Curved-Round CNC HDHMR Surround + Brass Inlay + 50mm Greige Cushion', 1, [2181.2, 1070, 101.6], true);
 
-  // N1 Dark Walnut Bedside Table (250 W x 450 H x 400 D at Z = 950..1200)
+  // N1 Dark Walnut Bedside Table + Sculptural Hanging Brass/Alabaster Pendant Light (No 4 Wall Hollows)
   const n1BedsideMesh = box(mbedRoot, 400, 240, 250, 3950, 330, 1075, mbedOak, true);
   box(mbedRoot, 20, 220, 240, 3740, 330, 1075, mbedOakEdge, true);
   for (const lx of [3765, 4135]) for (const lz of [965, 1185]) box(mbedRoot, 16, 210, 16, lx, 105, lz, brassMat);
-  cylinder(mbedRoot, 68, 68, 110, [3940, 625, 1075], glowMat, 20);
-  registerPart('master', 'N1-BEDSIDE', 'Dark Walnut Bedside Table on Brass Legs (250 W x 450 H x 400 D at Z 950..1200)', 'Bedside (N1)', n1BedsideMesh, '18mm Dark Walnut Carcass + Brass Leg Frame + Enlarged Graphite Pull', 1, [250, 450, 400], true);
+  cylinder(mbedRoot, 52, 52, 18, [3935, 2641, 1075], brassMat, 20);
+  rod(mbedRoot, [3935, 1380, 1075], [3935, 2641, 1075], 5, brassMat);
+  cylinder(mbedRoot, 28, 88, 68, [3935, 1298, 1075], brassMat, 24);
+  const mbedPendOrb = new THREE.Mesh(new THREE.SphereGeometry(62, 20, 20), glowMat);
+  mbedPendOrb.position.set(3935, 1235, 1075);
+  mbedRoot.add(mbedPendOrb);
+  registerPart('master', 'N1-BEDSIDE', 'Dark Walnut Bedside Table + Ceiling Hanging Pendant Light (250 W x 450 H)', 'Bedside (N1)', n1BedsideMesh, '18mm Dark Walnut Table + Brass Legs + Hanging Opal & Brass Pendant', 1, [250, 450, 400], true);
 
   // 5D. M1 Tall Floating Light Pink Merino Dresser (900 W = 600 Mirror + 300 Side Glass at 600 mm Knee Height, Z = 3425..4325) + 320 Switchboard
   const dStart = 3425, dEnd = 4325, dSplit = dStart + 600, dMainW = 600, dMainCenter = dStart + 300, dCenter = (dStart + dEnd) / 2;
@@ -1322,10 +1383,10 @@ try {
       width: 3630, length: 3560, entryWidth: 3790,
       window: { width: 1800, sill: 910, height: 1200 },
       entrance: { hinge: [-160, 3560], width: 935, closed: -Math.PI / 2, open: 0 },
-      wardrobe: { position: [0, 945], rotation: Math.PI / 2, width: 880, bays: 1 },
+      wardrobe: { position: [0, 920], rotation: Math.PI / 2, width: 880, bays: 1 },
       bed: { x: 520, z: 2360, rotation: Math.PI / 2, width: 1300, mattress: 1220, length: 1950, mattressLength: 1880 },
       seat: { position: [3630, 875], rotation: -Math.PI / 2, width: 1800 },
-      dresser: { position: [3630, 0], rotation: -Math.PI / 2, width: 875 }
+      dresser: { position: [3630, 2675], rotation: -Math.PI / 2, width: 875 }
     } : {
       width: 3300, length: 3560, entryWidth: 5185,
       window: { width: 1850, sill: 750, height: 1500 },
@@ -1340,10 +1401,10 @@ try {
     const panelMat = isRoom1 ? br1Panel : br2Panel;
     const fabricMat = isRoom1 ? br1Fabric : br2Fabric;
     const accentMat = isRoom1 ? br1Accent : br2Accent;
-    const slabH = 2810, soffit = isRoom1 ? 2810 : 2690, plinth = 101.6;
-    const loftClear = isRoom1 ? 682 : 304.8, loftTop = soffit - 18, loftBottom = loftTop - loftClear;
+    const slabH = 2810, soffit = 2690, plinth = 101.6;
+    const loftClear = isRoom1 ? 562 : 304.8, loftTop = soffit - 18, loftBottom = loftTop - loftClear;
     const carcassHeight = soffit - plinth, carcassCenter = (soffit + plinth) / 2;
-    const doorHeight = isRoom1 ? (loftBottom - 18 - plinth - 4) : (carcassHeight - 4);
+    const doorHeight = isRoom1 ? (soffit - 574) : (carcassHeight - 4);
 
     // Window & Curtains
     const winGrp = new THREE.Group();
@@ -1354,8 +1415,8 @@ try {
     for (const fx of [0, winW / 2, winW]) box(winGrp, 30, winH, 55, fx, winMid, 0, steelMat);
     for (const fy of [winSill, winTop]) box(winGrp, winW + 30, 30, 55, winW / 2, fy, 0, steelMat);
     for (const px of [winW / 4, winW * 0.75]) box(winGrp, winW / 2 - 30, winH - 30, 8, px, winMid, 0, glassMat);
-    const pelmetY = isRoom1 ? winTop - 30 : 2390;
-    box(winGrp, winW + 160, 45, 120, winW / 2, pelmetY, 30, brOak);
+    const pelmetY = isRoom1 ? loftBottom - 24 : 2390;
+    if (!isRoom1) box(winGrp, winW + 160, 45, 120, winW / 2, pelmetY, 30, brOak);
     for (const cx of [80, winW - 80]) for (let p = 0; p < 5; p++) rod(winGrp, [cx + (p - 2) * 24, 480, 55], [cx + (p - 2) * 24, pelmetY - 20, 55], 18, brLinen);
 
     // Entrance Door
@@ -1399,43 +1460,56 @@ try {
     box(ward, wWidth - 36, 18, 592, wWidth / 2, soffit - 9, 304, brIvory);
     registerPart(roomKey, `BR${roomNum}-W-BASE-ROOF`, `Wardrobe Base & Roof Horizontal Panels (2x ${pretty(wWidth - 36)} W x 18 H x 592 D)`, 'Wardrobe (W)', roofBaseSample, '18mm Ivory Carcass Base (Y=110.6) & Roof (Y=2785)', 2, [wWidth - 36, 18, 592]);
 
-    function addBrDrawer(parent, mod, width, bottom, centerX, frontZ, travel, coll, frontH = 203.2, depth = 508) {
+    function addBrDrawer(parent, mod, width, bottom, centerX, frontZ, travel, coll, frontH = 203.2, depth = 508, fMat = brIvory, boxW = width) {
       const g = new THREE.Group();
       parent.add(g);
       g.position.set(centerX, bottom, 0);
-      box(g, width, frontH, 18, 0, frontH / 2, frontZ, brIvory, true);
-      box(g, width - 36, 12, depth, 0, 24, frontZ - depth / 2 - 9, brIvory);
-      for (const sx of [-(width - 18) / 2, (width - 18) / 2]) box(g, 18, frontH - 51, depth, sx, (frontH - 51) / 2 + 30, frontZ - depth / 2 - 9, brIvory);
-      box(g, width - 36, frontH - 51, 18, 0, (frontH - 51) / 2 + 30, frontZ - depth, brIvory);
-      box(g, width - 30, 22, 8, 0, frontH - 25, frontZ + 28, brDark);
-      for (const rx of [-(width - 70) / 2, (width - 70) / 2]) box(g, 20, 16, depth, rx, 10, frontZ - depth / 2 - 9, steelMat);
+      box(g, width, frontH, 18, 0, frontH / 2, frontZ, fMat, true);
+      box(g, boxW - 36, 12, depth, 0, 24, frontZ - depth / 2 - 9, brIvory);
+      for (const sx of [-(boxW - 18) / 2, (boxW - 18) / 2]) box(g, 18, frontH - 51, depth, sx, (frontH - 51) / 2 + 30, frontZ - depth / 2 - 9, brIvory);
+      box(g, boxW - 36, frontH - 51, 18, 0, (frontH - 51) / 2 + 30, frontZ - depth, brIvory);
+      box(g, width - 30, 22, 8, 0, frontH - 25, frontZ + 28, fMat === brIvory ? brDark : brassMat);
+      for (const rx of [-(boxW - 70) / 2, (boxW - 70) / 2]) box(g, 20, 16, depth, rx, 10, frontZ - depth / 2 - 9, steelMat);
       coll.push({ group: g, travel, width, frontH });
       return g;
     }
 
     let drwSample = null, loftShfSample = null, outerShfSample = null, doorSample = null, straightenerSample = null;
     for (let bay = 0; bay < bayCount; bay++) {
-      const left = 18 + bay * (clearBay + 18), center = left + clearBay / 2, count = bay === 1 ? 5 : 4;
-      const capTop = 119.6 + count * 207.2 + 18;
+      const left = 18 + bay * (clearBay + 18), center = left + clearBay / 2, count = isRoom1 ? 2 : (bay === 1 ? 5 : 4);
+      const capTop = isRoom1 ? 568 : (119.6 + count * 207.2 + 18);
       const upLeft = left + (!isRoom1 && bay === 0 ? 168 : 0), upW = left + clearBay - upLeft, upCenter = upLeft + upW / 2;
 
-      for (let idx = 0; idx < count; idx++) {
-        const dg = addBrDrawer(ward, `C${bay + 1}`, clearBay - 40, 121.6 + idx * 207.2, center, 550, 508, drawers);
-        if (!drwSample) {
-          drwSample = new THREE.Mesh(new THREE.BoxGeometry(clearBay - 40, 203.2, 549), brIvory);
-          drwSample.visible = false;
-          dg.add(drwSample);
+      if (isRoom1) {
+        for (let idx = 0; idx < 2; idx++) {
+          const dg = addBrDrawer(ward, 'C1', 876, 105.6 + idx * 224, center, 602, 508, drawers, 220, 508, frontMat, clearBay - 40);
+          if (!drwSample) {
+            drwSample = new THREE.Mesh(new THREE.BoxGeometry(876, 220, 549), frontMat);
+            drwSample.visible = false;
+            dg.add(drwSample);
+          }
         }
+        box(ward, clearBay, 18, 565, center, 559, 290.5, brIvory);
+        loftShfSample = box(ward, clearBay, 18, 500, center, 2190, 280, brIvory);
+      } else {
+        for (let idx = 0; idx < count; idx++) {
+          const dg = addBrDrawer(ward, `C${bay + 1}`, clearBay - 40, 121.6 + idx * 207.2, center, 550, 508, drawers);
+          if (!drwSample) {
+            drwSample = new THREE.Mesh(new THREE.BoxGeometry(clearBay - 40, 203.2, 549), brIvory);
+            drwSample.visible = false;
+            dg.add(drwSample);
+          }
+        }
+        box(ward, clearBay, 18, 565, center, capTop - 9, 290.5, brIvory);
+        const lShf = box(ward, clearBay, 18, 565, center, loftBottom - 9, 290.5, brIvory);
+        if (!loftShfSample) loftShfSample = lShf;
+        box(ward, clearBay * 0.65, 180, 380, center, loftBottom + 90, 230, fabricMat);
       }
-      box(ward, clearBay, 18, 565, center, capTop - 9, 290.5, brIvory);
-      const lShf = box(ward, clearBay, 18, 565, center, loftBottom - 9, 290.5, brIvory);
-      if (!loftShfSample) loftShfSample = lShf;
-      box(ward, clearBay * 0.65, 180, 380, center, loftBottom + 90, 230, fabricMat);
 
-      const railY = isRoom1 ? 2000 : (bay === 1 ? 2110 : 2210);
+      const railY = isRoom1 ? 1980 : (bay === 1 ? 2110 : 2210);
       if (isRoom1) {
         pullDownPivot = new THREE.Group();
-        pullDownPivot.position.set(center, 1580, 300);
+        pullDownPivot.position.set(center, 1560, 300);
         ward.add(pullDownPivot);
         rod(pullDownPivot, [-clearBay / 2 + 35, 420, 0], [clearBay / 2 - 35, 420, 0], 12, steelMat);
         for (const ax of [-clearBay / 2 + 45, clearBay / 2 - 45]) rod(pullDownPivot, [ax, 0, 0], [ax, 420, 0], 12, steelMat);
@@ -1445,7 +1519,7 @@ try {
       }
 
       if (bay !== 1) {
-        for (const sy of [1170, 1390, 1610]) {
+        for (const sy of (isRoom1 ? [860, 1180] : [1170, 1390, 1610])) {
           const oShf = box(ward, upW, 18, 500, upCenter, sy, 280, brIvory);
           if (!outerShfSample) outerShfSample = oShf;
           box(ward, Math.min(370, upW - 40), 75, 330, upCenter, sy + 47, 240, fabricMat);
@@ -1466,32 +1540,24 @@ try {
         const piv = new THREE.Group();
         ward.add(piv);
         const hingeX = bay * wWidth / bayCount + (leaf ? wWidth / bayCount - 2 : 2), dir = leaf ? -1 : 1;
-        piv.position.set(hingeX, 103.6, 602);
+        piv.position.set(hingeX, isRoom1 ? 572 : 103.6, 602);
         const cx = dir * doorW / 2;
         const dMesh = box(piv, doorW, doorHeight, 19, cx, doorHeight / 2, 0, bay === 1 ? brIvory : frontMat, true);
-        box(piv, 12, 420, 28, dir * (doorW - 45), Math.min(1270, doorHeight - 300), 25, brassMat);
-        const rodLen = Math.min(2200, doorHeight - 160);
+        box(piv, 12, 420, 28, dir * (doorW - 45), Math.min(920, doorHeight - 300), 25, brassMat);
+        const rodLen = Math.min(2000, doorHeight - 160);
         for (const ins of [55, doorW - 55]) {
           const stM = box(piv, 14, rodLen, 8, dir * ins, doorHeight / 2, -13.5, steelMat);
           if (!straightenerSample) straightenerSample = stM;
         }
         if (!doorSample) doorSample = dMesh;
         wardrobeDoors.push({ pivot: piv, angle: dir * -Math.PI * 0.5 });
-        if (isRoom1) {
-          const lDoorH = soffit - loftBottom + 14;
-          const lPiv = new THREE.Group();
-          ward.add(lPiv);
-          lPiv.position.set(hingeX, loftBottom - 16, 602);
-          box(lPiv, doorW, lDoorH, 19, cx, lDoorH / 2, 0, frontMat, true);
-          loftDoors.push({ pivot: lPiv, angle: dir * -Math.PI / 2 });
-        }
       }
     }
 
-    registerPart(roomKey, `BR${roomNum}-C-DRAWERS`, `Concealed Wardrobe Drawer Assembly (${isRoom1 ? 4 : 13}x: ${pretty(clearBay - 40)} W x 203.2 H Front on 508 Runner)`, 'Wardrobe (C)', drwSample, `18mm Ivory Front (${pretty(clearBay - 40)}x203.2) + 152.2H Sides + Pull + 508 Quadro Runner`, isRoom1 ? 4 : 13, [clearBay - 40, 203.2, 549], true);
-    registerPart(roomKey, `BR${roomNum}-W-LOFT-SHF`, `Wardrobe Loft Shelf & Stack Cap (${bayCount} Bays: ${pretty(clearBay)} W x 18 H x 565 D, ${loftClear} Clear)`, 'Wardrobe (W)', loftShfSample, `18mm Ivory Shelf at Y=${loftBottom - 9} (${loftClear}mm Clear Loft Height)`, bayCount * 2, [clearBay, 18, 565]);
-    registerPart(roomKey, `BR${roomNum}-W-OUTER-SHF`, `Outer Bay Storage Shelves (Y=1170, 1390, 1610: ${pretty(outerShfSample.geometry.parameters.width)} W x 18 H x 500 D)`, 'Wardrobe (W)', outerShfSample, '18mm Ivory Horizontal Storage Shelves above Drawer Cap', isRoom1 ? 3 : 6, [outerShfSample.geometry.parameters.width, 18, 500]);
-    registerPart(roomKey, `BR${roomNum}-D-DOORS`, `Wardrobe Door Leaf (${bayCount * 2}x ${pretty(wWidth / (bayCount * 2) - 4)} W x ${pretty(doorHeight)} H x 19 T)`, 'Wardrobe Doors (D)', doorSample, `19mm Matte ${isRoom1 ? 'Sage-Grey (#b1b9aa)' : 'Dusty Blue-Slate (#a9b8bc) & Ivory'} Door + 420mm Brass Pull`, bayCount * 2, [wWidth / (bayCount * 2) - 4, doorHeight, 19]);
+    registerPart(roomKey, `BR${roomNum}-C-DRAWERS`, `${isRoom1 ? 'External Pull-Out' : 'Concealed'} Wardrobe Drawer Assembly (${isRoom1 ? '2x 876 W x 220 H' : '13x ' + pretty(clearBay - 40) + ' W x 203.2 H'} Front on 508 Runner)`, 'Wardrobe (C)', drwSample, `${isRoom1 ? '19mm Celestial Blue External Overlay Fronts (876x220)' : '18mm Ivory Front (' + pretty(clearBay - 40) + 'x203.2)'} + Quadro Runner`, isRoom1 ? 2 : 13, isRoom1 ? [876, 220, 549] : [clearBay - 40, 203.2, 549], true);
+    registerPart(roomKey, `BR${roomNum}-W-LOFT-SHF`, `${isRoom1 ? 'Full-Height Upper Shelf & Cap' : 'Wardrobe Loft Shelf & Stack Cap'} (${bayCount} Bays: ${pretty(clearBay)} W x 18 H)`, 'Wardrobe (W)', loftShfSample, `${isRoom1 ? '18mm Ivory Upper Luggage Shelf behind Full-Height Doors (No loft split)' : '18mm Ivory Shelf at Y=' + (loftBottom - 9)}`, bayCount * 2, [clearBay, 18, 565]);
+    registerPart(roomKey, `BR${roomNum}-W-OUTER-SHF`, `Outer Bay Storage Shelves (${pretty(outerShfSample.geometry.parameters.width)} W x 18 H x 500 D)`, 'Wardrobe (W)', outerShfSample, '18mm Ivory Horizontal Storage Shelves above Drawer Cap', isRoom1 ? 2 : 6, [outerShfSample.geometry.parameters.width, 18, 500]);
+    registerPart(roomKey, `BR${roomNum}-D-DOORS`, `Wardrobe Door Leaf (${bayCount * 2}x ${pretty(wWidth / (bayCount * 2) - 4)} W x ${pretty(doorHeight)} H x 19 T)`, 'Wardrobe Doors (D)', doorSample, `19mm Matte ${isRoom1 ? 'Celestial Blue 21082 (#4997d0)' : 'Dusty Blue-Slate (#a9b8bc) & Ivory'} Door + 420mm Brass Pull`, bayCount * 2, [wWidth / (bayCount * 2) - 4, doorHeight, 19]);
     registerPart(roomKey, `BR${roomNum}-H-STRAIGHTENER`, `Internal Door Straightener Profile (${bayCount * 4}x 14 W x ${Math.min(2200, Math.round(doorHeight - 160))} H x 8 D)`, 'Hardware (H)', straightenerSample, 'Recessed Steel Anti-Warp Straightener Bar (2 per Door Leaf)', bayCount * 4, [14, Math.min(2200, Math.round(doorHeight - 160)), 8]);
 
     // Room 2 Specific: Hidden Used-Clothes Side Storage Pocket (U) at Entrance End + 80 scribe = 2300 total
@@ -1531,10 +1597,10 @@ try {
     box(bedLift, cfg.bed.mattress, 200, cfg.bed.mattressLength, bCenter, 450, bMidZ, brLinen);
     box(bedLift, cfg.bed.mattress + 6, 35, Math.min(820, bL * 0.39), bCenter, 565, bL * 0.73, fabricMat);
     for (const px of [bW * 0.26, bW * 0.74]) {
-      const pil = box(bedLift, 550, 115, 400, px, 600, 280, brLinen);
-      pil.rotation.x = -0.12;
+      const pil = box(bedLift, 550, isRoom1 ? 80 : 115, 400, px, isRoom1 ? 565 : 600, 280, brLinen);
+      pil.rotation.x = -0.08;
     }
-    box(bedLift, 420, 130, 250, bCenter, 620, 480, accentMat);
+    box(bedLift, 420, isRoom1 ? 75 : 130, 250, bCenter, isRoom1 ? 575 : 620, 480, accentMat);
     registerPart(roomKey, `BR${roomNum}-B-FRAME`, `${isRoom1 ? 'Murphy Wall-Bed' : 'Storage Bed'} Oak Frame, Deck & ${cfg.bed.mattress}x${cfg.bed.mattressLength} Mattress (${bW} W x 350 H x ${bL} L)`, 'Bed (B)', bDeck, `18mm Oak Carcass & 25mm Deck (${bW}x${bL}) + ${cfg.bed.mattress}x${cfg.bed.mattressLength} Mattress`, 1, [bW, 25, bL], true);
 
     const wallBedFold = new THREE.Group();
@@ -1550,8 +1616,43 @@ try {
       bed.add(wallBedFold);
       wallBedFold.position.y = 120;
       for (const c of ch) { wallBedFold.add(c); c.position.y -= 120; }
-      const wbFascia = box(wallBedFold, bW, 18, bL, bCenter, -110, bMidZ, frontMat, true);
-      registerPart('bedroom1', 'BR1-WB-FASCIA', `Murphy Flush Folding Bottom Fascia Panel (${bW} W x 18 H x ${bL} D, Pivot Y=120)`, 'Murphy Wall-Bed (WB)', wbFascia, '18mm Matte Sage-Grey (#b1b9aa) Flush Folding Bed Fascia clearing 2110 Loft', 1, [bW, 18, bL]);
+      const wbFascia = box(wallBedFold, bW, 14, bL, bCenter, -104, bMidZ, frontMat, true);
+      // Princess Round-Round Fold-Up Fascia Design (Celestial Blue 21082 + Flamingo Pink 22134 + Chalk + Brass)
+      const pArchOuter = new THREE.Shape();
+      pArchOuter.moveTo(75, 75); pArchOuter.lineTo(1225, 75); pArchOuter.lineTo(1225, 1270);
+      pArchOuter.absarc(bCenter, 1270, 575, 0, Math.PI, false); pArchOuter.closePath();
+      const pArchHole = new THREE.Path();
+      pArchHole.moveTo(145, 145); pArchHole.lineTo(1155, 145); pArchHole.lineTo(1155, 1270);
+      pArchHole.absarc(bCenter, 1270, 505, 0, Math.PI, false); pArchHole.closePath();
+      pArchOuter.holes.push(pArchHole);
+      const pArchM = new THREE.Mesh(new THREE.ExtrudeGeometry(pArchOuter, { depth: 4, bevelEnabled: false, curveSegments: 30 }), panelMat);
+      pArchM.rotation.x = Math.PI / 2; pArchM.position.y = -111;
+      wallBedFold.add(pArchM);
+      const pInSh = new THREE.Shape();
+      pInSh.moveTo(155, 155); pInSh.lineTo(1145, 155); pInSh.lineTo(1145, 1270);
+      pInSh.absarc(bCenter, 1270, 495, 0, Math.PI, false); pInSh.closePath();
+      const pInM = new THREE.Mesh(new THREE.ExtrudeGeometry(pInSh, { depth: 2.5, bevelEnabled: false, curveSegments: 26 }), br1Dummy);
+      pInM.rotation.x = Math.PI / 2; pInM.position.y = -111;
+      wallBedFold.add(pInM);
+      const pDiscMats = { blue: frontMat, pink: panelMat, dummy: br1Dummy, brass: brassMat };
+      [
+        [bCenter, 1090, 260, 3.5, -112.8, 'blue'], [bCenter, 1090, 205, 3.5, -114.8, 'pink'],
+        [bCenter, 1090, 145, 3.5, -116.5, 'dummy'], [bCenter, 1090, 88, 3.0, -118.0, 'blue'],
+        [440, 1510, 95, 3.5, -114.0, 'blue'], [860, 1510, 95, 3.5, -114.0, 'blue'],
+        [bCenter, 1585, 122, 4.0, -115.5, 'pink'], [305, 1405, 38, 3.0, -114.5, 'brass'], [995, 1405, 38, 3.0, -114.5, 'brass'],
+        [375, 580, 165, 3.5, -113.8, 'pink'], [375, 580, 102, 3.5, -115.8, 'blue'], [375, 580, 48, 3.0, -117.5, 'dummy'],
+        [915, 620, 180, 3.5, -113.8, 'blue'], [915, 620, 112, 3.5, -115.8, 'pink'], [915, 620, 52, 3.0, -117.5, 'dummy'],
+        [610, 310, 118, 3.5, -113.8, 'pink'], [610, 310, 66, 3.0, -116.0, 'blue'],
+        [225, 890, 34, 4.0, -116.0, 'brass'], [1075, 890, 34, 4.0, -116.0, 'brass']
+      ].forEach(([dx, dz, dr, dh, dy, mk]) => cylinder(wallBedFold, dr, dr, dh, [dx, dy, dz], pDiscMats[mk], 26));
+      const pCrownSh = new THREE.Shape();
+      pCrownSh.moveTo(598, 1065); pCrownSh.lineTo(702, 1065); pCrownSh.lineTo(712, 1118);
+      pCrownSh.lineTo(680, 1094); pCrownSh.lineTo(bCenter, 1132);
+      pCrownSh.lineTo(620, 1094); pCrownSh.lineTo(588, 1118); pCrownSh.closePath();
+      const pCrownM = new THREE.Mesh(new THREE.ExtrudeGeometry(pCrownSh, { depth: 2.5, bevelEnabled: false }), brassMat);
+      pCrownM.rotation.x = Math.PI / 2; pCrownM.position.y = -117.0;
+      wallBedFold.add(pCrownM);
+      registerPart('bedroom1', 'BR1-WB-FASCIA', `Murphy Princess Round-Round Folding Fascia Panel (${bW} W x 18 H x ${bL} D, Pivot Y=120)`, 'Murphy Wall-Bed (WB)', wbFascia, 'Merino Celestial Blue 21082 & Flamingo Pink 22134 Princess Arch + Concentric Round Medallions & Brass Crown', 1, [bW, 18, bL]);
 
       let wbSideSample = null;
       for (const sx of [-91, bW + 91]) wbSideSample = box(hbGroup, 18, soffit, 740, sx, soffit / 2, -150, brOak, true);
@@ -1569,17 +1670,28 @@ try {
         loftDoors.push({ pivot: piv, angle: dir * -Math.PI / 2 });
       }
       const wbCushion = box(hbGroup, bW - 20, 430, 30, bCenter, 650, -490, fabricMat);
+      box(hbGroup, bW + 140, 1210, 6, bCenter, 1470, -499, br1Wallpaper);
+      box(hbGroup, bW + 80, 10, 14, bCenter, 870, -492, glowMat);
       box(hbGroup, bW + 164, Math.max(12, loftBottom - 18 - 2080), 19, bCenter, (loftBottom - 18 + 2080) / 2, 210, frontMat, true);
       for (const sx of [-42, bW + 42]) box(hbGroup, 80, 2080, 19, sx, 1040, 210, frontMat, true);
-      box(ward, 65, soffit, 19, wWidth + 32.5, soffit / 2, 602, frontMat, true);
-      box(ward, 15, soffit, 19, -7.5, soffit / 2, 602, frontMat, true);
+      box(ward, 40, soffit, 19, wWidth + 20, soffit / 2, 602, frontMat, true);
+      box(ward, 40, soffit, 19, -20, soffit / 2, 602, frontMat, true);
+      // Thicker Curved-Corner HDHMR Dummy Pillar on Door-Entrance Side of Bed up to False Ceiling (Z 2460..2620)
+      const entPSh = new THREE.Shape();
+      entPSh.moveTo(-100, 511); entPSh.lineTo(-260, 511);
+      entPSh.lineTo(-260, -80); entPSh.quadraticCurveTo(-260, -220, -120, -220);
+      entPSh.lineTo(-100, -220); entPSh.closePath();
+      const entPillarM = new THREE.Mesh(new THREE.ExtrudeGeometry(entPSh, { depth: soffit, bevelEnabled: false, curveSegments: 24 }), br1Dummy);
+      entPillarM.rotation.x = -Math.PI / 2;
+      hbGroup.add(entPillarM);
+      registerPart('bedroom1', 'BR1-DM-ENT-PILLAR', 'Entrance-Side Thick Curved HDHMR Dummy Pillar (160 W x 731 D x 2690 H)', 'Curvy Dummies (DM)', entPillarM, 'HDHMR Rounded Bullnose Pillar framing Door Side of Murphy Bed up to False Ceiling', 1, [160, soffit, 731], true);
 
-      registerPart('bedroom1', 'BR1-WB-CARCASS', 'Murphy Wall-Bed Cabinet Sides, Roof & Back (1500 W x 2810 H x 740 D)', 'Murphy Wall-Bed (WB)', wbSideSample, '18mm Oak Sides (2x 18x2810x740), Roof (1500x18x740) & Back (1464x2810x18)', 2, [18, soffit, 740], true);
-      registerPart('bedroom1', 'BR1-WB-LOFT', `Full-Width Murphy Loft Shelf & 4 Shutters (${bW + 164} W x 18 H x 704 D + 4x ${pretty(mLeafW)}x${mLoftH}x19 Doors)`, 'Murphy Wall-Bed (WB)', wbLoftShf, '18mm Oak Loft Shelf + 4x Matte Sage-Grey Shutters (700mm Loft)', 1, [bW + 164, 18, 704]);
-      registerPart('bedroom1', 'BR1-WB-CUSHION', `Murphy Inner Headboard Cushion & Closures (${bW - 20} W x 430 H x 30 D)`, 'Murphy Wall-Bed (WB)', wbCushion, 'Upholstered Head Cushion + Transom + 15mm Wardrobe Hinge Clearance', 1, [bW - 20, 430, 30]);
+      registerPart('bedroom1', 'BR1-WB-CARCASS', 'Murphy Wall-Bed Cabinet Sides, Roof & Back (1500 W x 2690 H x 740 D)', 'Murphy Wall-Bed (WB)', wbSideSample, '18mm Oak Sides (2x 18x2690x740), Roof (1500x18x740) & Back (1464x2690x18)', 2, [18, soffit, 740], true);
+      registerPart('bedroom1', 'BR1-WB-LOFT', `Full-Width Murphy Loft Shelf & 4 Unified Shutters (${bW + 164} W x 18 H x 704 D + 4x ${pretty(mLeafW)}x${mLoftH}x19 Doors)`, 'Murphy Wall-Bed (WB)', wbLoftShf, '18mm Oak Loft Shelf + Unified Celestial Blue 21082 Shutters (to 2690 FC)', 1, [bW + 164, 18, 704]);
+      registerPart('bedroom1', 'BR1-WB-CUSHION', `Murphy Inner Headboard Cushion & Closures (${bW - 20} W x 430 H x 30 D)`, 'Murphy Wall-Bed (WB)', wbCushion, 'Upholstered Flamingo Blush Head Cushion + Celestial Blue Side Closures', 1, [bW - 20, 430, 30]);
 
-      // Room 1 East Window Wall: 875 Mirror + 1800 Seat + 875 Study = 3550
-      // 1) 875W North-Side Cabinet with Hidden Mirror on Inside Face of Door (M: Z = 0..875, H = 2092)
+      // Room 1 Vastu East Window Wall: NE 875 Study (w/ HDHMR Dummy above) + 1800 Bay Seat (w/ Curved-Ends Rectangular Dummy & Loft) + SE 875 Dresser & Loft = 3550
+      // 1) 875W South-East Cabinet with Hidden Mirror on Inside Face of Door (M: Z = 2675..3550, H = 2092 under 580 Loft)
       const dresser = new THREE.Group();
       dresser.position.set(cfg.dresser.position[0], 0, cfg.dresser.position[1]);
       dresser.rotation.y = cfg.dresser.rotation;
@@ -1592,10 +1704,11 @@ try {
       mirrorPivot.position.set(mW - 20, 110, 405);
       dresser.add(mirrorPivot);
       const mCenter = -1 * (mW - 40) / 2, mDoorH = mH - 130;
-      const mDoorBack = box(mirrorPivot, mW - 40, mDoorH, 20, mCenter, mDoorH / 2, 0, brOak, true);
+      const mDoorBack = box(mirrorPivot, mW - 40, mDoorH, 20, mCenter, mDoorH / 2, 0, panelMat, true);
+      box(mirrorPivot, 14, 340, 20, -mW + 68, 950, 16, brassMat);
       const hidMirror = box(mirrorPivot, mW - 64, mDoorH - 24, 6, mCenter, mDoorH / 2, -13, mirrorMat);
-      registerPart('bedroom1', 'BR1-M-CABINET', `North-Side Storage Cabinet with 7 Shelves (${mW} W x ${mH} H x 400 D at Z 0..${mW})`, 'Mirror Cabinet (M)', mDoorBack, `18mm Oak Sides (2x 18x${mH}x400) + 7x ${mW - 36}x18x370 Shelves`, 1, [mW - 40, mDoorH, 20], true);
-      registerPart('bedroom1', 'BR1-M-HIDDEN-MIRROR', `Concealed Inside-Face Mirror on Hinged Door (${mW - 64} W x ${mDoorH - 24} H x 6 D)`, 'Mirror Cabinet (M)', hidMirror, '6mm Safety-Backed Mirror mounted on inside face of Oak Hinged Door', 1, [mW - 64, mDoorH - 24, 6]);
+      registerPart('bedroom1', 'BR1-M-CABINET', `South-East Mirror Storage Cabinet with 7 Shelves (${mW} W x ${mH} H x 400 D at Z 2675..3550)`, 'Mirror Cabinet (M)', mDoorBack, `18mm Oak Carcass + Merino 22134 Flamingo Pink Hinged Door (${mW - 40}x${mDoorH})`, 1, [mW - 40, mDoorH, 20], true);
+      registerPart('bedroom1', 'BR1-M-HIDDEN-MIRROR', `Concealed Inside-Face Mirror on Hinged Door (${mW - 64} W x ${mDoorH - 24} H x 6 D)`, 'Mirror Cabinet (M)', hidMirror, '6mm Safety-Backed Mirror mounted on inside face of Flamingo Pink Hinged Door', 1, [mW - 64, mDoorH - 24, 6]);
 
       // 2) 1800W Bay Window Seat with 2 Pull-Out Drawers (S & SD: Z = 875..2675)
       const seat = new THREE.Group();
@@ -1607,47 +1720,108 @@ try {
       for (const sx of [9, sW / 2, sW - 9]) box(seat, 18, 332, 500, sx, 246, 250, brOak, true);
       const sTop = box(seat, sW, 18, 500, sW / 2, 403, 250, brOak, true);
       box(seat, sW - 12, 38, 488, sW / 2, 431, 250, fabricMat);
+      for (const [bx, rotZ] of [[138, 0.11], [sW - 138, -0.11]]) {
+        const sBack = box(seat, 105, 460, 420, bx, 680, 245, fabricMat);
+        sBack.rotation.z = rotZ;
+        const bCyl = new THREE.Mesh(new THREE.CylinderGeometry(58, 58, 360, 14), frontMat);
+        bCyl.rotation.x = Math.PI / 2;
+        bCyl.position.set(bx + (rotZ > 0 ? 46 : -46), 515, 245);
+        seat.add(bCyl);
+      }
+      for (const [pz, pm] of [[310, frontMat], [1490, panelMat]]) box(seat, 260, 140, 130, pz, 520, 180, pm);
       let sdSample = null;
       for (let idx = 0; idx < 2; idx++) {
-        const sdg = addBrDrawer(seat, 'SD', sW / 2 - 30, 91, sW * (idx ? 0.75 : 0.25), 485, 350, seatDrawers, 290, 400);
+        const sdg = addBrDrawer(seat, 'SD', sW / 2 - 30, 91, sW * (idx ? 0.75 : 0.25), 485, 350, seatDrawers, 290, 400, frontMat);
         if (!sdSample) {
-          sdSample = new THREE.Mesh(new THREE.BoxGeometry(870, 290, 441), brIvory);
+          sdSample = new THREE.Mesh(new THREE.BoxGeometry(870, 290, 441), frontMat);
           sdSample.visible = false;
           sdg.add(sdSample);
         }
       }
-      registerPart('bedroom1', 'BR1-S-SEAT', 'Bay Window Seat Carcass, Top & 38mm Cushion (1800 W x 450 H x 500 D at Z 875..2675)', 'Window Seat (S)', sTop, '18mm Oak Carcass & Top (1800x18x500) + 80mm Plinth + 38mm Upholstered Seat Pad', 1, [1800, 18, 500], true);
-      registerPart('bedroom1', 'BR1-SD-DRAWERS', 'Window Seat Pull-Out Drawer Assembly (2x 870 W x 290 H x 441 D, 350mm Travel)', 'Window Seat (SD)', sdSample, '18mm Ivory Front (870x290) + 400mm Deep Drawer Box on 350mm Runners', 2, [870, 290, 441], true);
+      registerPart('bedroom1', 'BR1-S-SEAT', 'Bay Window Seat Carcass, Top & Flamingo Pink Cushion (1800 W x 450 H x 500 D at Z 875..2675)', 'Window Seat (S)', sTop, '18mm Oak Carcass & Top (1800x18x500) + Flamingo Pink 38mm Cushion Pad', 1, [1800, 18, 500], true);
+      registerPart('bedroom1', 'BR1-SD-DRAWERS', 'Window Seat Pull-Out Drawer Assembly (2x 870 W x 290 H x 441 D, 350mm Travel)', 'Window Seat (SD)', sdSample, '18mm Celestial Blue Front (870x290) + 400mm Deep Drawer Box on 350mm Runners', 2, [870, 290, 441], true);
 
-      // 3) 3550W Full-Width Window Wall 700mm Loft Bridge (O: Z = 0..3550, Y = 2110..2810)
+      // 3) 2675W Rectangular Loft Bridge Over Bay Window (1800) + SE Dresser (875) + Rectangular-with-Curved-Ends Bay Dummy Valance
       const bridge = new THREE.Group();
-      bridge.position.set(3630, 0, 0);
+      bridge.position.set(cfg.seat.position[0], 0, cfg.seat.position[1]);
       bridge.rotation.y = cfg.seat.rotation;
       root.add(bridge);
-      const brW = 3550, brH = soffit - (loftBottom - 18), brCount = 5;
+      const brW = 2675, brH = soffit - (loftBottom - 18);
       const brBot = box(bridge, brW, 18, 400, brW / 2, loftBottom - 9, 200, brOak, true);
       box(bridge, brW, 18, 400, brW / 2, soffit - 9, 200, brOak, true);
-      for (let div = 0; div <= brCount; div++) box(bridge, 18, brH - 36, 400, 9 + div * (brW - 18) / brCount, (loftTop + loftBottom) / 2, 200, brOak);
-      for (let leaf = 0; leaf < brCount; leaf++) {
-        const piv = new THREE.Group();
+      for (const dx of [9, 600, 1200, 1800, 2237.5, brW - 9]) box(bridge, 18, brH - 36, 400, dx, (loftTop + loftBottom) / 2, 200, brOak);
+      [[0, 600], [600, 1200], [1200, 1800], [1800, 2237.5], [2237.5, 2675]].forEach(([x0, x1]) => {
+        const lW = x1 - x0 - 4, piv = new THREE.Group();
         bridge.add(piv);
-        piv.position.set(leaf * brW / brCount + 2, loftBottom - 16, 405);
-        box(piv, brW / brCount - 4, brH - 4, 19, (brW / brCount - 4) / 2, (brH - 4) / 2, 0, frontMat, true);
+        piv.position.set(x0 + 2, loftBottom - 16, 405);
+        box(piv, lW, brH - 4, 19, lW / 2, (brH - 4) / 2, 0, frontMat, true);
         loftDoors.push({ pivot: piv, angle: -Math.PI / 2 });
-      }
-      box(bridge, 10, soffit, 19, 3555, soffit / 2, 405, frontMat, true);
-      registerPart('bedroom1', 'BR1-O-BRIDGE-LOFT', `Full-Width Window Wall 700 Loft Bridge & 5 Shutters (${brW} W x ${brH} H x 400 D)`, 'Window Loft Bridge (O)', brBot, '18mm Oak Loft Bridge (3550x400) + 5x Matte Sage-Grey Shutters (Y 2110..2810)', 1, [brW, 18, 400], true);
+      });
+      // Seamless Down-to-Seat Curved-Top HDHMR Bay Surround (1800 W x 1675 H, Y 450..2125) + LED
+      const rectCurvSh = new THREE.Shape();
+      rectCurvSh.moveTo(0, 450); rectCurvSh.lineTo(1800, 450);
+      rectCurvSh.lineTo(1800, 2125); rectCurvSh.lineTo(0, 2125); rectCurvSh.closePath();
+      const rectCurvHole = new THREE.Path();
+      rectCurvHole.moveTo(85, 450); rectCurvHole.lineTo(85, 1955);
+      rectCurvHole.quadraticCurveTo(85, 2085, 225, 2085);
+      rectCurvHole.lineTo(1575, 2085);
+      rectCurvHole.quadraticCurveTo(1715, 2085, 1715, 1955);
+      rectCurvHole.lineTo(1715, 450); rectCurvHole.closePath();
+      rectCurvSh.holes.push(rectCurvHole);
+      const rectCurvMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(rectCurvSh, { depth: 24, bevelEnabled: false, curveSegments: 24 }), br1Dummy);
+      rectCurvMesh.position.set(0, 0, 476);
+      bridge.add(rectCurvMesh);
+      for (const pierX of [42.5, 1757.5]) box(bridge, 85, 1675, 476, pierX, 1287.5, 238, br1Dummy);
+      box(bridge, 1340, 8, 22, 900, 2080, 464, glowMat);
+      box(bridge, 10, soffit, 19, 2680, soffit / 2, 405, panelMat, true);
+      registerPart('bedroom1', 'BR1-O-BRIDGE-LOFT', `Rectangular Bay + SE Dresser 580mm Loft Bridge & 5 Unified Blue Shutters (${brW} W x ${brH} H x 400 D)`, 'Bay + Dresser Loft (O)', brBot, '18mm Oak Rectangular Loft (1800 Bay + 875 Dresser to 2690 FC) + Unified Celestial Blue Shutters & Seamless Down-to-Seat Curved HDHMR Surround', 1, [brW, 18, 400], true);
 
-      // 4) 875W Study Desk & Tinted-Glass Upper Storage (T & TG: Z = 2675..3550) + South Switchboard
-      const stW = 875, stLeafW = (stW - 4) / 2;
+      // 4) 875W North-East Vastu Study Desk + Curved Bay-Side Oak Ply + Closed HDHMR Dummy Above Study + Kids Wallpaper + North Activity Wall
+      const stW = 875;
       const study = new THREE.Group();
-      study.position.set(3630, 0, 2675);
+      study.position.set(3630, 0, 0);
       study.rotation.y = -Math.PI / 2;
       root.add(study);
       const tTop = box(study, stW, 25, 550, stW / 2, 737.5, 275, brOak, true);
-      box(study, 18, 725, 550, stW - 9, 362.5, 275, brOak, true);
-      box(study, stW - 36, 25, 450, stW / 2, 712.5, 225, brIvory);
-      box(root, 200, 110, 18, 3260, 1150, 3551, brIvory, true); // Electrical switchboard south of study
+      box(study, 18, 725, 550, 9, 362.5, 275, brOak, true);
+      const stCurvSh = new THREE.Shape();
+      stCurvSh.moveTo(0, 0); stCurvSh.lineTo(360, 0);
+      stCurvSh.quadraticCurveTo(550, 0, 550, 220);
+      stCurvSh.lineTo(550, 620);
+      stCurvSh.quadraticCurveTo(550, 725, 450, 725);
+      stCurvSh.lineTo(0, 725); stCurvSh.closePath();
+      const stCurvLegM = new THREE.Mesh(new THREE.ExtrudeGeometry(stCurvSh, { depth: 18, bevelEnabled: false, curveSegments: 22 }), brOak);
+      stCurvLegM.rotation.y = -Math.PI / 2;
+      stCurvLegM.position.set(stW, 0, 0);
+      study.add(stCurvLegM);
+      box(study, stW - 36, 110, 420, stW / 2, 670, 240, frontMat, true);
+      box(study, 160, 12, 16, stW / 2, 670, 458, brassMat);
+      const stDummyM = box(study, stW, soffit - (loftBottom - 18), 400, stW / 2, (soffit + loftBottom - 18) / 2, 200, br1Dummy, true);
+      box(study, 80, 70, 404, stW - 40, loftBottom - 35, 200, br1Dummy);
+      box(study, stW - 40, soffit - 750, 4, stW / 2, (soffit + 750) / 2, 3, br1Wallpaper);
+      box(root, 2500, soffit, 4, 1815, soffit / 2, 3, br1Wallpaper);
+      // North Wall Kids Activity Wall (X 760..2720, Z 0..220): Toy/LEGO Cubby Bench + Whiteboard + Chalkboard + 3D LEGO Panel
+      const actGroup = new THREE.Group();
+      root.add(actGroup);
+      const actX0 = 760, actW = 1920;
+      box(actGroup, actW, 40, 200, actX0 + actW / 2, 20, 100, brDark);
+      for (const px of [actX0 + 9, actX0 + 640, actX0 + 1280, actX0 + actW - 9]) box(actGroup, 18, 422, 220, px, 251, 110, brOak, true);
+      const actBenchTop = box(actGroup, actW, 18, 220, actX0 + actW / 2, 471, 110, brOak, true);
+      for (let cIdx = 0; cIdx < 3; cIdx++) box(actGroup, 586, 150, 195, actX0 + 320 + cIdx * 640, 128, 108, cIdx === 1 ? panelMat : frontMat, true);
+      box(actGroup, 700, 760, 22, 1120, 1080, 14, frontMat, true);
+      box(actGroup, 650, 710, 12, 1120, 1080, 23, new THREE.MeshStandardMaterial({ color: 0xf4f3ec, roughness: 0.35 }));
+      box(actGroup, 620, 24, 52, 1120, 712, 36, brOak, true);
+      box(actGroup, 540, 760, 22, 1790, 1080, 14, panelMat, true);
+      box(actGroup, 490, 710, 12, 1790, 1080, 23, new THREE.MeshStandardMaterial({ color: 0x2b3336, roughness: 0.9 }));
+      box(actGroup, 460, 24, 52, 1790, 712, 36, brOak, true);
+      box(actGroup, 540, 760, 22, 2390, 1080, 14, brOak, true);
+      const brLegoMats = [frontMat, panelMat, new THREE.MeshStandardMaterial({ color: 0xf3cf68, roughness: 0.35 }), new THREE.MeshStandardMaterial({ color: 0x7ec49c, roughness: 0.35 })];
+      [[2265, 1255, 0], [2515, 1255, 1], [2265, 905, 2], [2515, 905, 3]].forEach(([qx, qy, qi]) => {
+        box(actGroup, 240, 345, 12, qx, qy, 23, brLegoMats[qi]);
+        for (let sx = -75; sx <= 75; sx += 50) for (let sy = -120; sy <= 120; sy += 60) cylinder(actGroup, 11, 11, 10, [qx + sx, qy + sy, 32], brLegoMats[qi], 10);
+      });
+      registerPart('bedroom1', 'BR1-ACT-WALL', 'North Kids Activity Wall: Whiteboard, Chalkboard, LEGO Baseplate & 1920W Cubby Bench', 'Kids Activity Wall (A)', actBenchTop, '700x760 Celestial Magnetic Whiteboard + 540x760 Flamingo Chalkboard + 540x760 4-Color LEGO Panel + 1920x220x480 Toy Cubby Bench', 1, [1920, 480, 220], true);
+      box(root, 200, 110, 18, 3020, 1150, 3551, brIvory, true);
       const chair = new THREE.Group();
       chair.position.set(stW / 2, 0, 640);
       study.add(chair);
@@ -1655,24 +1829,10 @@ try {
       box(chair, 370, 380, 45, 0, 680, 165, accentMat);
       for (const lx of [-145, 145]) for (const lz of [-140, 140]) rod(chair, [lx, 0, lz], [lx, 415, lz], 14, brDark);
       box(study, 260, 12, 190, stW / 2, 756, 160, brDark);
-
-      const stTop = loftBottom - 18, stH = stTop - 1250; // 842 H under 2110 loft
-      for (const sx of [9, stW - 9]) box(study, 18, stH, 400, sx, (stTop + 1250) / 2, 200, brOak, true);
-      box(study, stW - 36, stH, 8, stW / 2, (stTop + 1250) / 2, 4, brOak);
-      for (const sy of [1259, 1540, 1820, stTop - 9]) box(study, stW - 36, 18, 380, stW / 2, sy, 200, brOak);
-      let tgGlassSample = null;
-      for (let leaf = 0; leaf < 2; leaf++) {
-        const piv = new THREE.Group();
-        study.add(piv);
-        const dir = leaf ? -1 : 1;
-        piv.position.set(leaf ? stW - 2 : 2, 1252, 405);
-        tgGlassSample = box(piv, stLeafW - 38, stH - 44, 6, dir * (stLeafW / 2), (stH - 4) / 2, 0, tintedGlassMat);
-        for (const fx of [10, stLeafW - 10]) box(piv, 20, stH - 4, 18, dir * fx, (stH - 4) / 2, 0, brDark);
-        for (const fy of [10, stH - 14]) box(piv, stLeafW, 20, 18, dir * (stLeafW / 2), fy, 0, brDark);
-        studyDoors.push({ pivot: piv, angle: dir * -Math.PI / 2 });
-      }
-      registerPart('bedroom1', 'BR1-T-DESK', `Study Desk Top, End Support & South Switchboard (${stW} W x 750 H x 550 D)`, 'Study Desk (T)', tTop, `25mm Oak Desktop (${stW}x550 at Y=750) + South-Wall Switchboard`, 1, [stW, 25, 550], true);
-      registerPart('bedroom1', 'BR1-TG-UPPER', `Study Upper Storage with 4 Shelves & 2 Tinted-Glass Doors (${stW} W x ${stH} H x 400 D)`, 'Study Upper (TG)', tgGlassSample, `18mm Oak Carcass + 4x ${stW - 36}x18x380 Shelves + 2x Dark-Framed Tinted-Glass Doors`, 2, [stLeafW - 38, stH - 44, 6], true);
+      rod(study, [160, 750, 160], [160, 1020, 160], 8, brassMat);
+      box(study, 110, 65, 110, 160, 1040, 185, panelMat);
+      registerPart('bedroom1', 'BR1-T-DESK', `North-East Vastu Study Desk & Slim Stationery Drawer (${stW} W x 750 H x 550 D at Z 0..875)`, 'Study Desk (T)', tTop, `25mm Oak Desktop (${stW}x550) + Celestial Blue Drawer + Closed HDHMR Upper Dummy & Kids Wallpaper`, 1, [stW, 25, 550], true);
+      registerPart('bedroom1', 'BR1-DM-STUDY', `Study Overhead Closed HDHMR Dummy Panel (${stW} W x ${soffit - (loftBottom - 18)} H x 400 D)`, 'Curvy Dummies (DM)', stDummyM, 'Closed Seamless HDHMR Dummy above NE Study (No glass/loft storage above study)', 1, [stW, soffit - (loftBottom - 18), 400], true);
     } else {
       // Room 2 Specific: Rounded Arch Framed Headboard (HB: 1830 W x 2400 H x 92 D) + 6 Upholstered Panels + Floating Bedside (N)
       const arch = new THREE.Shape();
@@ -1960,29 +2120,28 @@ try {
         { id: 'window', name: '3550 East Window Wall (875+1800+875)', pos: [6870 + 900, 1400, -3680 + 1850], target: [6870 + 3630, 1400, -3680 + 1850], span: 4200 }
       ],
       schedule: [
-        ['Room Dimensions', '3,630 x 3,560 x 2,810 mm (2,110 main + 700 loft)'],
-        ['West Run (2,380 W)', '880 2-Door Wardrobe + 1,500 Murphy Cabinet (6 lofts)'],
-        ['Bed & Mattress', '1,300 x 1,950 frame / 1,220 x 1,880 (Pivot Y=120)'],
-        ['East Window Wall (3,550)', '875 Mirror + 1,800 Seat (910 sill) + 875 Study'],
-        ['Study Switchboard', 'Mounted south of 875 Study on south wall'],
-        ['Window Loft Bridge (O)', '3,550 W x 700 H bridge with 5 shutters (2,110..2,810)']
+        ['Room Dimensions', '3,630 x 3,560 x 2,810 mm (120 curvy FC -> 2,690 soffit)'],
+        ['West Run (2,380 W)', '880 Wardrobe (2 out-drawers + doors to 2,690 FC) + 1,500 Murphy (inner sky wallpaper) + 160 curved dummy'],
+        ['Bed & Fold-Up Princess Design', '1,300 x 1,950 frame (Pivot Y=120) w/ Celestial Blue 21082 & Flamingo Pink 22134 round-round princess arch & crown fold-up fascia'],
+        ['East Vastu Wall (3,550)', 'NE 875 Study (curved bay-side ply + HDHMR dummy) + 1,800 Bay + SE 875 Flamingo Pink Mirror'],
+        ['Seamless Bay & Activity Wall', 'Down-to-seat curved HDHMR surround w/ dual side backrests + North Whiteboard / Chalkboard / LEGO Wall'],
+        ['Palette & Wallpaper', 'Merino Celestial Blue 21082 + Flamingo Pink 22134 + Kids Sky Wallpaper (Walls & Murphy Alcove)']
       ],
       toggles: [
         { id: 'br1-murphy-fold', label: 'Fold Up Murphy Bed to Flush Fascia' },
         { id: 'br1-wardrobe-doors', label: 'Open W1 Wardrobe Doors' },
         { id: 'br1-drawers', label: 'Extend W1 Wardrobe Drawers' },
         { id: 'br1-seat-drawers', label: 'Extend Window Seat Drawers' },
-        { id: 'br1-hidden-mirror', label: 'Open North Cabinet Hidden Mirror' },
-        { id: 'br1-study-glass', label: 'Open Study Tinted-Glass Doors' },
-        { id: 'br1-lofts', label: 'Open Murphy & Window Bridge Lofts' }
+        { id: 'br1-hidden-mirror', label: 'Open SE Cabinet Hidden Mirror' },
+        { id: 'br1-lofts', label: 'Open West & Bay/Dresser Lofts' }
       ],
       swatches: [
-        { color: '#b1b9aa', label: 'Matte Sage-Grey Fascia & Doors' },
+        { color: '#4997d0', label: 'Merino 21082 Celestial Blue' },
+        { color: '#fc8eac', label: 'Merino 22134 Flamingo Pink' },
         { color: '#b99570', label: 'Warm Oak Carcass & Desk' },
-        { color: '#eeeade', label: 'Ivory Liner & Drawer Fronts' },
-        { color: '#7b8c72', label: 'Upholstered Cushion Accent' }
+        { color: '#f5b8c8', label: 'Soft Flamingo Blush Cushion' }
       ],
-      notes: 'KBR carpenter sheet: 2,810 H total = 2,110 main + 700 loft. West wall 2,380 = 880 wardrobe + 1,500 bed (6 loft shutters). East wall 3,550 = 875 + 1,800 + 875.'
+      notes: 'Vastu kids room in Celestial Blue & Flamingo Pink: West 2,380 = 880 wardrobe + 1,500 Murphy cabinet (with kids cloud wallpaper inside when folded down). East 3,550 = NE 875 study w/ curved bay-side ply + seamless down-to-seat curved 1,800 bay alcove (dual side backrests) + SE 875 mirror dresser. North wall hosts the 1,920W kids activity wall (whiteboard, chalkboard, LEGO baseplate & toy cubbies).'
     },
     bedroom2: {
       title: 'Bedroom 2 / Guest Room (Rev 04 / Carpenter)',
