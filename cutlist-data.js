@@ -225,13 +225,14 @@
     add('kitchen', 'W1 Wall Cabinet (750W)', 'KIT-W1-DOOR', 'W1 Hinged Shutters (L/R Sage Green Merino)', 2, `${T}mm`, 782, 371, 2, 2, `Merino Sage Green; 750/2 - 4 = 371W; 4E 1mm EB`, true);
     add('kitchen', 'W1 Wall Cabinet (750W)', 'KIT-W1-BACK', 'W1 Back Panel', 1, `${BACK_T}mm`, 776, 740, 0, 0, `Wall mount back`);
 
-    // Kitchen Upper Lofts (L1: 5x620 Sage Green Dry @ 380mm FLUSH depth, L2: 2x715 Rear @ 600D, L3: 1x700 Wet @ 600D)
+    // Kitchen Upper Lofts (L1: 5x620 Sage Green Dry @ 380mm FLUSH depth, L2: 2x715 Rear @ 600D, L3: 1x700 Sage Green Wet @ 600D)
     for (const [id, qty, w] of [['L1', 5, 620], ['L2', 2, 715], ['L3', 1, 700]]) {
       const loftBoxD = id === 'L1' ? 360 : 580;
-      add('kitchen', `${id} Lofts (${qty}x ${w}W${id === 'L1' ? ' Sage Green 380D' : ''})`, `KIT-${id}-SIDE`, `${id} Loft Sides`, qty * 2, `${T}mm`, 640, loftBoxD, 0, 1, `${id === 'L1' ? '380 flush same depth as G1/G2/W1 - 20 door = 360D' : '600 total - 20 door = 580D'}`);
-      add('kitchen', `${id} Lofts (${qty}x ${w}W${id === 'L1' ? ' Sage Green 380D' : ''})`, `KIT-${id}-TB`, `${id} Loft Top & Bottom`, qty * 2, `${T}mm`, w - T2, loftBoxD, 0, 1, `ICW ${w - T2} x ${loftBoxD}D`);
-      add('kitchen', `${id} Lofts (${qty}x ${w}W${id === 'L1' ? ' Sage Green 380D' : ''})`, `KIT-${id}-DOOR`, `${id} Loft Shutters${id === 'L1' ? ' (Sage Green Merino)' : ''}`, qty, `${T}mm`, 636, w - 4, 2, 2, `${id === 'L1' ? 'Merino Sage Green dry loft flush 380D; ' : ''}${w} - 4mm gap; 4E 1mm EB`, true);
-      add('kitchen', `${id} Lofts (${qty}x ${w}W${id === 'L1' ? ' Sage Green 380D' : ''})`, `KIT-${id}-BACK`, `${id} Loft Backs`, qty, `${BACK_T}mm`, w - 10, 630, 0, 0, `Loft back`);
+      const isSageLoft = id === 'L1' || id === 'L3';
+      add('kitchen', `${id} Lofts (${qty}x ${w}W${isSageLoft ? (id === 'L1' ? ' Sage Green 380D' : ' Sage Green 600D') : ''})`, `KIT-${id}-SIDE`, `${id} Loft Sides`, qty * 2, `${T}mm`, 640, loftBoxD, 0, 1, `${id === 'L1' ? '380 flush same depth as G1/G2/W1 - 20 door = 360D' : '600 total - 20 door = 580D'}`);
+      add('kitchen', `${id} Lofts (${qty}x ${w}W${isSageLoft ? (id === 'L1' ? ' Sage Green 380D' : ' Sage Green 600D') : ''})`, `KIT-${id}-TB`, `${id} Loft Top & Bottom`, qty * 2, `${T}mm`, w - T2, loftBoxD, 0, 1, `ICW ${w - T2} x ${loftBoxD}D`);
+      add('kitchen', `${id} Lofts (${qty}x ${w}W${isSageLoft ? (id === 'L1' ? ' Sage Green 380D' : ' Sage Green 600D') : ''})`, `KIT-${id}-DOOR`, `${id} Loft Shutters${isSageLoft ? ' (Sage Green Merino)' : ''}`, qty, `${T}mm`, 636, w - 4, 2, 2, `${isSageLoft ? 'Merino Sage Green (#748f71); ' : ''}${w} - 4mm gap; 4E 1mm EB`, true);
+      add('kitchen', `${id} Lofts (${qty}x ${w}W${isSageLoft ? (id === 'L1' ? ' Sage Green 380D' : ' Sage Green 600D') : ''})`, `KIT-${id}-BACK`, `${id} Loft Backs`, qty, `${BACK_T}mm`, w - 10, 630, 0, 0, `Loft back`);
     }
 
     // =========================================================================
@@ -250,43 +251,44 @@
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W4-PKT-SHF', 'W4 Side-Pocket Shelves', 2, `${T}mm`, 510, 150, 1, 0, `150mm pocket width`);
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-BACK-758', 'W1..W3 Bay Back Panels', 3, `${BACK_T}mm`, 2548, 777, 0, 0, `3 bays x 8mm BWP back`);
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-BACK-481', 'W4 Bay Back Panel', 1, `${BACK_T}mm`, 2548, 500, 0, 0, `W4 bay back`);
-    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-7-DOORS', '7 Full-Height Seamless Wardrobe Doors', 7, `${T}mm`, 2544, 403, 2, 2, `2850/7 - 4 = 403.1W; -2mm 4E EB + straighteners`, true, 'Single-Color Merino 27164 LV Ballet (#b18282) all 7 doors (EB 27164LV)');
-    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-CURVE-END', 'Full-Height Wardrobe Curved Entrance End Ribs & Skin (R=180)', 2, `${T}mm`, 2400, 180, 2, 2, `Merino 27164 LV Ballet curved R=180 bullnose end at X=2900..3080 (2400+250 splice to 2650 soffit)`, true);
+    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-7-DOORS', '7 Full-Height Seamless Wardrobe Doors', 7, `${T}mm`, 2544, 403, 2, 2, `2850/7 - 4 = 403.1W; -2mm 4E EB + straighteners`, true, 'Terracotta-Blush Merino (#cc8473) all 7 doors + Brushed Bronze Pulls');
+    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-CURVE-END', 'Full-Height Wardrobe Curved Entrance End Ribs & Skin (R=180)', 2, `${T}mm`, 2400, 180, 2, 2, `Terracotta-Blush Merino (#cc8473) curved R=180 bullnose end at X=2900..3080 (2400+250 splice to 2650 soffit)`, true);
 
     // 18 Concealed Drawers (4+5+5 = 14x in 758mm bays, 4x in 481mm W4 bay on 480mm runner)
     addTelescopicDrawer('master', 'MB-C1..C4 Drawers (18x)', 'MB-DRW-LG', 14, 758, 38, 203.2, 480, 152, 'W1-W3 Bay');
     addTelescopicDrawer('master', 'MB-C1..C4 Drawers (18x)', 'MB-DRW-SM', 4, 481, 38, 203.2, 480, 152, 'W4 Bay');
 
-    // 3B. MB-B1 Hydraulic Bed (1930 W x 2050 L)
-    add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-SIDE', 'Storage Bed Side Aprons (L/R)', 2, `${T}mm`, 2050, 320, 0, 1, `Hydraulic heavy-duty BWP sides`);
-    add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-HEADFOOT', 'Storage Bed Head & Foot Planks', 2, `${T}mm`, 1892, 320, 0, 1, `1930 - ${T2} = ${1892} captive`);
-    add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-PART', 'Under-Bed Longitudinal & Cross T-Dividers', 2, `${T}mm`, 2012, 290, 0, 0, `4-quadrant hydraulic support`);
-    add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-CROSS', 'Under-Bed Cross Partition', 1, `${T}mm`, 1892, 290, 0, 0, `Cross stiffening web`);
+    // 3B. MB-B1 Hydraulic Bed (1930 W x 2050 L Terracotta-Blush Merino Curved-Corner Cot)
+    add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-SIDE', 'Curved-Corner Storage Bed Side Aprons (L/R)', 2, `${T}mm`, 2050, 270, 0, 1, `Terracotta-Blush Merino (#cc8473) BWP sides + R=80 foot corners`);
+    add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-HEADFOOT', 'Storage Bed Head & Foot Planks', 2, `${T}mm`, 1892, 270, 0, 1, `1930 - ${T2} = ${1892} captive in Terracotta-Blush Merino`);
+    add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-PART', 'Under-Bed Longitudinal & Cross T-Dividers', 2, `${T}mm`, 2012, 240, 0, 0, `4-quadrant hydraulic support`);
+    add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-CROSS', 'Under-Bed Cross Partition', 1, `${T}mm`, 1892, 240, 0, 0, `Cross stiffening web`);
     add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-DECK', 'Hydraulic Mattress Lifting Deck (Split Pair)', 2, `${T}mm`, 1930, 1025, 2, 2, `Split 2x 1930x1025 for zero-waste 8x4 nesting + strength`);
 
-    // 3C. Exclusive Above-Bed-Rest 5-Arch Roman-Santorini Sanctuary + Curved-Round Bed Rest (HDHMR CNC Cutout) + N1 Bedside (Clean Wall + Pendant)
-    add('master', 'MB-H1 Curved Bed Rest & Santorini Arches (HDHMR)', 'MB-H1-ROUND-FRM', 'Curved-Round HDHMR Bed Rest Surround (2-Pc Join)', 2, 'HDHMR', 1091, 1070, 2, 2, `2181.2W x 1070H R=535 curved-round CNC HDHMR surround`, true);
-    add('master', 'MB-H1 Curved Bed Rest & Santorini Arches (HDHMR)', 'MB-H1-ROMAN-L', 'Santorini-Roman Left Curved CNC HDHMR Panel (200x350 + 300x540)', 1, 'HDHMR', 1230, 724, 2, 2, `200x350 + 300x540 arched cutouts w/ overhead soffit LED (above bed Z 1200..1927)`, true);
-    add('master', 'MB-H1 Curved Bed Rest & Santorini Arches (HDHMR)', 'MB-H1-ROMAN-C', 'Santorini-Roman Center Sanctuary CNC HDHMR Panel (460x760)', 1, 'HDHMR', 1230, 724, 2, 2, `460x760 Hero Santorini arch + overhead soffit cove + sweeping halo crown (Z 1927..2654)`, true);
-    add('master', 'MB-H1 Curved Bed Rest & Santorini Arches (HDHMR)', 'MB-H1-ROMAN-R', 'Santorini-Roman Right Curved CNC HDHMR Panel (300x540 + 200x350)', 1, 'HDHMR', 1230, 724, 2, 2, `300x540 + 200x350 arched cutouts w/ overhead soffit LED (above bed Z 2654..3381.2)`, true);
-    add('master', 'MB-H1 Curved Bed Rest & Santorini Arches (HDHMR)', 'MB-H1-ROMAN-BK', 'Santorini Wall Rear HDHMR Backing Pair', 2, 'HDHMR', 1230, 1091, 0, 0, `2x 1090.6W rear overhead LED wire-groove backing (above bed only)`);
-    add('master', 'MB-N1 Bedside (250W)', 'MB-N1-TB', 'Bedside Table Top & Bottom', 2, `${T}mm`, 400, 250, 2, 1, `Floating 400D x 250W`);
-    add('master', 'MB-N1 Bedside (250W)', 'MB-N1-SIDE', 'Bedside Table Vertical Sides', 2, `${T}mm`, 400, 202, 0, 1, `240 - ${T2} = 202`);
-    add('master', 'MB-N1 Bedside (250W)', 'MB-N1-DRW', 'Bedside Drawer Front (246 x 218)', 1, `${T}mm`, 246, 218, 2, 2, `4mm reveal; 4E 1mm EB`, true);
+    // 3C. 4-In Warm Stucco Feature Wall: 3 Stacked Bedside Arches (N1) + Blush Curved-Shoulder Headboard & 3 Equal Above-Bed Arches (H1)
+    add('master', 'MB-H1 Blush Headboard & 3+3 Stucco Arches (HDHMR)', 'MB-H1-ROUND-FRM', 'Curved-Shoulder Headboard Frame & Blush Pad (2-Pc Join, R=260)', 2, 'HDHMR', 1091, 1070, 2, 2, `2181.2W x 1070H R=260 curved-shoulder frame + Dusty Blush Boucle upholstery`, true);
+    add('master', 'MB-H1 Blush Headboard & 3+3 Stucco Arches (HDHMR)', 'MB-N1-ARCH-COL', 'Bedside 3-Stacked Backlit Stucco Arch Panel (Z 950..1200)', 1, 'HDHMR', 2110, 250, 2, 2, `3 stacked 170x310 backlit stucco niches above floating N1 drawer (Zero pendant)`, true);
+    add('master', 'MB-H1 Blush Headboard & 3+3 Stucco Arches (HDHMR)', 'MB-H1-ARCH-L', 'Bed-Rest Left Backlit Stucco Arch Panel (300x460)', 1, 'HDHMR', 1230, 724, 2, 2, `300x460 arched niche at Y=1540 in warm textured stucco (#dfd3c3)`, true);
+    add('master', 'MB-H1 Blush Headboard & 3+3 Stucco Arches (HDHMR)', 'MB-H1-ARCH-C', 'Bed-Rest Center Backlit Stucco Arch Panel (300x460)', 1, 'HDHMR', 1230, 724, 2, 2, `300x460 center equal arched niche at Y=1540 w/ warm crown LED`, true);
+    add('master', 'MB-H1 Blush Headboard & 3+3 Stucco Arches (HDHMR)', 'MB-H1-ARCH-R', 'Bed-Rest Right Backlit Stucco Arch Panel (300x460)', 1, 'HDHMR', 1230, 724, 2, 2, `300x460 right equal arched niche at Y=1540 w/ warm crown LED`, true);
+    add('master', 'MB-H1 Blush Headboard & 3+3 Stucco Arches (HDHMR)', 'MB-H1-ARCH-BK', 'Warm Stucco Feature Wall Rear HDHMR Backing Pair', 2, 'HDHMR', 1230, 1216, 0, 0, `Rear LED wire-groove backing spanning Z 950..3381.2`);
+    add('master', 'MB-N1 Floating Bedside (250W)', 'MB-N1-TB', 'Floating Bedside Top & Bottom (Terracotta-Blush Merino)', 2, `${T}mm`, 400, 250, 2, 1, `Floating 400D x 250W @ Y 380..540`);
+    add('master', 'MB-N1 Floating Bedside (250W)', 'MB-N1-SIDE', 'Floating Bedside Vertical Sides', 2, `${T}mm`, 400, 122, 0, 1, `160 - ${T2} = 122 (no legs, switchboard above)`);
+    add('master', 'MB-N1 Floating Bedside (250W)', 'MB-N1-DRW', 'Floating Bedside Drawer Front (242 x 148)', 1, `${T}mm`, 242, 148, 2, 2, `Terracotta-Blush Merino (#cc8473) + Bronze Pull; 4E 1mm EB`, true);
 
-    // 3D. M1 Pink Merino Floating Dresser (900W = 600 Mirror + 300 Glass)
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1C-TB', 'Dresser Knee-Height Drawer Top & Bottom', 2, `${T}mm`, 900, 400, 2, 1, `600 AFF knee clear`);
+    // 3D. M1 Terracotta-Blush Floating Dresser (900W = 600 Wavy Mirror + 300 Arch-Top Tower)
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1C-TB', 'Dresser Knee-Height Drawer Top & Bottom', 2, `${T}mm`, 900, 400, 2, 1, `Terracotta-Blush Merino (#cc8473); 600 AFF knee clear`);
     add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1C-SIDE', 'Dresser Drawer Carcass Sides', 2, `${T}mm`, 380, 102, 0, 1, `140 - ${T2} = 102`);
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1C-DRW-FRT', 'Full-Width Floating Dresser Drawer Front', 1, `${T}mm`, 894, 134, 2, 2, `900 - 6mm reveal; 4E 1mm EB`, true);
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1C-DRW-BOX', 'Dresser Drawer Box Inner F/B + Sides', 2, `${T}mm`, 798, 86, 0, 1, `862 - 26mm runner - ${T2} = 798`);
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1C-DRW-FRT', 'Full-Width Floating Dresser Drawer Front', 1, `${T}mm`, 894, 134, 2, 2, `Terracotta-Blush Merino 900 - 6mm reveal; 4E 1mm EB`, true);
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1C-DRW-BOX', 'Dresser Drawer Box Inner F/B', 2, `${T}mm`, 798, 86, 0, 1, `862 - 26mm runner - ${T2} = 798`);
     add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1C-DRW-SD', 'Dresser Drawer Box Sides', 2, `${T}mm`, 320, 86, 0, 1, `350mm undermount runner`);
     add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1C-DRW-BTM', 'Dresser Drawer Bottom', 1, `${DRW_BTM_T}mm`, 814, 304, 0, 0, `Grooved 8mm base`);
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1A-SIDE', 'Mirror Cab Sides (600W x 200D)', 2, `${T}mm`, 1810, 199, 0, 1, `Y 740..2550 = 1810H`);
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1A-SHF', 'Mirror Cab Shelves (7x)', 7, `${T}mm`, 562, 169, 0, 1, `600 - ${T2} = 562 ICW`);
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1A-DOOR', 'Mirror Backing Curved-Corner Door', 1, `${T}mm`, 1808, 562, 2, 2, `R48 radius door holding 6mm mirror`, true);
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1B-SIDE', 'Side Glass Tower Sides (300W x 400D)', 2, `${T}mm`, 1810, 399, 0, 1, `400D pink merino tower`);
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1B-TB', 'Side Glass Tower Top & Bottom', 2, `${T}mm`, 399, 262, 1, 0, `300 - ${T2} = 262 ICW`);
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1-BACK', 'Dresser Full Back Panels (600 + 300)', 1, `${BACK_T}mm`, 1800, 890, 0, 0, `Mounted to East wall`);
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1A-SIDE', 'Wavy Mirror Display Niche Sides (600W x 200D)', 2, `${T}mm`, 1770, 199, 0, 1, `Y 780..2550 = 1770H`);
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1A-SHF', 'Wavy Mirror Illuminated Niche Shelves (6x)', 6, `${T}mm`, 562, 169, 0, 1, `600 - ${T2} = 562 ICW`);
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1A-DOOR', 'Organic Wavy Perimeter-Lit Mirror Backing Panel', 1, `${T}mm`, 1768, 562, 2, 2, `Organic undulating wavy mirror + warm LED halo backing`, true);
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1B-SIDE', 'Arch-Top Display Tower Sides (300W x 400D)', 2, `${T}mm`, 1860, 399, 0, 1, `Terracotta-Blush Merino 400D tower up to R=132 arch crown (Y 740..2600)`);
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1B-TB', 'Arch-Top Tower Base & Curved Crown Arch', 2, `${T}mm`, 399, 262, 1, 0, `300 - ${T2} = 262 ICW; CNC R=132 arch top + 6 backlit shelves`);
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1-BACK', 'Dresser Full Back Panels (600 + 300)', 1, `${BACK_T}mm`, 1860, 890, 0, 0, `Mounted to East wall`);
 
     // =========================================================================
     // 4. BEDROOM 1 — KIDS ROOM ('bedroom1' — 4-View Aligned: Celestial Blue 21082, Flamingo Pink 22134, Oak & Chalk Cream)
@@ -353,7 +355,7 @@
     add('bedroom1', 'BR1-ACT North Kids Activity Wall (Trio)', 'BR1-ACT-CHALK-LEGO', 'Flamingo Arch Chalkboard & 4-Zone LEGO Panel Backings (2x)', 2, `${T}mm`, 720, 540, 2, 2, `520x720 Flamingo Pink Arch Chalkboard + 540x720 4-Color LEGO Wall`, true);
 
     // =========================================================================
-    // 5. BEDROOM 2 — GUEST ROOM ('bedroom2')
+    // 5. BEDROOM 2 — PARENT ROOM ('bedroom2' — Warm Beige Merino Wardrobe & Bed)
     // =========================================================================
     // 3-Bay Wardrobe 2220W + 80mm Scribe = 2300W x 2690H (2385 doors + 305 loft internal)
     const br2Bay = r1((2220 - 4 * T) / 3); // 714.7 mm
@@ -366,20 +368,20 @@
     add('bedroom2', 'BR2-W1..3 Wardrobe (2220W)', 'BR2-W-SHF-C3', 'Right Bay W3 Adjustable Shelves', 3, `${T}mm`, br2Bay - 1, 500, 0, 1, `Slip fit -1mm`);
     add('bedroom2', 'BR2-W1..3 Wardrobe (2220W)', 'BR2-W-SHF-PKT', 'W1 Shelves Adjacent to U-Pocket', 3, `${T}mm`, br2PocketRightW - 1, 500, 0, 1, `Clear next to 150mm pocket`);
     add('bedroom2', 'BR2-W1..3 Wardrobe (2220W)', 'BR2-W-BACK', 'Wardrobe 3-Bay BWP Back Panels', 3, `${BACK_T}mm`, 2588, 733, 0, 0, `3 bays back`);
-    add('bedroom2', 'BR2-W1..3 Wardrobe (2220W)', 'BR2-D-DOORS', 'Wardrobe Full Doors (6x)', 6, `${T}mm`, 2584, 366, 2, 2, `2220/6 - 4 = 366W; 4E 1mm EB`, true);
+    add('bedroom2', 'BR2-W1..3 Wardrobe (2220W)', 'BR2-D-DOORS', 'Wardrobe Full Doors (6x Warm Parent Beige Merino)', 6, `${T}mm`, 2584, 366, 2, 2, `2220/6 - 4 = 366W Warm Beige Merino (#d8cab8) + Linen Cream center; 4E 1mm EB`, true);
     add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-U-DIV', 'Used-Clothes Pocket Internal Divider', 1, `${T}mm`, 1400, 565, 0, 1, `Above drawer cap Y=966..2366`);
-    add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-U-DOOR', 'Flush Side-Opening Pocket Shutter (clears Curved End)', 1, `${T}mm`, 1250, 375, 2, 2, `Entrance-facing pocket door beside 200mm curved corner; 4E 1mm EB`, true);
-    add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-W-CURVE-END', 'Full-Height Wardrobe Curved Corridor End (R=200)', 2, `${T}mm`, 2400, 200, 2, 2, `Blue-Slate (#a9b8bc) curved R=200 entrance return (2400+290 splice to 2690 FC)`, true);
-    add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-F-SCRIBE', 'West Wall-Gap Scribe Filler (80W)', 1, `${T}mm`, 2690, 80, 2, 2, `Closes 2220 -> 2300mm wall gap`, true);
+    add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-U-DOOR', 'Flush Side-Opening Pocket Shutter (clears Curved End)', 1, `${T}mm`, 1250, 375, 2, 2, `Warm Beige Merino (#d8cab8) pocket door beside R=200 curved corner; 4E 1mm EB`, true);
+    add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-W-CURVE-END', 'Full-Height Wardrobe Curved Corridor End (R=200)', 2, `${T}mm`, 2400, 200, 2, 2, `Warm Parent Beige Merino (#d8cab8) curved R=200 entrance return (2400+290 splice to 2690 FC)`, true);
+    add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-F-SCRIBE', 'West Wall-Gap Scribe Filler (80W)', 1, `${T}mm`, 2690, 80, 2, 2, `Warm Beige Merino (#d8cab8) closing 2220 -> 2300mm wall gap`, true);
     addTelescopicDrawer('bedroom2', 'BR2-C1..C3 Drawers (13x)', 'BR2-DRW', 13, br2Bay, 40, 203.2, 508, 152, 'BR2 Wardrobe');
 
-    // BR2 Storage Bed (1630W x 2100L), Arch Headboard & Floating Bedside
-    add('bedroom2', 'BR2-B Storage Bed (1630W)', 'BR2-B-SIDE', 'Storage Bed Side Aprons', 2, `${T}mm`, 2100, 300, 0, 1, `19mm BWP side box`);
-    add('bedroom2', 'BR2-B Storage Bed (1630W)', 'BR2-B-HEADFOOT', 'Storage Bed Head & Foot Planks', 2, `${T}mm`, 1630 - T2, 300, 0, 1, `1630 - ${T2} captive`);
-    add('bedroom2', 'BR2-B Storage Bed (1630W)', 'BR2-B-PART', 'Under-Bed Center Partition', 1, `${T}mm`, 2062, 285, 0, 0, `Center load web`);
-    add('bedroom2', 'BR2-B Storage Bed (1630W)', 'BR2-B-DECK', 'Hydraulic Mattress Deck (Split Pair)', 2, `${T}mm`, 1630, 1050, 2, 2, `2x 1630x1050 split deck`);
-    add('bedroom2', 'BR2-HB Arch Headboard', 'BR2-HB-ARCH-HALF', 'Rounded Arch CNC Base Panels (Left/Right Half)', 2, `${T}mm`, 2400, 915, 2, 2, `Joins cleanly into 1830W x 2400H arch on 8x4!`);
-    add('bedroom2', 'BR2-N Bedside (360W)', 'BR2-N-TOP', 'Floating Bedside Oak Top & Base', 2, `${T}mm`, 380, 360, 2, 2, `Floating cube clearing wardrobe drawers`, true);
+    // BR2 Parent Storage Bed (1630W x 2100L in Warm Beige Merino #d8cab8), Arch Headboard & Floating Bedside
+    add('bedroom2', 'BR2-B Parent Storage Bed (1630W)', 'BR2-B-SIDE', 'Storage Bed Side Aprons (Warm Beige Merino)', 2, `${T}mm`, 2100, 300, 0, 1, `19mm BWP in Warm Parent Beige Merino (#d8cab8)`);
+    add('bedroom2', 'BR2-B Parent Storage Bed (1630W)', 'BR2-B-HEADFOOT', 'Storage Bed Head & Foot Planks (Warm Beige Merino)', 2, `${T}mm`, 1630 - T2, 300, 0, 1, `1630 - ${T2} captive in Warm Parent Beige Merino`);
+    add('bedroom2', 'BR2-B Parent Storage Bed (1630W)', 'BR2-B-PART', 'Under-Bed Center Partition', 1, `${T}mm`, 2062, 285, 0, 0, `Center load web`);
+    add('bedroom2', 'BR2-B Parent Storage Bed (1630W)', 'BR2-B-DECK', 'Hydraulic Mattress Deck (Split Pair)', 2, `${T}mm`, 1630, 1050, 2, 2, `2x 1630x1050 split deck`);
+    add('bedroom2', 'BR2-HB Arch Headboard', 'BR2-HB-ARCH-HALF', 'Rounded Arch CNC Base Panels (Left/Right Half)', 2, `${T}mm`, 2400, 915, 2, 2, `Joins cleanly into 1830W x 2400H Warm Beige arch (#cbbba6) on 8x4!`);
+    add('bedroom2', 'BR2-N Bedside (360W)', 'BR2-N-TOP', 'Floating Bedside Top & Base (Warm Beige Merino)', 2, `${T}mm`, 380, 360, 2, 2, `Floating Warm Beige Merino (#d8cab8) cube clearing wardrobe drawers`, true);
     add('bedroom2', 'BR2-N Bedside (360W)', 'BR2-N-SIDE', 'Floating Bedside Box Sides & Front', 4, `${T}mm`, 360, 152, 0, 1, `2 sides + 2 F/B`);
 
     return items;

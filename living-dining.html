@@ -198,6 +198,13 @@
   <p><strong>Bed-mode restriction:</strong> move the coffee table clear before pulling. The fixed seat and back remain in place. Lower completely before rolling back underneath; never use the lift partly engaged. The model hides the coffee table but does not allocate its storage location. Keep hands away from scissor links and do not let children operate the mechanism.</p>
 </section>
 
+<section class="doc" id="real-renders">
+  <h2>Real Colored Renders (Carpenter Visual Guide)</h2>
+  <p>Photorealistic daylight views of Study 20: Warm Golden Ochre Cloud L-Sofa, West-Corner Illuminated Leaf Halo, Merino 27104 LV Hazel TV Wall (870 Micro-Flute DB + 305 Bronze-Tinted Glass + 3,600 W Curved Credenza + R320 Wave Border), rotated N–S Dining &amp; East Vastu Pooja. Click any image or click <strong>Real Views (4)</strong> in the top toolbar.</p>
+  <p class="studio-gallery-launch"><button type="button" id="open-render-gallery"><i data-lucide="images"></i>Preview All 4 Real Views</button></p>
+  <div id="real-renders-grid"></div>
+</section>
+
 <section class="doc" id="factory">
   <h2>Component Dimensions / Factory Review</h2>
   <p><strong>All sizes in mm. MODEL DIMENSIONS ONLY / NOT RELEASED FOR CUTTING.</strong> Actual TV drawer boxes, fronts, shelves and carcass panels; mandir drawers, trays, gates and plywood; dining furniture; and curved sofa frame, upholstery and mechanism parts. W x H x D measures the inspection geometry. Panel L x B x T is a model panel size, not an approved cutting blank. Assemblies and constituent parts must not be added together. Hardware, glass, curved profiles, joints and upholstery require approved fabrication drawings.</p>
@@ -1741,6 +1748,12 @@ try {
   pixelCheck();
 
   installInteriorPanorama({THREE,scene,renderer,getCamera:()=>activeCamera,overlays:[groups.labels,groups.dimensions,groups.section,groups.sofaSection],viewpoint:()=>viewSettings.entry});
+  window.installRoomRenders?.([
+    {src:'renders/living-dining/view1-west-to-east-overview.jpg',short:'Full Overview',title:'View 1 — Wide Living-to-Dining Overview',caption:'West-to-East daylight view: Merino 27104 LV Hazel micro-fluted DB + Bronze-Tinted Glass + 3,600 W curved credenza, Warm Ochre Cloud L-Sofa, West Leaf Halo, Vastu East Pooja & N–S Dining.'},
+    {src:'renders/living-dining/view2-north-tv-wall-elevation.jpg',short:'North TV Wall',title:'View 2 — North TV Wall & Curved Wave Border',caption:'870 W behind-door Hazel micro-fluted DB + 305 W above-credenza Bronze-Tinted Glass + 5x 600 mm curved credenza + 3D wavy wall with R320 East curved arch border.'},
+    {src:'renders/living-dining/view3-south-sofa-leaf-halo.jpg',short:'Sofa & Leaf',title:'View 3 — South Cloud L-Sofa & West Leaf Halo',caption:'3,450 W Warm Golden Ochre Cloud L-Sofa (55 cm back, 80 cm seat, armless West chaise), travertine cloud coffee table & backlit 7-leaf relief.'},
+    {src:'renders/living-dining/view4-dining-vastu-pooja.jpg',short:'Dining & Pooja',title:'View 4 — 90° Dining & Vastu East Pooja Mandir',caption:'590 W satin-white CNC lotus Vastu East Pooja with floor-touching pull-out table beside the 90°-rotated N–S marble dining table & 6 curved brown-polish chairs.'}
+  ],'Living & Dining — Real Colored Renders');
   await window.installModelEditor({THREE,scene,renderer,roots:Object.fromEntries(Object.entries(groups).filter(([name])=>!['labels','dimensions','section','sofaSection','component'].includes(name))),records:registeredParts,getCamera:()=>activeCamera,getControls:()=>controls,prepare:()=>{stopTour();if(currentView==='component')setView('overview');}});
 
   renderer.setAnimationLoop(time => {

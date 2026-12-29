@@ -73,6 +73,20 @@ vec3 StudioInteriorToneMapping(vec3 light) {
     dialog.querySelector('[data-act="close"]').onclick=()=>dialog.close();
     dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
     dialog.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();select(index-1);}else if(e.key==='ArrowRight'){e.preventDefault();select(index+1);}};
+    const mount=document.getElementById('real-renders-grid');
+    if(mount){
+      mount.classList.add('studio-room-gallery');
+      mount.innerHTML='';
+      renders.forEach((item,i)=>{
+        const fig=document.createElement('figure');fig.className='studio-render-card';
+        const link=document.createElement('a');link.href=item.src;link.innerHTML=`<img src="${item.src}" alt="${item.alt||item.title}" loading="lazy">`;
+        link.onclick=e=>{e.preventDefault();openAt(i);};
+        const cap=document.createElement('figcaption');cap.innerHTML=`<strong>${item.title}</strong><span>${item.caption||''}</span>`;
+        fig.append(link,cap);mount.append(fig);
+      });
+    }
+    const trigger=document.getElementById('open-render-gallery');
+    if(trigger)trigger.onclick=()=>openAt(0);
     return {openAt};
   };
   const skip=document.createElement('a');skip.className='studio-skip';skip.href='#studio-workspace';skip.textContent='Skip to workspace';

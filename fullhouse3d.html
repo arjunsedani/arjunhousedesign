@@ -255,19 +255,19 @@ try {
   const oak = mbedOak, oakEdge = mbedOakEdge;
   const ivory = mat('#eee8da');
   const wardrobeIvory = mat('#eeeade', { roughness: 0.94 });
-  const wardrobeSage = mat('#b18282', { roughness: 0.94 }); // Merino 27164 LV Ballet
-  const sage = mat('#4a5838', { roughness: 0.82 });
-  const fabric = mat('#cabfa9', { roughness: 0.85 });
-  const linen = mat('#f5f0e4', { roughness: 0.80 });
+  const wardrobeSage = mat('#cc8473', { roughness: 0.84 }); // Master Terracotta-Blush Merino
+  const sage = mat('#b89f86', { roughness: 0.84 });
+  const fabric = mat('#d69b8d', { roughness: 0.88 });
+  const linen = mat('#f2ece1', { roughness: 0.82 });
   const mattressMat = mat('#faf6ee', { roughness: 0.85 });
-  const merinoPink = mat('#E6C0C4', { roughness: 0.88, metalness: 0.02 });
-  const merinoPinkEdge = mat('#CFA3A8', { roughness: 0.84, metalness: 0.03 });
-  const copper = mat('#C4724E', { metalness: 0.78, roughness: 0.22 });
+  const merinoPink = mat('#cc8473', { roughness: 0.84, metalness: 0.02 });
+  const merinoPinkEdge = mat('#b56f60', { roughness: 0.80, metalness: 0.03 });
+  const copper = mat('#9e6f3d', { metalness: 0.76, roughness: 0.24 });
   const copperMat = copper;
-  const claddingMat = mat('#dfd5c3', { roughness: 0.88 });
-  const nicheBackMat = mat('#ecdcb8', { emissive: '#ffbe55', emissiveIntensity: 0.42, roughness: 0.70 });
-  const walnutTrim = mat('#523825', { roughness: 0.48 });
-  const pullFinish = mat('#535950', { roughness: 0.78, metalness: 0.15 });
+  const claddingMat = mat('#dfd3c3', { roughness: 0.88 });
+  const nicheBackMat = mat('#edd8b4', { emissive: '#ffbc5e', emissiveIntensity: 0.48, roughness: 0.68 });
+  const walnutTrim = mat('#cc8473', { roughness: 0.76 });
+  const pullFinish = mat('#8a653f', { roughness: 0.35, metalness: 0.65 });
   const dark = mat('#2b2623', { roughness: 0.45, metalness: 0.20 });
   const steel = mat('#a3aaa5', { metalness: 0.70, roughness: 0.25 });
   const brass = mat('#b89146', { metalness: 0.72, roughness: 0.28 });
@@ -312,9 +312,9 @@ try {
   const sheerMat = mat('#f8f6f0', { transparent: true, opacity: 0.46, roughness: 0.9, depthWrite: false });
   const plantGreen = mat('#3f5e3d', { roughness: 0.75 });
 
-  // Kitchen & Utility (Rev 04) Materials
-  const kTerracotta = mat('#C87D65');
-  const kSageDry = mat('#748f71', { roughness: 0.78 }); // Merino Sage Green Dry Elevation & Lofts
+  // Kitchen & Utility (Unified Whole-Kitchen Sage Green Merino) Materials
+  const kSageDry = mat('#748f71', { roughness: 0.78 }); // Merino Sage Green Whole Kitchen (Dry, Wet & Crockery)
+  const kTerracotta = kSageDry;
   const kCharcoalRack = mat('#3a3d40', { metalness: 0.45, roughness: 0.38 });
   const kFlutedGlassMat = (() => {
     const cv = document.createElement('canvas'); cv.width = 128; cv.height = 128;
@@ -385,10 +385,10 @@ try {
     return mat('#ffffff', { map: tex, roughness: 0.92 });
   })();
   const b1Oak = mat('#c49e74', { roughness: 0.65 });
-  const b2Front = mat('#a9b8bc', { roughness: 0.94 });
-  const b2Panel = mat('#a8babe', { roughness: 0.78 });
-  const b2Fabric = mat('#d3d7d7', { roughness: 0.85 });
-  const b2Accent = mat('#557a82', { roughness: 0.80 });
+  const b2Front = mat('#d8cab8', { roughness: 0.88 }); // Parent Room Warm Beige Merino
+  const b2Panel = mat('#cbbba6', { roughness: 0.84 });
+  const b2Fabric = mat('#ebe3d6', { roughness: 0.86 });
+  const b2Accent = mat('#b39b7e', { roughness: 0.82 });
   const br1Front = b1Front, br1Panel = b1Panel, br1Fabric = b1Fabric, br1Accent = b1Accent;
   const br2Front = b2Front, br2Panel = b2Panel, br2Fabric = b2Fabric, br2Accent = b2Accent;
   const brOak = b1Oak;
@@ -990,7 +990,7 @@ try {
     };
     const pat = patterns[id];
     let bot = 120;
-    const bankFrontMat = wet ? terracottaMat : kSageDry;
+    const bankFrontMat = kSageDry;
     pat.fronts.forEach((h, idx) => {
       const dg = new THREE.Group();
       kitRoot.add(dg);
@@ -1007,7 +1007,7 @@ try {
     const proxy = new THREE.Mesh(new THREE.BoxGeometry(650, 740, width), bankFrontMat);
     proxy.visible = false;
     kitRoot.add(proxy);
-    registerPart('kitchen', `${id}-BANK`, `${id} Tandem Drawer Bank (${width} W x 740 H x 650 D Carcass; 3 Drawers)`, id, proxy, `3-Drawer Tandem Bank in ${wet ? 'Terracotta (#C87D65)' : 'Sage Green Merino (#748f71)'} + 600mm Runners`, 1, [width, 740, 650], true);
+    registerPart('kitchen', `${id}-BANK`, `${id} Tandem Drawer Bank (${width} W x 740 H x 650 D Carcass; 3 Drawers)`, id, proxy, `3-Drawer Tandem Bank in Sage Green Merino (#748f71) + 600mm Runners`, 1, [width, 740, 650], true);
   }
 
   addKitchenBank(800, 750, 'T2');
@@ -1039,20 +1039,20 @@ try {
   // B1 Bottle Pull-out (300 W x 740 H x 650 D at Z = 725..1025)
   const b1Grp = new THREE.Group();
   kitRoot.add(b1Grp);
-  box(b1Grp, 20, 520, 296, 680, 382, 875, terracottaMat, true);
+  box(b1Grp, 20, 520, 296, 680, 382, 875, kSageDry, true);
   box(b1Grp, 500, 12, 240, 420, 156, 875, steelMat);
   box(b1Grp, 500, 12, 240, 420, 376, 875, steelMat);
   cylinder(b1Grp, 24, 24, 120, [510, 442, 820], plantGreen);
-  box(kitRoot, 20, 212, 296, 680, 750, 875, terracottaMat, true);
+  box(kitRoot, 20, 212, 296, 680, 750, 875, kSageDry, true);
   kitMoveParts.push({ group: b1Grp, dir: 1, travel: 500 });
-  registerPart('kitchen', 'B1-BOTTLE-PULLOUT', 'Base Bottle Pull-Out Unit (300 W x 740 H x 650 D; 240x500x490 Hardware)', 'B1', b1Grp, '2-Tier Chrome Pull-Out Basket on Soft-Close Bottom Runners', 1, [300, 740, 650], true);
+  registerPart('kitchen', 'B1-BOTTLE-PULLOUT', 'Base Bottle Pull-Out Unit (300 W x 740 H x 650 D; 240x500x490 Hardware)', 'B1', b1Grp, '2-Tier Chrome Pull-Out Basket in Sage Green Merino (#748f71)', 1, [300, 740, 650], true);
 
   // S1 Sink Cabinet (700 W at Z = 1025..1725)
-  for (const cz of [1200, 1550]) box(kitRoot, 20, 736, 346, 680, 490, cz, terracottaMat, true);
+  for (const cz of [1200, 1550]) box(kitRoot, 20, 736, 346, 680, 490, cz, kSageDry, true);
   box(kitRoot, 470, 8, 580, 350, 904, 1375, steelMat); // SS Sink
   const tapCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(110, 910, 1375), new THREE.Vector3(110, 1190, 1375), new THREE.Vector3(230, 1220, 1375), new THREE.Vector3(250, 1130, 1375)]);
   kitRoot.add(new THREE.Mesh(new THREE.TubeGeometry(tapCurve, 24, 12, 8, false), steelMat));
-  registerPart('kitchen', 'S1-SINK-CABINET', 'Under-Sink Cabinet & Stainless Steel Sink (700 W x 740 H x 650 D)', 'S1', b1Grp, '700mm 2-Door Base Sink Unit + Single Bowl SS Undermount Sink & Swivel Mixer', 1, [700, 740, 650], true);
+  registerPart('kitchen', 'S1-SINK-CABINET', 'Under-Sink Cabinet & Stainless Steel Sink (700 W x 740 H x 650 D)', 'S1', b1Grp, '700mm 2-Door Sage Green Merino Sink Unit + SS Sink & Mixer', 1, [700, 740, 650], true);
 
   // F1 Refrigerator Bay (660 W x 750 D x 2000 H at Z = 2585..3245)
   const fridgeMesh = box(kitRoot, 680, 1800, 600, 365, 900, 2915, steelMat, true);
@@ -1060,11 +1060,11 @@ try {
   registerPart('kitchen', 'F1-FRIDGE', 'Refrigerator Bay Reservation (660 W x 2000 H x 750 D)', 'F1', fridgeMesh, 'Space for 600mm Double-Door Refrigerator with Ventilation Gaps', 1, [660, 2000, 750], true);
 
   // C1 Crockery Tower Screen (800 W x 2140 H x 250 D at Z = 3255..3505)
-  const crockeryMesh = box(kitRoot, 800, 2140, 18, 400, 1070, 3264, terracottaMat);
-  for (const sx of [9, 791]) box(kitRoot, 18, 2140, 250, sx, 1070, 3380, terracottaMat);
+  const crockeryMesh = box(kitRoot, 800, 2140, 18, 400, 1070, 3264, kSageDry);
+  for (const sx of [9, 791]) box(kitRoot, 18, 2140, 250, sx, 1070, 3380, kSageDry);
   for (const sy of [180, 545, 910, 1275, 1640, 2005]) box(kitRoot, 760, 12, 215, 400, sy, 3380, glassMat);
   box(kitRoot, 760, 2080, 10, 400, 1070, 3500, glassMat);
-  registerPart('kitchen', 'C1-CROCKERY-TOWER', 'Entrance Crockery Display Screen (800 W x 2140 H x 250 D)', 'C1', crockeryMesh, 'Terracotta (#C87D65) Frame + 5 Toughened Glass Shelves + Fluted Glass Door', 1, [800, 2140, 250], true);
+  registerPart('kitchen', 'C1-CROCKERY-TOWER', 'Entrance Crockery Display Screen (800 W x 2140 H x 250 D)', 'C1', crockeryMesh, 'Sage Green Merino (#748f71) Frame + 5 Toughened Glass Shelves + Fluted Glass Door', 1, [800, 2140, 250], true);
 
   // Rear Wall P1 (900 mm) & P2 (600 mm) Glass Pull-Down Elevator Cabinets (Y = 1354..2140)
   for (const [id, startX, width] of [['P1', 1230, 900], ['P2', 630, 600]]) {
@@ -1156,9 +1156,9 @@ try {
   }
   registerPart('kitchen', 'L2-LOFTS-1..2', 'Rear-Wall Deep Upper Loft Modules (2x 715 W x 640 H x 600 D = 1430 W, Y 2140..2780)', 'L2', l2Sample, 'Warm Beige (#DFCBB5) 580mm Deep Box + 2x 711x636x20 Doors', 2, [715, 640, 600]);
 
-  const l3Loft = box(kitRoot, 580, 640, 700, 290, 2460, 375, kitBeige);
-  box(kitRoot, 20, 636, 696, 590, 2460, 375, kitBeige, true);
-  registerPart('kitchen', 'L3-LOFT', 'Wet-Wall Hob Deep Upper Loft Module (700 W x 640 H x 600 D, Y 2140..2780)', 'L3', l3Loft, 'Warm Beige (#DFCBB5) 580mm Deep Box + 696x636x20 Door', 1, [700, 640, 600]);
+  const l3Loft = box(kitRoot, 580, 640, 700, 290, 2460, 375, kSageDry);
+  box(kitRoot, 20, 636, 696, 590, 2460, 375, kSageDry, true);
+  registerPart('kitchen', 'L3-LOFT', 'Wet-Wall Hob Deep Upper Loft Module (700 W x 640 H x 600 D, Y 2140..2780)', 'L3', l3Loft, 'Sage Green Merino (#748f71) 580mm Deep Box + 696x636x20 Door', 1, [700, 640, 600]);
 
   // ============================================================================
   // 4. UTILITY BALCONY (1525 x 3365 mm) & SITOUTS 1/2
@@ -1190,10 +1190,8 @@ try {
   mbedRoot.position.set(2075, 0, 3300);
   groups.master.add(mbedRoot);
 
-  // Woven area rug & bouclé pouffe under floating dresser
+  // Woven area rug (clear open 600mm knee space under floating M1 dresser)
   box(mbedRoot, 2650, 8, 2750, 2720, 4, 2320, rugMat, true);
-  cylinder(mbedRoot, 175, 175, 400, [3890, 200, 3750], mbedFabric, 24);
-  cylinder(mbedRoot, 165, 165, 20, [3890, 10, 3750], brassMat, 24);
 
   // SLD2 Balcony Slider (X = 1260..3360, Z = 4350) + Taupe & Sheer Drapery + Sitout 2 Railing
   for (const fx of [1260, 2310, 3360]) box(mbedRoot, 35, 2250, 45, fx, 1125, 4340, blackMetal);
@@ -1294,13 +1292,13 @@ try {
     const isOuterColor = dIdx < 2 || dIdx >= 5;
     const dMesh = box(piv, leafW, mbedDoorH, 20, off, mbedCarcCenter, -10, mbedSage, true);
     for (const go of [-leafW * 0.25, leafW * 0.25]) box(piv, 14, 2100, 8, off + go, mbedCarcCenter, -24, steelMat);
-    box(piv, 13, 310, 25, off + (sign === -1 ? leafW / 2 - 24 : -leafW / 2 + 24), 1270, 16, brassMat);
+    box(piv, 13, 310, 25, off + (sign === -1 ? leafW / 2 - 24 : -leafW / 2 + 24), 1270, 16, copperMat);
     mbedWardrobeDoors.push({ pivot: piv, sign });
     if (isOuterColor && !mbedDoorOuterSample) mbedDoorOuterSample = dMesh;
     if (!isOuterColor && !mbedDoorCenterSample) mbedDoorCenterSample = dMesh;
   }
   registerPart('master', 'MB-C1..C4-DRW', 'Concealed Wardrobe Drawer Assembly (18x: 4/5/5/4 Stack on 480mm Runner)', 'Wardrobe (W1–W4)', mbedDrwSample, '18mm Ivory Front + Dark Walnut Box + 480 Quadro Runner (570mm Wardrobe Depth)', 18, [720, 203.2, 508], true);
-  registerPart('master', 'MB-7-DOORS', '7 Full-Height Seamless Wardrobe Doors (No Loft; 7x 403.1 W x 2544.4 H x 20 T)', 'Wardrobe Doors (D)', mbedDoorOuterSample, '19mm BWP/HDHMR in Single-Color Merino 27164 LV Ballet (#b18282) + EB 27164LV', 7, [403.1, 2544.4, 20]);
+  registerPart('master', 'MB-7-DOORS', '7 Full-Height Seamless Wardrobe Doors (No Loft; 7x 403.1 W x 2544.4 H x 20 T)', 'Wardrobe Doors (D)', mbedDoorOuterSample, '19mm BWP/HDHMR in Terracotta-Blush Merino (#cc8473) + Brushed Bronze Pulls', 7, [403.1, 2544.4, 20]);
 
   // W4 Entry-Facing Side Pocket
   const mbedSideCenterX = 2882 - 75;
@@ -1313,35 +1311,38 @@ try {
   const w4SideProxy = new THREE.Mesh(new THREE.BoxGeometry(350, 1414, 18), tintedGlassMat);
   w4SideProxy.visible = false;
   mbedSideGlassPivot.add(w4SideProxy);
-  registerPart('master', 'W4-SIDE-GLASS', 'W4 Entry-Facing Pocket Tinted-Glass Door (350 W x 1414 H x 18 T; clears Curved End)', 'Wardrobe (W4)', w4SideProxy, 'Brass Frame + Tinted Glass enclosing 150mm Side Pocket beside Curved Return', 1, [350, 1414, 18], true);
+  registerPart('master', 'W4-SIDE-GLASS', 'W4 Entry-Facing Pocket Tinted-Glass Door (350 W x 1414 H x 18 T; clears Curved End)', 'Wardrobe (W4)', w4SideProxy, 'Bronze Frame + Tinted Glass enclosing 150mm Side Pocket beside Curved Return', 1, [350, 1414, 18], true);
   const mbCurveSh = new THREE.Shape();
   mbCurveSh.moveTo(2900, -570); mbCurveSh.quadraticCurveTo(3080, -570, 3080, -390); mbCurveSh.lineTo(2900, -390); mbCurveSh.closePath();
   const mbCurveMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(mbCurveSh, { depth: 2650, bevelEnabled: false, curveSegments: 24 }), mbedSage);
   mbCurveMesh.rotation.x = -Math.PI / 2;
   mbedRoot.add(mbCurveMesh);
-  registerPart('master', 'MB-W-CURVE-END', 'Full-Height Wardrobe Curved Bullnose Entrance End (180 W x 2650 H x 180 D, R=180)', 'Wardrobe (W1–W4)', mbCurveMesh, 'Merino 27164 LV Ballet (#b18282) Floor-to-Soffit Curved Return End', 1, [180, 2650, 180]);
+  registerPart('master', 'MB-W-CURVE-END', 'Full-Height Wardrobe Curved Bullnose Entrance End (180 W x 2650 H x 180 D, R=180)', 'Wardrobe (W1–W4)', mbCurveMesh, 'Terracotta-Blush Merino (#cc8473) Floor-to-Soffit Curved Return End', 1, [180, 2650, 180]);
 
-  // 5B. B1 Hydraulic Storage Bed (6 x 6.6 ft Cot: 1930 W x 2050 L frame, 1830 x 1980 mattress)
+  // 5B. B1 Hydraulic Storage Bed (6 x 6.6 ft Cot: 1930 W x 2050 L curved-foot Terracotta-Blush frame, 1830 x 1980 mattress)
   const mbedHeadX = 4150 - 101.6, mbedCenterX = mbedHeadX - 1025, mbedCenterZ = 1250 + 1930 / 2;
   const mbedBedPivot = new THREE.Group();
   mbedBedPivot.position.set(mbedHeadX, 350, mbedCenterZ);
   mbedRoot.add(mbedBedPivot);
-  for (const sz of [1262.5, 1250 + 1930 - 12.5]) box(mbedRoot, 2050, 270, 25, mbedCenterX, 215, sz, mbedOak, true);
-  for (const ex of [mbedHeadX - 2050 + 12.5, mbedHeadX - 12.5]) box(mbedRoot, 25, 270, 1880, ex, 215, mbedCenterZ, mbedOak, true);
-  box(mbedRoot, 1930, 240, 18, mbedCenterX, 215, mbedCenterZ, mbedOak);
-  const mbedDeckMesh = box(mbedBedPivot, 2050, 24, 1930, -1025, 0, 0, mbedOak);
+  for (const sz of [1262.5, 1250 + 1930 - 12.5]) box(mbedRoot, 2050 - 160, 270, 25, mbedCenterX + 80, 215, sz, mbedSage, true);
+  box(mbedRoot, 25, 270, 1880, mbedHeadX - 12.5, 215, mbedCenterZ, mbedSage, true);
+  box(mbedRoot, 25, 270, 1930 - 320, mbedHeadX - 2050 + 12.5, 215, mbedCenterZ, mbedSage, true);
+  for (const fz of [1250 + 80, 1250 + 1930 - 80]) cylinder(mbedRoot, 80, 80, 270, [mbedHeadX - 2050 + 160, 215, fz], mbedSage, 20);
+  box(mbedRoot, 1930, 240, 18, mbedCenterX, 215, mbedCenterZ, mbedSage);
+  const mbedDeckMesh = box(mbedBedPivot, 2050, 24, 1930, -1025, 0, 0, mbedSage);
   box(mbedBedPivot, 1980, 200, 1830, -1040, 100, 0, linenMat);
-  box(mbedBedPivot, 820, 18, 1830, -1550, 223, 0, mbedOlive);
+  box(mbedBedPivot, 850, 18, 1830, -1550, 223, 0, mbedOlive);
   for (const pz of [-480, 480]) {
     box(mbedBedPivot, 440, 115, 760, -340, 260, pz, linenMat);
-    box(mbedBedPivot, 340, 105, 620, -610, 252, pz, mbedOlive);
+    box(mbedBedPivot, 340, 105, 620, -610, 252, pz, linenMat);
+    box(mbedBedPivot, 240, 85, 440, -810, 242, pz, mbedOlive);
   }
-  const mbedBedProxy = new THREE.Mesh(new THREE.BoxGeometry(1930, 550, 2050), mbedOak);
+  const mbedBedProxy = new THREE.Mesh(new THREE.BoxGeometry(1930, 550, 2050), mbedSage);
   mbedBedProxy.visible = false;
   mbedRoot.add(mbedBedProxy);
-  registerPart('master', 'MB-B1-BED', 'Hydraulic Lifting Storage Bed & 6x6.6 Ft Mattress (1930 W x 550 H x 2050 L; 1830x1980 Mattress)', 'Bed (B1)', mbedBedProxy, '25mm Dark Walnut Storage Carcass + 24mm Lifting Deck (756mm Clear Dresser Aisle)', 1, [1930, 550, 2050], true);
+  registerPart('master', 'MB-B1-BED', 'Curved-Corner Hydraulic Bed & 6x6.6 Ft Mattress (1930 W x 550 H x 2050 L; 1830x1980)', 'Bed (B1)', mbedBedProxy, '25mm Terracotta-Blush Merino (#cc8473) Storage Carcass w/ Curved Foot Corners + Waffle Throw', 1, [1930, 550, 2050], true);
 
-  // 5C. East Wall: N1 Bedside + Sculptural Hanging Pendant (Clean Wall) + Curved-Round HDHMR Bed Rest + 5-Arch Roman-Santorini Sanctuary Aligned Above Bed Rest Only
+  // 5C. East Wall: Floating Terracotta-Blush N1 Drawer + 3 Stacked Arches + Blush Curved-Shoulder Headboard + 3 Equal Stucco Arches
   function createMbedNiche(id, centerZ, bottomY, nicheW, nicheH) {
     const halfW = nicheW / 2, archR = halfW, springY = bottomY + nicheH - archR;
     const innerSh = makeStadiumArchShape(halfW, bottomY, bottomY + nicheH, archR);
@@ -1349,14 +1350,7 @@ try {
     backM.rotation.y = -Math.PI / 2;
     backM.position.set(4131.5, 0, centerZ);
     mbedRoot.add(backM);
-    // Soft Sculpted Santorini Stucco / Plaster Arch Halo Surround
-    const ringOuter = makeStadiumArchShape(halfW + 22, bottomY, bottomY + nicheH + 22, archR + 22);
-    const ringInner = makeStadiumArchShape(halfW + 1, bottomY, bottomY + nicheH + 1, archR + 1);
-    ringOuter.holes.push(ringInner);
-    const ringM = new THREE.Mesh(new THREE.ExtrudeGeometry(ringOuter, { depth: 12, bevelEnabled: false, curveSegments: 36 }), mbedCladding);
-    ringM.rotation.y = -Math.PI / 2; ringM.position.set(4061, 0, centerZ);
-    mbedRoot.add(ringM);
-    // Concealed Overhead Arch Soffit Cove LED + Top Recessed Downlight ("above light will come")
+    // Warm concealed overhead cove glow inside stucco arch
     const ledOuter = new THREE.Shape(), rOut = archR - 2, rIn = archR - 10;
     ledOuter.absarc(0, springY, rOut, 0.18, Math.PI - 0.18, false);
     ledOuter.lineTo(Math.cos(Math.PI - 0.18) * rIn, springY + Math.sin(Math.PI - 0.18) * rIn);
@@ -1369,9 +1363,9 @@ try {
     cylinder(mbedRoot, 14, 14, 8, [4092, bottomY + nicheH - 5, centerZ], brassMat, 16);
     cylinder(mbedRoot, 10, 10, 10, [4092, bottomY + nicheH - 6, centerZ], glowMat, 16);
     box(mbedRoot, 76, 6, nicheW - 8, 4091.4, bottomY + 3, centerZ, brassMat, true);
-    const sc = nicheW >= 300 ? 1.0 : 0.68;
-    cylinder(mbedRoot, 18 * sc, 18 * sc, 85 * sc, [4088, bottomY + 6 + 42 * sc, centerZ - nicheW * 0.22], linenMat, 14);
-    cylinder(mbedRoot, 4.5, 4.5, 13, [4088, bottomY + 6 + 85 * sc + 6, centerZ - nicheW * 0.22], glowMat, 10);
+    const sc = nicheW >= 250 ? 0.92 : 0.65;
+    cylinder(mbedRoot, 22 * sc, 28 * sc, 72 * sc, [4088, bottomY + 6 + 36 * sc, centerZ - nicheW * 0.16], mbedCladding, 14);
+    cylinder(mbedRoot, 16 * sc, 20 * sc, 54 * sc, [4092, bottomY + 6 + 27 * sc, centerZ + nicheW * 0.2], linenMat, 14);
   }
 
   function buildMbedCncPanel(id, title, zStart, zEnd, yBot, yTop, niches) {
@@ -1387,66 +1381,51 @@ try {
     const proxy = new THREE.Mesh(new THREE.BoxGeometry(zEnd - zStart, yTop - yBot, 18), mbedCladding);
     proxy.visible = false;
     mbedRoot.add(proxy);
-    registerPart('master', id, title, 'East Santorini Wall (Above Bed Only)', proxy, '19mm CNC HDHMR 5-Arch Roman-Santorini Sanctuary + Overhead Arch Lighting', 1, [zEnd - zStart, yTop - yBot, 18]);
+    registerPart('master', id, title, 'East Warm Stucco Feature Wall (Z 950..3381.2)', proxy, '19mm CNC HDHMR Warm Textured Stucco (#dfd3c3) + Backlit Recessed Arches', 1, [zEnd - zStart, yTop - yBot, 18]);
   }
 
-  // 5-Arch Roman-Santorini Curved Sanctuary strictly above Bed Rest (Z 1200..3381.2)
-  buildMbedCncPanel('H1-PNL2', 'Santorini-Roman Left Curved Panel (200x350 + 300x540 overhead-lit arches)', 1200, 1927, 1420, 2650, [
-    { id: 'RA-L1', z: 1385, y: 1490, w: 200, h: 350 },
-    { id: 'RA-L2', z: 1695, y: 1500, w: 300, h: 540 }
+  // 3 Stacked Bedside Arches (Z 950..1200) + 3 Equal Above-Bed Arches (Z 1200..3381.2)
+  buildMbedCncPanel('N1-PNL1', 'Bedside Stacked 3-Arch Stucco Niche Panel (3x 170x310 arches)', 950, 1200, 540, 2650, [
+    { id: 'NS-1', z: 1075, y: 820, w: 170, h: 310 },
+    { id: 'NS-2', z: 1075, y: 1280, w: 170, h: 310 },
+    { id: 'NS-3', z: 1075, y: 1740, w: 170, h: 310 }
   ]);
-  buildMbedCncPanel('H1-PNL3', 'Santorini-Roman Center Sanctuary Panel (460x760 hero overhead-lit arch)', 1927, 2654, 1420, 2650, [
-    { id: 'RA-C', z: 2290.5, y: 1520, w: 460, h: 760 }
+  buildMbedCncPanel('H1-PNL2', 'Bed-Rest Left Backlit Stucco Arch Panel (300x460)', 1200, 1927, 1420, 2650, [
+    { id: 'RA-L', z: 1620, y: 1540, w: 300, h: 460 }
   ]);
-  buildMbedCncPanel('H1-PNL4', 'Santorini-Roman Right Curved Panel (300x540 + 200x350 overhead-lit arches)', 2654, 3381.2, 1420, 2650, [
-    { id: 'RA-R2', z: 2886, y: 1500, w: 300, h: 540 },
-    { id: 'RA-R1', z: 3196, y: 1490, w: 200, h: 350 }
+  buildMbedCncPanel('H1-PNL3', 'Bed-Rest Center Backlit Stucco Arch Panel (300x460)', 1927, 2654, 1420, 2650, [
+    { id: 'RA-C', z: 2290.6, y: 1540, w: 300, h: 460 }
   ]);
-  // Sweeping Outer Santorini-Roman Sanctuary Halo Arch + Indirect Warm Cove Glow
-  const mbedHaloOut = makeStadiumArchShape(1090.6, 1420, 2630, 1085);
-  const mbedHaloIn = makeStadiumArchShape(1090.6 - 48, 1420, 2582, 1037);
-  mbedHaloOut.holes.push(mbedHaloIn);
-  const mbedHalo = new THREE.Mesh(new THREE.ExtrudeGeometry(mbedHaloOut, { depth: 14, bevelEnabled: false, curveSegments: 52 }), mbedCladding);
-  mbedHalo.rotation.y = -Math.PI / 2; mbedHalo.position.set(4062.4, 0, mbedCenterZ);
-  mbedRoot.add(mbedHalo);
-  const mbedHaloLedOut = makeStadiumArchShape(1090.6 - 44, 1420, 2586, 1041);
-  const mbedHaloLedIn = makeStadiumArchShape(1090.6 - 54, 1420, 2576, 1031);
-  mbedHaloLedOut.holes.push(mbedHaloLedIn);
-  const mbedHaloLed = new THREE.Mesh(new THREE.ExtrudeGeometry(mbedHaloLedOut, { depth: 5, bevelEnabled: false, curveSegments: 52 }), glowMat);
-  mbedHaloLed.rotation.y = -Math.PI / 2; mbedHaloLed.position.set(4066, 0, mbedCenterZ);
-  mbedRoot.add(mbedHaloLed);
+  buildMbedCncPanel('H1-PNL4', 'Bed-Rest Right Backlit Stucco Arch Panel (300x460)', 2654, 3381.2, 1420, 2650, [
+    { id: 'RA-R', z: 2961, y: 1540, w: 300, h: 460 }
+  ]);
 
-  // H1 Curved-Round HDHMR Bed Rest Surround (2181.2 W x 1070 H x 101.6 D at Y = 350..1420, R = 535 Round)
-  const h1HdmrMat = mat('#d1c4b2', { roughness: 0.76 });
-  const h1Outer = makeStadiumArchShape(1090.6, 350, 1420, 535);
-  const h1Inner = makeStadiumArchShape(1022.6, 350, 1356, 471);
+  // H1 Dusty Blush Curved-Shoulder Upholstered Bed Rest (2181.2 W x 1070 H x 101.6 D at Y = 350..1420, R = 260)
+  const h1Outer = makeStadiumArchShape(1090.6, 350, 1420, 260);
+  const h1Inner = makeStadiumArchShape(1022.6, 350, 1356, 196);
   h1Outer.holes.push(h1Inner);
-  const h1HdmrFrame = new THREE.Mesh(new THREE.ExtrudeGeometry(h1Outer, { depth: 95.6, bevelEnabled: false, curveSegments: 44 }), h1HdmrMat);
+  const h1HdmrFrame = new THREE.Mesh(new THREE.ExtrudeGeometry(h1Outer, { depth: 95.6, bevelEnabled: false, curveSegments: 44 }), mbedFabric);
   h1HdmrFrame.rotation.y = -Math.PI / 2;
   h1HdmrFrame.position.set(4150, 0, mbedCenterZ);
   mbedRoot.add(h1HdmrFrame);
-  const h1PadMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(h1Inner, { depth: 100, bevelEnabled: false, curveSegments: 44 }), mbedFabric);
+  const h1PadMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(makeStadiumArchShape(1080.6, 350, 1410, 250), { depth: 100, bevelEnabled: false, curveSegments: 44 }), mbedFabric);
   h1PadMesh.rotation.y = -Math.PI / 2;
   h1PadMesh.position.set(4148.4, 0, mbedCenterZ);
   mbedRoot.add(h1PadMesh);
-  const h1BedRestProxy = new THREE.Mesh(new THREE.BoxGeometry(2181.2, 1070, 101.6), h1HdmrMat);
+  const h1BedRestProxy = new THREE.Mesh(new THREE.BoxGeometry(2181.2, 1070, 101.6), mbedFabric);
   h1BedRestProxy.visible = false;
   mbedRoot.add(h1BedRestProxy);
-  registerPart('master', 'H1-BED-REST', 'Curved-Round CNC HDHMR Frame & Greige Upholstered Bed Rest (2181 W x 1070 H, R=535)', 'Headboard (H1)', h1BedRestProxy, 'Curved-Round CNC HDHMR Surround + Brass Inlay + 50mm Greige Cushion', 1, [2181.2, 1070, 101.6], true);
+  registerPart('master', 'H1-BED-REST', 'Dusty Blush Curved-Shoulder Upholstered Headboard (2181.2 W x 1070 H, R=260)', 'Headboard (H1)', h1BedRestProxy, 'Dusty Blush Boucle-Weave Upholstered Cushion on R=260 Curved-Shoulder Frame', 1, [2181.2, 1070, 101.6], true);
 
-  // N1 Dark Walnut Bedside Table + Sculptural Hanging Brass/Alabaster Pendant Light (No 4 Wall Hollows)
-  const n1BedsideMesh = box(mbedRoot, 400, 240, 250, 3950, 330, 1075, mbedOak, true);
-  box(mbedRoot, 20, 220, 240, 3740, 330, 1075, mbedOakEdge, true);
-  for (const lx of [3765, 4135]) for (const lz of [965, 1185]) box(mbedRoot, 16, 210, 16, lx, 105, lz, brassMat);
-  cylinder(mbedRoot, 52, 52, 18, [3935, 2641, 1075], brassMat, 20);
-  rod(mbedRoot, [3935, 1380, 1075], [3935, 2641, 1075], 5, brassMat);
-  cylinder(mbedRoot, 28, 88, 68, [3935, 1298, 1075], brassMat, 24);
-  const mbedPendOrb = new THREE.Mesh(new THREE.SphereGeometry(62, 20, 20), glowMat);
-  mbedPendOrb.position.set(3935, 1235, 1075);
-  mbedRoot.add(mbedPendOrb);
-  registerPart('master', 'N1-BEDSIDE', 'Dark Walnut Bedside Table + Ceiling Hanging Pendant Light (250 W x 450 H)', 'Bedside (N1)', n1BedsideMesh, '18mm Dark Walnut Table + Brass Legs + Hanging Opal & Brass Pendant', 1, [250, 450, 400], true);
+  // N1 Floating Terracotta-Blush Bedside Drawer (Y = 380..540) + White Switchboard above (Z = 950..1200, Zero Pendant)
+  const n1BedsideMesh = box(mbedRoot, 400, 160, 250, 3950, 460, 1075, merinoPink, true);
+  box(mbedRoot, 20, 148, 242, 3740, 460, 1075, merinoPinkEdge, true);
+  box(mbedRoot, 8, 16, 180, 3722, 460, 1075, copperMat);
+  box(mbedRoot, 8, 75, 165, 4144, 650, 1075, brIvory, true);
+  cylinder(mbedRoot, 26, 26, 68, [3920, 576, 1075], brIvory, 16);
+  registerPart('master', 'N1-BEDSIDE', 'Floating Terracotta-Blush Bedside Drawer + Switchboard (250 W x 160 H @ Y380..540)', 'Bedside (N1)', n1BedsideMesh, 'Terracotta-Blush Merino (#cc8473) Floating Drawer + Brushed Bronze Pull + 3 Stacked Arches Above', 1, [250, 160, 400], true);
 
-  // 5D. M1 Tall Floating Light Pink Merino Dresser (900 W = 600 Mirror + 300 Side Glass at 600 mm Knee Height, Z = 3425..4325) + 320 Switchboard
+  // 5D. M1 900W Terracotta-Blush Floating Dresser (600 Wavy Backlit Mirror + 300 Arch-Top Tower @ 600mm Knee, Z = 3425..4325)
   const dStart = 3425, dEnd = 4325, dSplit = dStart + 600, dMainW = 600, dMainCenter = dStart + 300, dCenter = (dStart + dEnd) / 2;
   const mbedDresserMirror = new THREE.Group(), mbedDresserGlass = new THREE.Group(), mbedDresserDrawer = new THREE.Group();
   for (const sz of [dStart + 9, dEnd - 9]) box(mbedRoot, 380, 104, 18, 3960, 670, sz, merinoPink, true);
@@ -1455,52 +1434,65 @@ try {
   box(mbedDresserDrawer, 20, 136, 896, 3760, 670, dCenter, merinoPinkEdge, true);
   box(mbedDresserDrawer, 8, 16, 860, 3731, 700, dCenter, copperMat);
   box(mbedDresserDrawer, 300, 86, 828, 3920, 681, dCenter, merinoPink);
-  box(mbedRoot, 18, 120, 320, 4135, 600, 4025, brIvory, true); // Electrical switchboard (320 W, 300 from edge, 600 AFF)
+  box(mbedRoot, 18, 120, 320, 4135, 600, 4025, brIvory, true);
   const m1cProxy = new THREE.Mesh(new THREE.BoxGeometry(900, 140, 400), merinoPink);
   m1cProxy.visible = false;
   mbedDresserDrawer.add(m1cProxy);
-  registerPart('master', 'M1-C-DRAWER', 'Full-Width Floating Light Pink Merino Drawer at 600 Knee Height (900 W x 140 H x 400 D)', 'Dresser (M1)', m1cProxy, 'Light Pink Merino Matte Laminate (#E6C0C4) + 600 Knee Clear + 320mm Switchboard Below', 1, [900, 140, 400], true);
+  registerPart('master', 'M1-C-DRAWER', 'Full-Width Floating Terracotta-Blush Drawer at 600 Knee Height (900 W x 140 H x 400 D)', 'Dresser (M1)', m1cProxy, 'Terracotta-Blush Merino (#cc8473) + 600 Knee Clear + 320mm Switchboard Below', 1, [900, 140, 400], true);
 
-  // M1-A 600W Back-Storage Cabinet + Mirror Door (Y = 740..2550)
-  for (const sz of [dStart + 9, dSplit - 9]) box(mbedRoot, 180, 1810, 18, 4060, 1645, sz, merinoPink, true);
-  box(mbedRoot, 18, 1774, dMainW - 36, 4141, 1645, dMainCenter, merinoPink);
-  for (const sy of [749, 1050, 1350, 1650, 1950, 2250, 2541]) box(mbedRoot, 150, 18, dMainW - 36, 4055, sy, dMainCenter, merinoPink, true);
+  function makeWavyMirrorSh(halfW, baseY, topY, inset = 0) {
+    const s = new THREE.Shape(), bY = baseY + inset, tY = topY - inset, hW = halfW - inset, steps = 40;
+    s.moveTo(-hW * 0.75, bY); s.lineTo(hW * 0.75, bY);
+    for (let i = 0; i <= steps; i++) { const t = i / steps; s.lineTo(hW * (0.82 + 0.14 * Math.sin(t * Math.PI * 5)), bY + (tY - bY) * t); }
+    s.absarc(0, tY - hW * 0.42, hW * 0.42, 0, Math.PI, false);
+    for (let i = steps; i >= 0; i--) { const t = i / steps; s.lineTo(-hW * (0.82 + 0.14 * Math.sin((1 - t) * Math.PI * 5)), bY + (tY - bY) * t); }
+    s.closePath(); return s;
+  }
+
+  // M1-A 600W Illuminated Display Niches + Organic Wavy Perimeter-Lit Vanity Mirror (Y = 780..2550)
+  for (const sz of [dStart + 9, dSplit - 9]) box(mbedRoot, 180, 1770, 18, 4060, 1665, sz, merinoPink, true);
+  box(mbedRoot, 18, 1734, dMainW - 36, 4141, 1665, dMainCenter, mbedCladding);
+  for (const sy of [789, 1135, 1485, 1835, 2185, 2541]) box(mbedRoot, 150, 18, dMainW - 36, 4055, sy, dMainCenter, merinoPink, true);
   mbedDresserMirror.position.set(3950, 0, dStart + 18);
   mbedRoot.add(mbedDresserMirror);
   const m1aHalfW = (dMainW - 36) / 2;
-  const m1aDoorSh = makeRoundedRectShape(m1aHalfW, 740, 2550, 48);
-  const m1aDoorM = new THREE.Mesh(new THREE.ExtrudeGeometry(m1aDoorSh, { depth: 18, bevelEnabled: false, curveSegments: 24 }), merinoPink);
-  m1aDoorM.rotation.y = -Math.PI / 2;
-  m1aDoorM.position.set(19, 0, m1aHalfW);
-  mbedDresserMirror.add(m1aDoorM);
-  const m1aGlassSh = makeRoundedRectShape(m1aHalfW - 14, 754, 2536, 36);
-  const m1aGlassM = new THREE.Mesh(new THREE.ExtrudeGeometry(m1aGlassSh, { depth: 4, bevelEnabled: false, curveSegments: 24 }), mirrorMat);
-  m1aGlassM.rotation.y = -Math.PI / 2;
-  m1aGlassM.position.set(1, 0, m1aHalfW);
-  mbedDresserMirror.add(m1aGlassM);
-  box(mbedDresserMirror, 8, 650, 14, -19, 1400, dMainW - 64, copperMat);
-  const m1aProxy = new THREE.Mesh(new THREE.BoxGeometry(600, 1810, 200), merinoPink);
-  m1aProxy.visible = false;
-  mbedDresserMirror.add(m1aProxy);
-  registerPart('master', 'M1-A-MIRROR-CAB', '600W Mirror Door (R=48) & Pink Merino Back Storage (600 W x 1810 H x 200 D, Y 740..2550)', 'Dresser (M1)', m1aProxy, '600W Mirror Door in Brushed Copper Frame + 7 Pink Merino Shelves', 1, [600, 1810, 200], true);
+  const m1aDoorM = new THREE.Mesh(new THREE.ExtrudeGeometry(makeWavyMirrorSh(m1aHalfW, 780, 2550, 12), { depth: 12, bevelEnabled: false }), mbedCladding);
+  m1aDoorM.rotation.y = -Math.PI / 2; m1aDoorM.position.set(14, 0, m1aHalfW); mbedDresserMirror.add(m1aDoorM);
+  const m1aGlassM = new THREE.Mesh(new THREE.ExtrudeGeometry(makeWavyMirrorSh(m1aHalfW, 780, 2550, 14), { depth: 6, bevelEnabled: false }), mirrorMat);
+  m1aGlassM.rotation.y = -Math.PI / 2; m1aGlassM.position.set(1, 0, m1aHalfW); mbedDresserMirror.add(m1aGlassM);
+  const m1aHaloOut = makeWavyMirrorSh(m1aHalfW, 780, 2550, 0);
+  m1aHaloOut.holes.push(makeWavyMirrorSh(m1aHalfW, 780, 2550, 14));
+  const m1aHaloM = new THREE.Mesh(new THREE.ExtrudeGeometry(m1aHaloOut, { depth: 5, bevelEnabled: false }), glowMat);
+  m1aHaloM.rotation.y = -Math.PI / 2; m1aHaloM.position.set(-2, 0, m1aHalfW); mbedDresserMirror.add(m1aHaloM);
+  const m1aProxy = new THREE.Mesh(new THREE.BoxGeometry(600, 1770, 200), merinoPink);
+  m1aProxy.visible = false; mbedDresserMirror.add(m1aProxy);
+  registerPart('master', 'M1-A-MIRROR-CAB', '600W Organic Wavy Perimeter-Lit Mirror & Illuminated Niches (600 W x 1770 H x 200 D)', 'Dresser (M1)', m1aProxy, 'Wavy Mirror w/ Warm Halo + 5 Cosmetic Niches behind Hinged Mirror Door', 1, [600, 1770, 200], true);
 
-  // M1-B 300W Tinted-Glass Back-Storage Tower (300 W x 1810 H x 400 D, Y = 740..2550)
-  for (const sz of [dSplit + 9, dEnd - 9]) box(mbedRoot, 380, 1810, 18, 3960, 1645, sz, merinoPink, true);
-  box(mbedRoot, 18, 1774, 264, 4141, 1645, (dSplit + dEnd) / 2, merinoPink);
-  for (const cy of [749, 2541]) box(mbedRoot, 380, 18, 264, 3960, cy, (dSplit + dEnd) / 2, merinoPink, true);
-  for (const sy of [1040, 1340, 1640, 1940, 2240]) box(mbedRoot, 342, 18, 264, 3980, sy, (dSplit + dEnd) / 2, glassMat);
+  // M1-B 300W Arch-Top Terracotta-Blush Display Tower (Y = 740..2600, R=132 Crown)
+  for (const sz of [dSplit + 9, dEnd - 9]) box(mbedRoot, 380, 1700, 18, 3960, 1590, sz, merinoPink, true);
+  box(mbedRoot, 18, 1700, 264, 4141, 1590, (dSplit + dEnd) / 2, merinoPink);
+  box(mbedRoot, 380, 18, 264, 3960, 749, (dSplit + dEnd) / 2, merinoPink, true);
+  const archTopOut = makeStadiumArchShape(150, 2350, 2600, 150);
+  archTopOut.holes.push(makeStadiumArchShape(132, 2350, 2582, 132));
+  const archTopCrown = new THREE.Mesh(new THREE.ExtrudeGeometry(archTopOut, { depth: 380, bevelEnabled: false, curveSegments: 28 }), merinoPink);
+  archTopCrown.rotation.y = -Math.PI / 2; archTopCrown.position.set(4150, 0, (dSplit + dEnd) / 2); mbedRoot.add(archTopCrown);
+  for (const sy of [1040, 1300, 1560, 1820, 2080, 2340]) {
+    box(mbedRoot, 342, 18, 264, 3980, sy, (dSplit + dEnd) / 2, merinoPink);
+    box(mbedRoot, 10, 6, 246, 4115, sy - 12, (dSplit + dEnd) / 2, glowMat);
+  }
   mbedDresserGlass.position.set(3750, 0, dEnd - 18);
   mbedRoot.add(mbedDresserGlass);
-  const m1bSh = makeRoundedRectShape(132, 742, 2548, 36);
-  const m1bM = new THREE.Mesh(new THREE.ExtrudeGeometry(m1bSh, { depth: 18, bevelEnabled: false, curveSegments: 24 }), tintedGlassMat);
-  m1bM.rotation.y = -Math.PI / 2;
-  m1bM.position.set(18, 0, -132);
-  mbedDresserGlass.add(m1bM);
-  box(mbedDresserGlass, 8, 650, 14, -15, 1400, -236, copperMat);
-  const m1bProxy = new THREE.Mesh(new THREE.BoxGeometry(300, 1810, 400), merinoPink);
-  m1bProxy.visible = false;
-  mbedDresserGlass.add(m1bProxy);
-  registerPart('master', 'M1-B-GLASS-CAB', '300W Tinted-Glass Side Tower (R=36) & Glass Shelves (300 W x 1810 H x 400 D, Y 740..2550)', 'Dresser (M1)', m1bProxy, 'Light Pink Merino Carcass (#E6C0C4) + 264x1806 Tinted-Glass Door + Copper Handle', 1, [300, 1810, 400], true);
+  const m1bDoorOut = makeStadiumArchShape(132, 742, 2580, 132);
+  const m1bDoorIn = makeStadiumArchShape(118, 756, 2566, 118);
+  m1bDoorOut.holes.push(m1bDoorIn);
+  const m1bFrm = new THREE.Mesh(new THREE.ExtrudeGeometry(m1bDoorOut, { depth: 20, bevelEnabled: false, curveSegments: 24 }), merinoPink);
+  m1bFrm.rotation.y = -Math.PI / 2; m1bFrm.position.set(20, 0, -132); mbedDresserGlass.add(m1bFrm);
+  const m1bM = new THREE.Mesh(new THREE.ExtrudeGeometry(m1bDoorIn, { depth: 8, bevelEnabled: false, curveSegments: 24 }), tintedGlassMat);
+  m1bM.rotation.y = -Math.PI / 2; m1bM.position.set(14, 0, -132); mbedDresserGlass.add(m1bM);
+  box(mbedDresserGlass, 8, 450, 14, -15, 1340, -236, copperMat);
+  const m1bProxy = new THREE.Mesh(new THREE.BoxGeometry(300, 1860, 400), merinoPink);
+  m1bProxy.visible = false; mbedDresserGlass.add(m1bProxy);
+  registerPart('master', 'M1-B-GLASS-CAB', '300W Arch-Top Terracotta-Blush Tower (R=132 Crown, 300 W x 1860 H x 400 D)', 'Dresser (M1)', m1bProxy, 'Terracotta-Blush Merino (#cc8473) Arch-Top Tower + 6 Backlit Shelves + Arched Tinted-Glass Door', 1, [300, 1860, 400], true);
 
   // ============================================================================
   // 6. BEDROOM 1 / KIDS ROOM & BEDROOM 2 (STUDY 03 — EXACT MINUTE RESTORATION FROM bedrooms.js)
@@ -1717,7 +1709,7 @@ try {
     registerPart(roomKey, `BR${roomNum}-C-DRAWERS`, `${isRoom1 ? 'External Pull-Out' : 'Concealed'} Wardrobe Drawer Assembly (${isRoom1 ? '2x 876 W x 220 H' : '13x ' + pretty(clearBay - 40) + ' W x 203.2 H'} Front on 508 Runner)`, 'Wardrobe (C)', drwSample, `${isRoom1 ? '19mm Pink Lower + Celestial Blue Upper External Fronts (876x220)' : '18mm Ivory Front (' + pretty(clearBay - 40) + 'x203.2)'} + Quadro Runner`, isRoom1 ? 2 : 13, isRoom1 ? [876, 220, 549] : [clearBay - 40, 203.2, 549], true);
     registerPart(roomKey, `BR${roomNum}-W-LOFT-SHF`, `${isRoom1 ? 'W1 Celestial Blue Loft + Cap Shelf' : 'Wardrobe Loft Shelf & Stack Cap'} (${bayCount} Bays: ${pretty(clearBay)} W x 18 H)`, 'Wardrobe (W)', loftShfSample, `${isRoom1 ? '18mm Ivory Loft Shelf behind 2 Celestial Blue Fluted Loft Shutters' : '18mm Ivory Shelf at Y=' + (loftBottom - 9)}`, bayCount * 2, [clearBay, 18, 565]);
     registerPart(roomKey, `BR${roomNum}-W-OUTER-SHF`, `Outer Bay Storage Shelves (${pretty(outerShfSample.geometry.parameters.width)} W x 18 H x 500 D)`, 'Wardrobe (W)', outerShfSample, '18mm Ivory Horizontal Storage Shelves above Drawer Cap', isRoom1 ? 2 : 6, [outerShfSample.geometry.parameters.width, 18, 500]);
-    registerPart(roomKey, `BR${roomNum}-D-DOORS`, `Wardrobe Door Leaf (${bayCount * 2}x ${pretty(wWidth / (bayCount * 2) - 4)} W x ${pretty(doorHeight)} H x 19 T)`, 'Wardrobe Doors (D)', doorSample, `19mm Matte ${isRoom1 ? 'Dual-Tone Outer Celestial Blue + Center Flamingo Pink Fluted' : 'Dusty Blue-Slate (#a9b8bc) & Ivory'} Door + 420mm Brass Pull`, bayCount * 2, [wWidth / (bayCount * 2) - 4, doorHeight, 19]);
+    registerPart(roomKey, `BR${roomNum}-D-DOORS`, `Wardrobe Door Leaf (${bayCount * 2}x ${pretty(wWidth / (bayCount * 2) - 4)} W x ${pretty(doorHeight)} H x 19 T)`, 'Wardrobe Doors (D)', doorSample, `19mm Matte ${isRoom1 ? 'Dual-Tone Outer Celestial Blue + Center Flamingo Pink Fluted' : 'Parent Room Warm Beige Merino (#d8cab8) & Linen Cream'} Door + 420mm Brass Pull`, bayCount * 2, [wWidth / (bayCount * 2) - 4, doorHeight, 19]);
     registerPart(roomKey, `BR${roomNum}-H-STRAIGHTENER`, `Internal Door Straightener Profile (${bayCount * 4}x 14 W x ${Math.min(2200, Math.round(doorHeight - 160))} H x 8 D)`, 'Hardware (H)', straightenerSample, 'Recessed Steel Anti-Warp Straightener Bar (2 per Door Leaf)', bayCount * 4, [14, Math.min(2200, Math.round(doorHeight - 160)), 8]);
 
     // Room 2 Specific: Hidden Used-Clothes Side Storage Pocket (U) at Entrance End + 80 scribe = 2300 total
@@ -1739,11 +1731,11 @@ try {
       br2CurveSh.moveTo(0, -610); br2CurveSh.quadraticCurveTo(-200, -610, -200, -410); br2CurveSh.lineTo(0, -410); br2CurveSh.closePath();
       const br2CurveMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(br2CurveSh, { depth: soffit, bevelEnabled: false, curveSegments: 24 }), frontMat);
       br2CurveMesh.rotation.x = -Math.PI / 2; ward.add(br2CurveMesh);
-      registerPart('bedroom2', 'BR2-W-CURVE-END', 'Full-Height Wardrobe Curved Corridor Entrance End (200 W x 2690 H x 200 D, R=200)', 'Wardrobe (W1-3)', br2CurveMesh, '19mm Matte Blue-Slate (#a9b8bc) Full-Height Curved Return End', 1, [200, soffit, 200]);
+      registerPart('bedroom2', 'BR2-W-CURVE-END', 'Full-Height Wardrobe Curved Corridor Entrance End (200 W x 2690 H x 200 D, R=200)', 'Wardrobe (W1-3)', br2CurveMesh, '19mm Warm Parent Beige Merino (#d8cab8) Full-Height Curved Return End', 1, [200, soffit, 200]);
       const fScribe = box(ward, 80, soffit, 19, wWidth + 40, soffit / 2, 602, frontMat, true);
       registerPart('bedroom2', 'BR2-U-DIVIDER', `Used-Clothes Pocket Divider above Drawers (18 W x ${pretty(pocketTop - 966.4)} H x 565 D)`, 'Used-Clothes Pocket (U)', uDiv, '18mm Ivory Divider preserving full drawer width below Y=966.4', 1, [18, pocketTop - 966.4, 565]);
-      registerPart('bedroom2', 'BR2-U-DOOR', `Flush Opaque Hinged Used-Clothes Side Door (18 T x ${pretty(pocketH)} H x 375 D)`, 'Used-Clothes Pocket (U)', uDoorMesh, '18mm Matte Blue-Slate (#a9b8bc) Door + 2 Shelves & Rail clearing Curved End', 1, [18, pocketH, 375]);
-      registerPart('bedroom2', 'BR2-F-SCRIBE', `West Wall-End Closed Scribe Filler (80 W x ${soffit} H x 19 T)`, 'Scribe Filler (F)', fScribe, '19mm Matte Blue-Slate (#a9b8bc) Scribe Panel closing 80mm West Wall Gap (2220+80=2300)', 1, [80, soffit, 19]);
+      registerPart('bedroom2', 'BR2-U-DOOR', `Flush Opaque Hinged Used-Clothes Side Door (18 T x ${pretty(pocketH)} H x 375 D)`, 'Used-Clothes Pocket (U)', uDoorMesh, '18mm Warm Parent Beige Merino (#d8cab8) Door + 2 Shelves & Rail clearing Curved End', 1, [18, pocketH, 375]);
+      registerPart('bedroom2', 'BR2-F-SCRIBE', `West Wall-End Closed Scribe Filler (80 W x ${soffit} H x 19 T)`, 'Scribe Filler (F)', fScribe, '19mm Warm Parent Beige Merino (#d8cab8) Scribe Panel closing 80mm West Wall Gap (2220+80=2300)', 1, [80, soffit, 19]);
     }
 
     // Bed & Headboard / Murphy Wall-Bed Cabinet (WB / B / HB)
@@ -1752,13 +1744,14 @@ try {
     bed.rotation.y = cfg.bed.rotation;
     root.add(bed);
     const bW = cfg.bed.width, bL = cfg.bed.length, bCenter = bW / 2, bMidZ = bL / 2;
-    box(bed, bW - 36, 18, bL - 36, bCenter, 40, bMidZ, brOak);
-    for (const sx of [9, bW - 9]) box(bed, 18, 300, bL, sx, 185, bMidZ, brOak, true);
-    for (const ez of [9, bL - 9]) box(bed, bW - 36, 300, 18, bCenter, 185, ez, brOak, true);
-    box(bed, 18, 285, bL - 36, bCenter, 180, bMidZ, brOak);
+    const bBedMat = isRoom1 ? brOak : frontMat;
+    box(bed, bW - 36, 18, bL - 36, bCenter, 40, bMidZ, bBedMat);
+    for (const sx of [9, bW - 9]) box(bed, 18, 300, bL, sx, 185, bMidZ, bBedMat, true);
+    for (const ez of [9, bL - 9]) box(bed, bW - 36, 300, 18, bCenter, 185, ez, bBedMat, true);
+    box(bed, 18, 285, bL - 36, bCenter, 180, bMidZ, bBedMat);
     const bedLift = new THREE.Group();
     bed.add(bedLift);
-    const bDeck = box(bedLift, bW, 25, bL, bCenter, 337.5, bMidZ, brOak, true);
+    const bDeck = box(bedLift, bW, 25, bL, bCenter, 337.5, bMidZ, bBedMat, true);
     box(bedLift, cfg.bed.mattress, 200, cfg.bed.mattressLength, bCenter, 450, bMidZ, brLinen);
     box(bedLift, cfg.bed.mattress + 6, 35, Math.min(820, bL * 0.39), bCenter, 565, bL * 0.73, fabricMat);
     for (const px of [bW * 0.26, bW * 0.74]) {
@@ -1766,7 +1759,7 @@ try {
       pil.rotation.x = -0.08;
     }
     box(bedLift, 420, isRoom1 ? 75 : 130, 250, bCenter, isRoom1 ? 575 : 620, 480, accentMat);
-    registerPart(roomKey, `BR${roomNum}-B-FRAME`, `${isRoom1 ? 'Murphy Wall-Bed' : 'Storage Bed'} Oak Frame, Deck & ${cfg.bed.mattress}x${cfg.bed.mattressLength} Mattress (${bW} W x 350 H x ${bL} L)`, 'Bed (B)', bDeck, `18mm Oak Carcass & 25mm Deck (${bW}x${bL}) + ${cfg.bed.mattress}x${cfg.bed.mattressLength} Mattress`, 1, [bW, 25, bL], true);
+    registerPart(roomKey, `BR${roomNum}-B-FRAME`, `${isRoom1 ? 'Murphy Wall-Bed Oak' : 'Parent Storage Bed Warm Beige Merino'} Frame, Deck & ${cfg.bed.mattress}x${cfg.bed.mattressLength} Mattress (${bW} W x 350 H x ${bL} L)`, 'Bed (B)', bDeck, `18mm ${isRoom1 ? 'Oak' : 'Warm Beige Merino (#d8cab8)'} Carcass & 25mm Deck (${bW}x${bL}) + ${cfg.bed.mattress}x${cfg.bed.mattressLength} Mattress`, 1, [bW, 25, bL], true);
 
     const wallBedFold = new THREE.Group();
     const hbGroup = new THREE.Group();
@@ -2095,18 +2088,18 @@ try {
       const hbProxy = new THREE.Mesh(new THREE.BoxGeometry(1830, 2400, 92), panelMat);
       hbProxy.visible = false;
       hbGroup.add(hbProxy);
-      registerPart('bedroom2', 'BR2-HB-ARCH', 'Rounded Arch Framed Headboard with Perimeter LED Glow (1830 W x 2400 H x 92 D)', 'Headboard (HB)', hbProxy, '92mm Mist-Blue Framed Arch (#a8babe) + Warm Perimeter LED Tube', 1, [1830, 2400, 92], true);
-      registerPart('bedroom2', 'BR2-HB-PADS-1..6', 'Upholstered Headboard Vertical Cushion Panels (6x 245 W x 850 H x 24 D)', 'Headboard (HB)', hbPadSample, '24mm Mist-Grey Upholstered Cushion Panels (#d3d7d7)', 6, [245, 850, 24]);
+      registerPart('bedroom2', 'BR2-HB-ARCH', 'Rounded Arch Framed Headboard with Perimeter LED Glow (1830 W x 2400 H x 92 D)', 'Headboard (HB)', hbProxy, '92mm Warm Parent Beige Framed Arch (#cbbba6) + Warm Perimeter LED Tube', 1, [1830, 2400, 92], true);
+      registerPart('bedroom2', 'BR2-HB-PADS-1..6', 'Upholstered Headboard Vertical Cushion Panels (6x 245 W x 850 H x 24 D)', 'Headboard (HB)', hbPadSample, '24mm Oatmeal Linen Cushion Panels (#ebe3d6)', 6, [245, 850, 24]);
 
       const bedside = new THREE.Group();
       bedside.position.set(cfg.bed.x, 0, cfg.bed.z);
       bedside.rotation.y = cfg.bed.rotation;
       root.add(bedside);
-      const nTop = box(bedside, 360, 18, 380, 1850, 440, 190, brOak, true);
-      const nCab = box(bedside, 360, 170, 360, 1850, 346, 190, brIvory, true);
+      const nTop = box(bedside, 360, 18, 380, 1850, 440, 190, frontMat, true);
+      const nCab = box(bedside, 360, 170, 360, 1850, 346, 190, frontMat, true);
       rod(bedside, [1850, 450, 130], [1850, 700, 130], 10, brassMat);
       cylinder(bedside, 65, 110, 150, [1850, 760, 130], brLinen, 20);
-      registerPart('bedroom2', 'BR2-N-BEDSIDE', 'Floating Window-Side Bedside Cabinet & Oak Top (360 W x 188 H x 380 D)', 'Bedside (N)', nCab, '18mm Oak Top (360x18x380) + Ivory Floating Drawer Box (360x170x360) clearing West Wardrobe Drawers', 1, [360, 170, 360], true);
+      registerPart('bedroom2', 'BR2-N-BEDSIDE', 'Floating Window-Side Bedside Cabinet (360 W x 188 H x 380 D)', 'Bedside (N)', nCab, 'Warm Parent Beige Merino (#d8cab8) Floating Box (360x170x360) clearing West Wardrobe Drawers', 1, [360, 170, 360], true);
     }
 
     return {
@@ -2307,8 +2300,9 @@ try {
         ['Tandem Drawer Banks', '750 T2/T3 + 575 T5/T6 + 700 T4 (15 drawers)'],
         ['Rear Wall Pull-Downs', '900 P1 + 600 P2 glass elevators (Y 1,354..2,140)'],
         ['Dry Side Laminates', 'Merino Sage Green (#748f71): T2/T3/T5/T6 + O1/A1 + L1 Lofts'],
+        ['Wet & Crockery (Whole Kitchen)', 'Merino Sage Green (#748f71): T4 + B1 + S1 + C1 Fluted Screen + L3 Loft'],
         ['Dry Middle Storage', '2x 900 G1/G2 w/ 4 Framed Fluted-Glass Doors & 2 Pull-Down Racks + 750 W1'],
-        ['Deep Upper Lofts', '2,140..2,780 H Sage Green L1 (380mm FLUSH Same Depth) + Rear L2 / Wet L3 (600D)'],
+        ['Deep Upper Lofts', '2,140..2,780 H Sage Green L1 (380mm FLUSH) & Wet L3 (600D) + Rear Beige L2'],
         ['Utility Balcony', '1,525 x 3,365 mm with laundry sink & washer/dryer']
       ],
       toggles: [
@@ -2318,48 +2312,47 @@ try {
         { id: 'kit-lofts', label: 'Toggle 600mm Deep Upper Lofts', default: true }
       ],
       swatches: [
-        { color: '#748f71', label: 'Sage Green Merino Dry Elevation & Lofts' },
-        { color: '#c87d65', label: 'Terracotta Wet Base & Crockery' },
-        { color: '#dfcbb5', label: 'Warm Beige Rear Elevators & Lofts' },
+        { color: '#748f71', label: 'Sage Green Merino Whole Kitchen (Dry, Wet & Crockery)' },
+        { color: '#dfcbb5', label: 'Warm Beige Rear Elevators & Lofts (P1/P2/L2)' },
         { color: '#a8bdae', label: 'Sage Green Marble Counter' },
         { color: '#353c39', label: 'Charcoal Pull-Down Racks & Plinth' }
       ],
       notes: 'Full extension of opposite 600mm runner banks leaves 50mm clearance between projecting handles. Open one side at a time.'
     },
     master: {
-      title: 'Master Bedroom (Rev 11 / Carpenter)',
+      title: 'Master Bedroom (Rev 12 / Terracotta-Blush + Stucco Arches)',
       camera: { pos: [2035 - 3500, 4700, 3420 + 7600], target: [2035 + 2075, 1100, 3420 + 2175] },
       subviews: [
         { id: 'overview', name: 'Master Bedroom 3D Overview', pos: [2035 - 3500, 4700, 3420 + 7600], target: [2035 + 2075, 1100, 3420 + 2175] },
         { id: 'wardrobe', name: '2850x570 Wardrobe (7 Full Doors)', pos: [2035 + 1475, 1400, 3420 + 7200], target: [2035 + 1475, 1400, 3420], span: 4100 },
-        { id: 'headboard', name: '4-In Stadium Bed Rest & Niches', pos: [2035 - 4500, 1400, 3420 + 2650], target: [2035 + 4150, 1400, 3420 + 2650], span: 4200 },
-        { id: 'dresser', name: '900W Pink Merino Dresser (600 Knee)', pos: [2035 - 4500, 1300, 3420 + 3875], target: [2035 + 4150, 1300, 3420 + 3875], span: 3000 },
+        { id: 'headboard', name: '3+3 Backlit Stucco Arches & Blush Headboard', pos: [2035 - 4500, 1400, 3420 + 2650], target: [2035 + 4150, 1400, 3420 + 2650], span: 4200 },
+        { id: 'dresser', name: '900W Wavy-Mirror + Arch Tower Dresser (600 Knee)', pos: [2035 - 4500, 1300, 3420 + 3875], target: [2035 + 4150, 1300, 3420 + 3875], span: 3000 },
         { id: 'sitout2', name: 'Master Sitout Balcony (4.47m)', pos: [2035 + 2075, 1400, 3420 - 4500], target: [2035 + 2075, 1400, 3420 + 4350], span: 5000 }
       ],
       schedule: [
         ['Room & Slab Datum', '4,150 x 4,350 x 2,770 mm (120 dummy ceiling -> 2,650)'],
-        ['Wardrobe (W1-W4)', '2,850 W x 570 D (550+20) x 2,650 H (7 full doors, no loft)'],
+        ['Wardrobe (W1-W4)', '2,850 W x 570 D (550+20) x 2,650 H (7 full Terracotta-Blush doors, no loft)'],
         ['Wardrobe Internals', '18 drawers (4/5/5/4, 480 runners) in [760,760,760,480]'],
-        ['4-In Stadium Bed Rest', '2,030 W x 1,070 H (R=500) in dark walnut & greige'],
-        ['East Niche Wall', '4x 200x300 bedside + 3x 320x480 bed-rest niches'],
-        ['Floating Dresser (M1)', '900 W (600 mirror + 300 glass) at 600 knee + 320 switchboard'],
-        ['6x6.6 Ft Bed & Balcony', '1,930 x 2,050 frame (1,830x1,980) + 4,470x1,525 Sitout']
+        ['Headboard & Wall (H1/N1)', 'Dusty Blush R=260 curved-shoulder headboard + 3 stacked left & 3 equal above-bed arches'],
+        ['Bedside (N1, Z 950..1200)', 'Floating Terracotta-Blush drawer (Y 380..540) + switchboard + 3 stacked niches (No pendant)'],
+        ['Floating Dresser (M1)', '600W Organic Wavy Perimeter-Lit Mirror + 300W Arch-Top Tower (R=132) @ 600 knee'],
+        ['6x6.6 Ft Bed & Balcony', 'Curved-foot 1,930 x 2,050 Terracotta-Blush cot (1,830x1,980) + 4,470x1,525 Sitout']
       ],
       toggles: [
         { id: 'mb-wardrobe-doors', label: 'Open 7 Full-Height Wardrobe Doors' },
         { id: 'mb-wardrobe-drawers', label: 'Extend 18 Concealed Wardrobe Drawers' },
         { id: 'mb-bed-storage', label: 'Lift Hydraulic Bed Storage Deck' },
-        { id: 'mb-dresser-storage', label: 'Open Mirror & Tinted-Glass Storage' },
-        { id: 'mb-dresser-drawer', label: 'Open Full-Width Pink Merino Drawer' }
+        { id: 'mb-dresser-storage', label: 'Open Wavy Mirror & Arch Tower' },
+        { id: 'mb-dresser-drawer', label: 'Open Full-Width Terracotta-Blush Drawer' }
       ],
       swatches: [
-        { color: '#e6c0c4', label: 'Light Pink Merino Dresser' },
-        { color: '#c4724e', label: 'Sleek Brushed Copper Handles' },
-        { color: '#b18282', label: 'Merino 27164 LV Ballet Wardrobe' },
-        { color: '#d8cfc2', label: 'FR Stucco Arched Niche Wall' },
-        { color: '#4a5838', label: 'Olive-Green Quilted Runner' }
+        { color: '#cc8473', label: 'Terracotta-Blush Merino (Wardrobe, Cot, N1, M1)' },
+        { color: '#d69b8d', label: 'Dusty Blush Curved-Shoulder Headboard' },
+        { color: '#dfd3c3', label: 'Warm Stucco Textured 4-In Niche Wall' },
+        { color: '#9e6f3d', label: 'Brushed Bronze-Brass Handles' },
+        { color: '#b89f86', label: 'Warm Waffle Runner & Cushion Accent' }
       ],
-      notes: '4-inch (101.6 mm) build-up = 18 backing ply + 65.6 batten cavity + 18 CNC face panel (83.6 mm clear niche depth with calcium-silicate brass candle trays).'
+      notes: '4-inch (101.6 mm) stucco feature wall spans N1 bedside (3 stacked backlit niches) + H1 above bed (3 equal backlit arches) with concealed 12V/24V drivers.'
     },
     bedroom1: {
       title: 'Bedroom 1 / Kids Room (Rev 04 / Carpenter)',
@@ -2395,23 +2388,23 @@ try {
       notes: 'Vastu kids room in Celestial Blue & Flamingo Pink: West 2,380 = 880 wardrobe + 1,500 Murphy cabinet (with kids cloud wallpaper inside when folded down). East 3,550 = NE 875 study w/ curved bay-side ply + seamless down-to-seat curved 1,800 bay alcove (dual side backrests) + SE 875 mirror dresser. North wall hosts the 1,920W kids activity wall (whiteboard, chalkboard, LEGO baseplate & toy cubbies).'
     },
     bedroom2: {
-      title: 'Bedroom 2 / Guest Room (Rev 04 / Carpenter)',
+      title: 'Bedroom 2 / Parent Room (Rev 05 / Warm Beige Merino)',
       camera: { pos: [6400, 6900, -6600], target: [1650, 1100, -1780] },
       subviews: [
         { id: 'overview', name: 'Bedroom 2 3D Overview', pos: [6400, 6900, -6600], target: [1650, 1100, -1780] },
         { id: 'entry', name: 'Corridor Entrance Perspective', pos: [4750, 1650, -3560 + 3100], target: [1400, 1300, -3560 + 2050] },
         { id: 'wardrobe', name: '2300 Wardrobe (120 FC -> 2690)', pos: [700, 1500, -3560 + 1350], target: [2300, 1400, -3560 + 3560], span: 4000 },
-        { id: 'bed', name: 'Arch Headboard & Storage Bed (West)', pos: [1200, 1500, -3560 + 700], target: [100, 1300, -3560 + 2060], span: 3700 },
+        { id: 'bed', name: 'Beige Arch Headboard & Storage Bed (West)', pos: [1200, 1500, -3560 + 700], target: [100, 1300, -3560 + 2060], span: 3700 },
         { id: 'side', name: 'Used-Clothes Side Pocket Entrance', pos: [3300 + 1200, 1800, -3560 + 3200], target: [2300, 1400, -3560 + 3560] }
       ],
       schedule: [
         ['Room Dimensions', '3,300 x 3,560 x 2,810 mm (120 FC -> 2,690 soffit)'],
-        ['Wardrobe Run (W1-3)', '2,300 W fitted (2,220 3-bay + 80 scribe) x 2,690 H'],
+        ['Wardrobe Run (W1-3)', '2,300 W fitted Warm Beige Merino (2,220 3-bay + 80 scribe) x 2,690 H'],
         ['Wardrobe Internals', '3 equal bays (716 clear), 13 drawers (4/5/4), 3 lofts'],
         ['Hidden Used-Clothes Pocket', '150 clear X-depth pocket at entrance-facing end'],
-        ['Storage Bed (B)', '1,630 W x 2,100 L frame (1524x2030 mattress)'],
-        ['Arch Headboard (HB)', '1,830 W x 2,400 H rounded arch with LED halo'],
-        ['Floating Bedside (N)', '360 W x 380 D window-side floating table']
+        ['Parent Storage Bed (B)', '1,630 W x 2,100 L Warm Beige Merino frame (1524x2030 mattress)'],
+        ['Arch Headboard (HB)', '1,830 W x 2,400 H Warm Beige arch w/ Oatmeal Linen cushions'],
+        ['Floating Bedside (N)', '360 W x 380 D Warm Beige floating bedside table']
       ],
       toggles: [
         { id: 'br2-wardrobe-doors', label: 'Open 6 Wardrobe Doors' },
@@ -2420,12 +2413,12 @@ try {
         { id: 'br2-bed-storage', label: 'Lift Hydraulic Bed Deck' }
       ],
       swatches: [
-        { color: '#a9b8bc', label: 'Dusty Blue-Slate Wardrobe' },
-        { color: '#a8babe', label: 'Mist-Blue Framed Headboard' },
-        { color: '#d3d7d7', label: 'Mist-Grey Cushion Panels' },
-        { color: '#b99570', label: 'Warm Oak Bed Frame' }
+        { color: '#d8cab8', label: 'Parent Room Warm Beige Merino (Wardrobe & Bed)' },
+        { color: '#cbbba6', label: 'Warm Beige Framed Arch Headboard' },
+        { color: '#ebe3d6', label: 'Oatmeal Linen Cushion Panels' },
+        { color: '#b39b7e', label: 'Warm Taupe Accent Throw & Pillow' }
       ],
-      notes: 'GBR carpenter sheet: 2,810 slab height with 120 dummy false ceiling -> 2,690 soffit, and 2,300 wardrobe width (2,220 3-bay + 80 scribe) retaining used-clothes side pocket.'
+      notes: 'Parent Room carpenter sheet: 2,810 slab height with 120 dummy false ceiling -> 2,690 soffit, 2,300 wardrobe & 1,630 storage bed unified in Warm Parent Beige Merino (#d8cab8).'
     },
     utility: {
       title: 'Utility Laundry Balcony & Sitout Balconies 1 & 2',
@@ -3064,12 +3057,24 @@ try {
 
   installInteriorPanorama({THREE,scene,renderer,getCamera:()=>activeCamera,overlays:[groups.dimensions],viewpoint:()=>{const config=roomConfigs[currentRoom],stop=config.subviews.find(view=>view.id==='entry')||config.subviews.find(view=>view.pos[1]>=1400&&view.pos[1]<=1800);return stop?{position:stop.pos,target:stop.target}:currentRoom==='apartment'?{position:[550,1620,1050],target:[4200,1250,1600]}:{position:[config.camera.target[0],1600,config.camera.target[2]+850],target:config.camera.target};}});
   window.installRoomRenders?.([
-    {src: 'renders/bedroom-1/view1-west-murphy-open.jpg', short: 'West (Bed Down)', title: 'BR1 View 1 — West Wall: W1 Wardrobe & Murphy Bed (Open)', caption: '880W W1 Wardrobe (Blue lofts, Dual-Tone Outer-Blue / Center-Pink doors, Blue+Pink drawers), 1500W Murphy alcove (4 Pink fluted lofts, Blue backing) & 160W Chalk Cream fluted pillar.'},
-    {src: 'renders/bedroom-1/view2-west-murphy-foldup.jpg', short: 'West (Bed Up)', title: 'BR1 View 2 — West Wall: Murphy Bed Folded-Up Fascia Concept', caption: 'Folded-up Concentric Circle Princess front fascia & clear open oak floor.'},
-    {src: 'renders/bedroom-1/view3-east-bay-study-dresser.jpg', short: 'East Elevation', title: 'BR1 View 3 — East Wall: NE Study, Slim-Buffer Bay & SE 1000W Dresser', caption: '875W NE Study + 1675W Slim-Buffer Bay (45 Chalk + 30 Oak arch, backlit right cubbies, 2 Chalk drawers) + 1000W SE Dresser (2 Blue lofts, Blue|Pink|Blue 636W door opening from right, 3 Pink drawers w/ Blue stars).'},
-    {src: 'renders/bedroom-1/view4-north-activity-wall.jpg', short: 'North Activity', title: 'BR1 View 4 — North Kids Activity Wall', caption: 'Mountain/cloud wallpaper w/ Blue Whiteboard, Pink Arch Chalkboard & 4-Quadrant LEGO Panel over open oak floor.'},
-    {src: 'renders/bedroom-1/view5-se-showcase-overview.jpg', short: 'SE Bookshelf', title: 'BR1 View 5 — SE Corner & Flamingo Pink Arch Showcase Bookshelf', caption: '420W x 340D x 2690H Flamingo Pink Arch & Glass Bookshelf beside SE 1000W Blue|Pink|Blue Dresser, Slim Bay & entrance wall.'}
-  ], 'Bedroom 1 (Kids Room) — Real Colored Renders', 'BR1 Views (5)');
+    {src: 'renders/living-dining/view1-west-to-east-overview.jpg', short: 'Living: Overview', title: 'Living & Dining 1 — Wide West-to-East Overview', caption: 'Merino 27104 LV Hazel TV Wall, Warm Ochre Cloud L-Sofa, Leaf Halo, Vastu East Pooja & Dining.'},
+    {src: 'renders/living-dining/view2-north-tv-wall-elevation.jpg', short: 'Living: TV Wall', title: 'Living & Dining 2 — North TV Wall & Curved Wave Border', caption: '870 Hazel micro-fluted DB + 305 above-credenza Bronze-Tinted Glass + 3,600 W curved credenza + R320 wave border.'},
+    {src: 'renders/living-dining/view3-south-sofa-leaf-halo.jpg', short: 'Living: Sofa & Leaf', title: 'Living & Dining 3 — Cloud L-Sofa & West Leaf Halo', caption: '3,450 W Ochre L-Sofa (55 cm back, 80 cm seat), travertine coffee table & backlit 7-leaf relief.'},
+    {src: 'renders/living-dining/view4-dining-vastu-pooja.jpg', short: 'Living: Dining/Pooja', title: 'Living & Dining 4 — N-S Dining & Vastu East Pooja', caption: '590 W white CNC Pooja Mandir (floor-touching sit table) & 90° marble dining + 6 brown chairs.'},
+    {src: 'renders/kitchen/view1-dry-elevation-sage-fluted.jpg', short: 'Kitchen: Dry Open', title: 'Kitchen 1 — Sage Green Dry Run (Rack Open)', caption: '780 W Tall Tower (Bosch Oven + Tambour), charcoal pull-down rack, fluted glass & 380 D flush lofts.'},
+    {src: 'renders/kitchen/view2-wet-elevation-sage.jpg', short: 'Kitchen: Wet Sage', title: 'Kitchen 2 — Whole-Kitchen Sage Green Wet Wall & Crockery', caption: 'Unified Sage Green Merino (#748f71) wet counter, hob/chimney, sink/window, Utility door, Stainless Fridge & fluted Crockery Screen C1.'},
+    {src: 'renders/kitchen/view3-aisle-rear-elevators.jpg', short: 'Kitchen: Aisle View', title: 'Kitchen 3 — Whole-Kitchen Sage Green Aisle & Rear Elevators', caption: '1,230 mm aisle perspective showing Sage Green Dry Left, Sage Green Wet Right & Warm Beige P1+P2 rear glass cabinets.'},
+    {src: 'renders/kitchen/view4-dry-fluted-closed.jpg', short: 'Kitchen: Dry Closed', title: 'Kitchen 4 — Sage Green Dry Run (Closed Doors)', caption: 'Closed fluted-glass Sage Green crockery fronts over Sage vein-marble counter.'},
+    {src: 'renders/master-bedroom/view1-entry-terracotta-blush.jpg', short: 'MBR: Terracotta-Blush', title: 'Master Bedroom 1 — Terracotta-Blush, Stucco Arches & Wavy Dresser', caption: 'Terracotta-Blush Merino 7-door wardrobe & curved cot, Dusty Blush R=260 headboard, 3+3 backlit stucco arches, floating N1 drawer, wavy mirror & R=132 arch tower.'},
+    {src: 'renders/bedroom-1/view1-west-murphy-open.jpg', short: 'BR1: West Open', title: 'Bedroom 1 — West Wall: W1 Wardrobe & Murphy Bed (Open)', caption: '880W Dual-Tone W1 + 1500W Murphy alcove (4 Pink lofts) & 160W Chalk fluted dummy pillar.'},
+    {src: 'renders/bedroom-1/view2-west-murphy-foldup.jpg', short: 'BR1: West FoldUp', title: 'Bedroom 1 — West Wall: Murphy Folded-Up Fascia Concept', caption: 'Concentric Circle Princess front fascia concept over clear oak floor.'},
+    {src: 'renders/bedroom-1/view3-east-bay-study-dresser.jpg', short: 'BR1: East Wall', title: 'Bedroom 1 — East Wall: NE Study, Slim Bay & SE 1000W Dresser', caption: '875W NE Study + 1675W Slim-Buffer Bay + 1000W SE Dresser (Blue|Pink|Blue 636W door, 3 Pink drawers w/ Blue stars).'},
+    {src: 'renders/bedroom-1/view4-north-activity-wall.jpg', short: 'BR1: North Activity', title: 'Bedroom 1 — North Kids Activity Wall', caption: 'Whiteboard, Pink Arch Chalkboard & 4-Quadrant LEGO Panel over open oak floor.'},
+    {src: 'renders/bedroom-1/view5-se-showcase-overview.jpg', short: 'BR1: SE Bookshelf', title: 'Bedroom 1 — SE Corner & Flamingo Pink Arch Bookshelf', caption: '420W x 340D x 2690H Flamingo Pink Arch & Glass Bookshelf next to SE 1000W Dresser & Slim Bay.'},
+    {src: 'renders/bedroom-2/view1-entry-overview.jpg', short: 'BR2: Entry Overview', title: 'Bedroom 2 (Parent Room) 1 — Warm Beige Overview', caption: '2,300 W Warm Parent Beige Merino (#d8cab8) wardrobe w/ R200 curved return, Beige arch headboard, Beige storage bed & North window.'},
+    {src: 'renders/bedroom-2/view2-wardrobe-curved-elevation.jpg', short: 'BR2: Wardrobe', title: 'Bedroom 2 (Parent Room) 2 — Warm Beige 2,300 W Wardrobe', caption: '6 continuous full-height Warm Beige doors to 2,690 mm soffit (no loft) + R200 curve into concealed side door.'},
+    {src: 'renders/bedroom-2/view3-bed-north-window.jpg', short: 'BR2: Bed & Window', title: 'Bedroom 2 (Parent Room) 3 — Warm Beige Arch Headboard & Bed', caption: '1,830 x 2,400 Warm Beige arch headboard (#cbbba6), floating bedside + lamp & Warm Beige storage bed under North window.'}
+  ], 'Full House (All 5 Rooms) — Real Colored Renders', 'Real Views (17)');
   await window.installModelEditor({THREE,scene,renderer,roots:Object.fromEntries(Object.entries(groups).filter(([name])=>!['dimensions','component'].includes(name))),records:Object.values(roomComponentRegisters).flat(),getCamera:()=>activeCamera,getControls:()=>controls,prepare:()=>{if(fpvActive)exitFirstPerson(false);touring=false;controls.enabled=true;if(groups.component.visible)switchRoom(currentRoom);}});
 
   // Render Loop
