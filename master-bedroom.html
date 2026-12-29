@@ -206,8 +206,15 @@ rod(sideStorage,[sideCenterX,2180,90],[sideCenterX,2180,470],12,steel);
 for(const itemZ of [180,360]){rod(sideStorage,[sideCenterX,2105,itemZ-85],[sideCenterX,2160,itemZ],5,brass);rod(sideStorage,[sideCenterX,2160,itemZ],[sideCenterX,2105,itemZ+85],5,brass);box(sideStorage,24,650,170,sideCenterX,1765,itemZ,sage);}
 for(const bagZ of [160,400]){box(sideStorage,100,160,160,sideCenterX,1199,bagZ,mat('#aa7e68'),true);rod(sideStorage,[sideCenterX,1279,bagZ-50],[sideCenterX,1329,bagZ],7,brass);rod(sideStorage,[sideCenterX,1329,bagZ],[sideCenterX,1279,bagZ+50],7,brass);}
 const sideGlassPivot=new THREE.Group();sideGlassPivot.position.set(wardrobeEndX,0,20);groups.wardrobe.add(sideGlassPivot);
-box(sideGlassPivot,8,loftUnderside-1120,490,-9,(loftUnderside+1100)/2,255,sideTint);
-for(const sideZ of [5,505])box(sideGlassPivot,18,loftUnderside-1100,10,-9,(loftUnderside+1100)/2,sideZ,brass);for(const railY of [1105,loftUnderside-5])box(sideGlassPivot,18,10,510,-9,railY,255,brass);
+box(sideGlassPivot,8,loftUnderside-1120,350,-9,(loftUnderside+1100)/2,185,sideTint);
+for(const sideZ of [5,365])box(sideGlassPivot,18,loftUnderside-1100,10,-9,(loftUnderside+1100)/2,sideZ,brass);for(const railY of [1105,loftUnderside-5])box(sideGlassPivot,18,10,370,-9,railY,185,brass);
+// Full-Height Curved Bullnose End Return (180 W x 2650 H x 180 D, R=180, X=2900..3080, Z=390..570)
+const mbCurveSh=new THREE.Shape();
+mbCurveSh.moveTo(wardrobeEndX,-570);mbCurveSh.quadraticCurveTo(wardrobeEndX+180,-570,wardrobeEndX+180,-390);
+mbCurveSh.lineTo(wardrobeEndX,-390);mbCurveSh.closePath();
+const mbCurveMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(mbCurveSh,{depth:wardrobeHeight,bevelEnabled:false,curveSegments:28}),wardrobeSage);
+mbCurveMesh.rotation.x=-Math.PI/2;mbCurveMesh.castShadow=true;mbCurveMesh.receiveShadow=true;
+groups.wardrobe.add(mbCurveMesh);
 for(const id of ['pull-down','w4-side'])document.getElementById(id).addEventListener('change',()=>{stopTour();if(id==='w4-side'&&document.getElementById(id).checked){for(const other of ['wardrobe-doors','drawers','pull-down'])document.getElementById(other).checked=false;}else{document.getElementById('w4-side').checked=false;if(document.getElementById('pull-down').checked)document.getElementById('drawers').checked=false;}setStates(true);renderer.render(scene,activeCamera);});
 let railAmount=0,sideAmount=0;
 function updateAccessories(){railAmount+=(Number(document.getElementById('pull-down').checked)-railAmount)*.12;sideAmount+=(Number(document.getElementById('w4-side').checked)-sideAmount)*.12;sideGlassPivot.rotation.y=sideAmount*Math.PI/2;for(const rail of pullDownRails){const angle=railAmount*Math.PI*.72;rail.pivot.rotation.x=angle;rail.accessories.position.set(rail.center,1750+500*Math.cos(angle),280+500*Math.sin(angle));}}
@@ -704,6 +711,7 @@ function registerComponent(id,name,source,module,axis='x',assembly=false){const 
 for(const drawer of drawerParts)registerComponent(drawer.group.userData.id,drawer.group.userData.id+' drawer',drawer.group,'Wardrobe','x',true);
 registerComponent('M-DRAWER','Full-width dresser drawer',dresserDrawer,'Dresser','z',true);
 registerComponent('W4-SIDE','Entry-side glass door',sideGlassPivot,'Wardrobe','z',true);
+registerComponent('W-CURVE-END','Full-height wardrobe curved bullnose end (180 W x 2650 H x 180 D, R=180)',mbCurveMesh,'Wardrobe','x',false);
 registerComponent('H-ENVELOPE','4-in curved-round HDHMR bed rest & Roman Tri-Arch wall envelope',groups.headboard,'Headboard','z',true);
 for(const hPart of headboardParts){
  finishNames.set(hPart.mesh.material,hPart.finish);

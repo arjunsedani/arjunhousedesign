@@ -124,29 +124,30 @@
     // =========================================================================
     // 1. LIVING — TV UNIT & POOJA MANDIR ('living')
     // =========================================================================
-    // 1A. DB-HIDDEN (620 x 2560 x 380)
-    add('living', 'DB-HIDDEN (620W)', 'LIV-DB-SIDE', 'DB Cabinet Vertical Sides (L/R)', 2, `${T}mm`, 2560, 361, 0, 1, `380 total - 19mm flush door = 361 D; front -1mm EB`);
-    add('living', 'DB-HIDDEN (620W)', 'LIV-DB-TB', 'DB Cabinet Top & Bottom', 2, `${T}mm`, 620 - T2, 361, 0, 1, `ICW 620 - ${T2} = ${620 - T2}; front -1mm EB`);
-    add('living', 'DB-HIDDEN (620W)', 'LIV-DB-SHF', 'DB Adjustable Interior Shelves', 4, `${T}mm`, 620 - T2 - 1, 330, 0, 1, `ICW - 1mm slip tolerance; 30mm recessed for DB box`);
-    add('living', 'DB-HIDDEN (620W)', 'LIV-DB-BACK', 'DB Removable Service Back', 1, `${BACK_T}mm`, 2556, 616, 0, 0, `Service cutout back around electrical DB`);
-    add('living', 'DB-HIDDEN (620W)', 'LIV-DB-DOOR', 'DB Fluted Concealment Full Shutter', 1, `${T}mm`, 2556, 616, 2, 2, `620 - 4mm side gap, 2560 - 4mm H gap; 4E 1mm EB`, true, '110° Concealed Hinges + Fluting');
+    // 1A. DB-HIDDEN (870 x 2560 x 340 behind 1050 MD Door Swing — Merino 14661 Walnut)
+    add('living', 'DB-HIDDEN (870W)', 'LIV-DB-SIDE', 'DB Cabinet Vertical Sides (L/R)', 2, `${T}mm`, 2560, 321, 0, 1, `340 total - 19mm flush door = 321 D; seamless w/ upper tinted glass; front -1mm EB`);
+    add('living', 'DB-HIDDEN (870W)', 'LIV-DB-TB', 'DB Cabinet Top & Bottom', 2, `${T}mm`, 870 - T2, 321, 0, 1, `ICW 870 - ${T2} = ${870 - T2}; front -1mm EB`);
+    add('living', 'DB-HIDDEN (870W)', 'LIV-DB-SHF', 'DB Adjustable Interior Shelves', 4, `${T}mm`, 870 - T2 - 1, 290, 0, 1, `ICW - 1mm slip tolerance; recessed for DB box`);
+    add('living', 'DB-HIDDEN (870W)', 'LIV-DB-BACK', 'DB Removable Service Back', 1, `${BACK_T}mm`, 2556, 866, 0, 0, `Service cutout back around electrical DB`);
+    add('living', 'DB-HIDDEN (870W)', 'LIV-DB-DOOR', 'DB Merino 14661 Walnut Concealment Twin Shutters (L/R)', 2, `${T}mm`, 2556, 431, 2, 2, `870/2 - 4mm gap = 431W twin shutters behind 1050 MD; 4E 1mm EB`, true, '110° Concealed Hinges + Fluting');
 
-    // 1B. TV-TALL-GLASS (600 x 2560 x 380)
-    add('living', 'TV-TALL-GLASS (600W)', 'LIV-GLS-SIDE', 'Tall Display Vertical Sides (L/R)', 2, `${T}mm`, 2560, 360, 0, 1, `380 total - 20mm alum frame = 360 D; front -1mm EB`);
-    add('living', 'TV-TALL-GLASS (600W)', 'LIV-GLS-TB', 'Tall Display Top & Bottom', 2, `${T}mm`, 600 - T2, 360, 0, 1, `ICW 600 - ${T2} = ${600 - T2}; front -1mm EB`);
-    add('living', 'TV-TALL-GLASS (600W)', 'LIV-GLS-BACK', 'Tall Display Walnut Back Panel', 1, `${BACK_T}mm`, 2556, 596, 0, 0, `4mm perimeter inset + LED channel groove`);
+    // 1B. TV-TALL-GLASS (305 / 1 ft x 1960 x 340 — starts above floating credenza at Y=600, seamless with DB-HIDDEN)
+    add('living', 'TV-TALL-GLASS (305W / Y600..2560)', 'LIV-GLS-SIDE', '1-Ft Upper Display Vertical Sides (L/R)', 2, `${T}mm`, 1960, 320, 0, 1, `340 total - 20mm door frame = 320 D; starts above credenza at Y=600; front -1mm EB`);
+    add('living', 'TV-TALL-GLASS (305W / Y600..2560)', 'LIV-GLS-TB', '1-Ft Upper Display Top & Bottom', 2, `${T}mm`, 305 - T2, 320, 0, 1, `ICW 305 - ${T2} = ${305 - T2}; front -1mm EB`);
+    add('living', 'TV-TALL-GLASS (305W / Y600..2560)', 'LIV-GLS-BACK', '1-Ft Upper Display Walnut Back Panel', 1, `${BACK_T}mm`, 1956, 301, 0, 0, `4mm perimeter inset + LED channel groove`);
 
-    // 1C. TV-WAVE BACK WALL (2700 x 1960 = 3x 900W modules -> CNC HDHMR Cutout)
-    add('living', 'TV-WAVE-WALL (2700W)', 'LIV-WAVE-BASE', 'TV Unit Wavy Wall Sub-Back Panel (HDHMR)', 3, 'HDHMR', 1960, 900, 0, 0, `3 equal 900mm modules across 2700W (HDHMR sub-back)`);
-    add('living', 'TV-WAVE-WALL (2700W)', 'LIV-WAVE-CNC', 'TV Unit 3D Wavy CNC Relief Panel (HDHMR)', 3, 'HDHMR', 1960, 900, 2, 2, `3x 900W CNC wavy carved HDHMR; -2mm EB perimeter`, true);
+    // 1C. TV-WAVE BACK WALL (3300 x 1960 = 3x 1100W modules -> CNC HDHMR Cutout)
+    add('living', 'TV-WAVE-WALL (3300W)', 'LIV-WAVE-BASE', 'TV Unit Wavy Wall Sub-Back Panel (HDHMR)', 3, 'HDHMR', 1960, 1100, 0, 0, `3 equal 1100mm modules across 3300W right of 1-ft upper glass (HDHMR)`);
+    add('living', 'TV-WAVE-WALL (3300W)', 'LIV-WAVE-CNC', 'TV Unit 3D Wavy CNC Relief Panel (HDHMR)', 3, 'HDHMR', 1960, 1100, 2, 2, `3x 1100W CNC wavy carved HDHMR; -2mm EB perimeter`, true);
 
-    // 1D. TV-FLOATING CREDENZA (2700W x 380H x 420D) + 4x 600mm Drawers
-    add('living', 'TV-FLOATING (2700W)', 'LIV-TV-TOPBOT', 'Floating Credenza Top & Bottom Carcass', 2, `${T}mm`, 2700, 401, 0, 1, `2400 rect + 300 R190 curved right end; 420 - 19 front = 401 D`);
-    add('living', 'TV-FLOATING (2700W)', 'LIV-TV-ENDL', 'Floating Credenza Left End Side', 1, `${T}mm`, 401, 380 - T2, 1, 0, `Captive between Top/Bot (${380 - T2}H); front -1mm EB`);
-    add('living', 'TV-FLOATING (2700W)', 'LIV-TV-DIV', 'Credenza Internal Bay Vertical Dividers', 4, `${T}mm`, 398, 380 - T2, 1, 0, `4x 600mm drawer bays; Height 380 - ${T2} = ${380 - T2}`);
-    add('living', 'TV-FLOATING (2700W)', 'LIV-TV-BACK', 'Credenza Recessed Wall-Mount Back', 1, `${BACK_T}mm`, 2400, 376, 0, 0, `Wall cleat French-mount Zone 0..2400`);
-    const tvBayICW = (2400 - 5 * T) / 4; // 581.25 -> 581
-    addTelescopicDrawer('living', 'TV-FLOATING (2700W)', 'LIV-TV-DRW', 4, 600, 4, 344, 350, 260, 'TV Credenza');
+    // 1D. TV-FLOATING CREDENZA (3600W x 380H x 420D — Merino 22261 MR+ TM Ecru: 300L R140 + 5x 600 Drawers + 300R R190)
+    add('living', 'TV-FLOATING (3600W / 5-Drw)', 'LIV-TV-TOPBOT', 'Floating Credenza 5-Bay Top & Bottom Carcass (3000W)', 2, `${T}mm`, 3000, 401, 0, 1, `5x600 rectangular bay top/bottom (3000W, joins L/R curved ends); 420 - 19 front = 401 D`);
+    add('living', 'TV-FLOATING (3600W / 5-Drw)', 'LIV-TV-CURVETB', 'Dual-Curved Waterfall End Top/Bottom Plates (L & R)', 4, `${T}mm`, 300, 401, 0, 1, `2 top + 2 bottom plates for 300mm L (R140) & 300mm R (R190) curved ends`);
+    add('living', 'TV-FLOATING (3600W / 5-Drw)', 'LIV-TV-CURVERIB', 'Dual-Curved End Internal Vertical Ribs (L/R Ends)', 4, `${T}mm`, 380 - T2, 340, 0, 0, `2 ribs per 300mm curved waterfall end (L & R); kerf-bent skin wrap`);
+    add('living', 'TV-FLOATING (3600W / 5-Drw)', 'LIV-TV-DIV', 'Credenza Outer Bay End & Internal Vertical Dividers', 6, `${T}mm`, 398, 380 - T2, 1, 0, `2 bay ends + 4 dividers across 3000W (5x 600mm bays); H 380 - ${T2} = ${380 - T2}`);
+    add('living', 'TV-FLOATING (3600W / 5-Drw)', 'LIV-TV-BACK', 'Credenza Recessed Wall-Mount Back', 1, `${BACK_T}mm`, 3000, 376, 0, 0, `Wall cleat French-mount across 3000 5-drawer carcass`);
+    const tvBayICW = (3000 - 6 * T) / 5; // 577.2 -> 577
+    addTelescopicDrawer('living', 'TV-FLOATING (3600W / 5-Drw)', 'LIV-TV-DRW', 5, 600, 4, 344, 350, 260, 'TV Credenza');
     // Fix TV internal box cross-width inside 581mm ICW rather than 596mm outer facia
     const tvDrwStartIdx = items.length - 4;
     items[tvDrwStartIdx + 2].finL = r1(tvBayICW - TELESCOPIC_GAP - T2);
@@ -210,27 +211,26 @@
       add('kitchen', `${id} Elevator Cab (${w}W)`, `KIT-${id}-BACK`, `${id} BWP Back Panel`, 1, `${BACK_T}mm`, 776, w - 10, 0, 0, `Fixed screw back`);
     }
 
-    // G1 & G2 Handleless Grocery Cabinets (2x 900W) & W1 (750W)
-    add('kitchen', 'G1/G2 Grocery (2x 900W)', 'KIT-G-SIDE', 'Grocery Cab Vertical Sides (2 units)', 4, `${T}mm`, 786, 360, 0, 1, `2 units x 2 sides; front -1mm EB`);
-    add('kitchen', 'G1/G2 Grocery (2x 900W)', 'KIT-G-TB', 'Grocery Cab Top & Bottom (2 units)', 4, `${T}mm`, 900 - T2, 360, 0, 1, `ICW ${900 - T2}`);
-    add('kitchen', 'G1/G2 Grocery (2x 900W)', 'KIT-G-DIV', 'Grocery Central Divider (2 units)', 2, `${T}mm`, 786 - T2, 330, 0, 1, `Clear H ${786 - T2} x 330D`);
-    const gShelfW = Math.floor((900 - 3 * T) / 2); // (900 - 57)/2 = 421.5 -> 421
-    add('kitchen', 'G1/G2 Grocery (2x 900W)', 'KIT-G-SHF', 'Grocery Pantry Shelves (6 per unit)', 12, `${T}mm`, gShelfW, 330, 0, 1, `Half-bay clear ${(900 - 3 * T) / 2}mm slip-fit; front -1mm EB`);
-    add('kitchen', 'G1/G2 Grocery (2x 900W)', 'KIT-G-DOOR', 'Grocery Handleless Doors (Push-to-Open)', 4, `${T}mm`, 782, 446, 2, 2, `900/2 - 4 = 446W; 4E 1mm EB`, true);
-    add('kitchen', 'G1/G2 Grocery (2x 900W)', 'KIT-G-BACK', 'Grocery Cab Back Panels', 2, `${BACK_T}mm`, 890, 776, 0, 0, `Concealed wall back`);
+    // G1 & G2 Sage Green Fluted-Glass Cabinets (2x 900W w/ 2 Pull-Down Elevator Racks) & W1 (750W)
+    add('kitchen', 'G1/G2 Fluted + Pull-Down (2x 900W)', 'KIT-G-SIDE', 'G1/G2 Vertical Sides (2 units, Sage Green Merino)', 4, `${T}mm`, 786, 360, 0, 1, `2 units x 2 sides; front -1mm EB`);
+    add('kitchen', 'G1/G2 Fluted + Pull-Down (2x 900W)', 'KIT-G-TB', 'G1/G2 Top & Bottom (2 units)', 4, `${T}mm`, 900 - T2, 360, 0, 1, `ICW ${900 - T2} housing 2x Pull-Down Dish/Bowl Racks`);
+    add('kitchen', 'G1/G2 Fluted + Pull-Down (2x 900W)', 'KIT-G-SHAKER-STILE', 'Fluted-Glass Shaker Door Stiles (4 Doors = 8x)', 8, `${T}mm`, 782, 52, 2, 2, `Merino Sage Green 52W vertical frame stiles w/ 4mm fluted glass groove`, true);
+    add('kitchen', 'G1/G2 Fluted + Pull-Down (2x 900W)', 'KIT-G-SHAKER-RAIL', 'Fluted-Glass Shaker Door Top/Bot Rails (4 Doors = 8x)', 8, `${T}mm`, 342, 52, 2, 2, `446W door - 2x52 stiles = 342W Merino Sage Green rails + brass pulls`, true);
+    add('kitchen', 'G1/G2 Fluted + Pull-Down (2x 900W)', 'KIT-G-BACK', 'G1/G2 Back Panels', 2, `${BACK_T}mm`, 890, 776, 0, 0, `Concealed wall back`);
 
-    add('kitchen', 'W1 Wall Cabinet (750W)', 'KIT-W1-SIDE', 'W1 Vertical Sides', 2, `${T}mm`, 786, 360, 0, 1, `Front -1mm EB`);
+    add('kitchen', 'W1 Wall Cabinet (750W)', 'KIT-W1-SIDE', 'W1 Vertical Sides (Sage Green Merino)', 2, `${T}mm`, 786, 360, 0, 1, `Front -1mm EB`);
     add('kitchen', 'W1 Wall Cabinet (750W)', 'KIT-W1-TB', 'W1 Top & Bottom', 2, `${T}mm`, 750 - T2, 360, 0, 1, `ICW ${750 - T2}`);
     add('kitchen', 'W1 Wall Cabinet (750W)', 'KIT-W1-SHF', 'W1 Adjustable Shelves', 2, `${T}mm`, 750 - T2 - 1, 330, 0, 1, `ICW - 1mm slip fit`);
-    add('kitchen', 'W1 Wall Cabinet (750W)', 'KIT-W1-DOOR', 'W1 Hinged Shutters (L/R)', 2, `${T}mm`, 782, 371, 2, 2, `750/2 - 4 = 371W; 4E 1mm EB`, true);
+    add('kitchen', 'W1 Wall Cabinet (750W)', 'KIT-W1-DOOR', 'W1 Hinged Shutters (L/R Sage Green Merino)', 2, `${T}mm`, 782, 371, 2, 2, `Merino Sage Green; 750/2 - 4 = 371W; 4E 1mm EB`, true);
     add('kitchen', 'W1 Wall Cabinet (750W)', 'KIT-W1-BACK', 'W1 Back Panel', 1, `${BACK_T}mm`, 776, 740, 0, 0, `Wall mount back`);
 
-    // Kitchen Upper Deep Lofts (L1: 5x620, L2: 2x715, L3: 1x700) -> 640 H x 580 carcass + 20 door
+    // Kitchen Upper Lofts (L1: 5x620 Sage Green Dry @ 380mm FLUSH depth, L2: 2x715 Rear @ 600D, L3: 1x700 Wet @ 600D)
     for (const [id, qty, w] of [['L1', 5, 620], ['L2', 2, 715], ['L3', 1, 700]]) {
-      add('kitchen', `${id} Deep Lofts (${qty}x ${w}W)`, `KIT-${id}-SIDE`, `${id} Loft Sides`, qty * 2, `${T}mm`, 640, 580, 0, 1, `600 total - 20 door = 580D`);
-      add('kitchen', `${id} Deep Lofts (${qty}x ${w}W)`, `KIT-${id}-TB`, `${id} Loft Top & Bottom`, qty * 2, `${T}mm`, w - T2, 580, 0, 1, `ICW ${w - T2}`);
-      add('kitchen', `${id} Deep Lofts (${qty}x ${w}W)`, `KIT-${id}-DOOR`, `${id} Loft Shutters`, qty, `${T}mm`, 636, w - 4, 2, 2, `${w} - 4mm gap; 4E 1mm EB`, true);
-      add('kitchen', `${id} Deep Lofts (${qty}x ${w}W)`, `KIT-${id}-BACK`, `${id} Loft Backs`, qty, `${BACK_T}mm`, w - 10, 630, 0, 0, `Loft back`);
+      const loftBoxD = id === 'L1' ? 360 : 580;
+      add('kitchen', `${id} Lofts (${qty}x ${w}W${id === 'L1' ? ' Sage Green 380D' : ''})`, `KIT-${id}-SIDE`, `${id} Loft Sides`, qty * 2, `${T}mm`, 640, loftBoxD, 0, 1, `${id === 'L1' ? '380 flush same depth as G1/G2/W1 - 20 door = 360D' : '600 total - 20 door = 580D'}`);
+      add('kitchen', `${id} Lofts (${qty}x ${w}W${id === 'L1' ? ' Sage Green 380D' : ''})`, `KIT-${id}-TB`, `${id} Loft Top & Bottom`, qty * 2, `${T}mm`, w - T2, loftBoxD, 0, 1, `ICW ${w - T2} x ${loftBoxD}D`);
+      add('kitchen', `${id} Lofts (${qty}x ${w}W${id === 'L1' ? ' Sage Green 380D' : ''})`, `KIT-${id}-DOOR`, `${id} Loft Shutters${id === 'L1' ? ' (Sage Green Merino)' : ''}`, qty, `${T}mm`, 636, w - 4, 2, 2, `${id === 'L1' ? 'Merino Sage Green dry loft flush 380D; ' : ''}${w} - 4mm gap; 4E 1mm EB`, true);
+      add('kitchen', `${id} Lofts (${qty}x ${w}W${id === 'L1' ? ' Sage Green 380D' : ''})`, `KIT-${id}-BACK`, `${id} Loft Backs`, qty, `${BACK_T}mm`, w - 10, 630, 0, 0, `Loft back`);
     }
 
     // =========================================================================
@@ -250,6 +250,7 @@
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-BACK-758', 'W1..W3 Bay Back Panels', 3, `${BACK_T}mm`, 2548, 777, 0, 0, `3 bays x 8mm BWP back`);
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-BACK-481', 'W4 Bay Back Panel', 1, `${BACK_T}mm`, 2548, 500, 0, 0, `W4 bay back`);
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-7-DOORS', '7 Full-Height Seamless Wardrobe Doors', 7, `${T}mm`, 2544, 403, 2, 2, `2850/7 - 4 = 403.1W; -2mm 4E EB + straighteners`, true, 'Single-Color Merino 27164 LV Ballet (#b18282) all 7 doors (EB 27164LV)');
+    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-CURVE-END', 'Full-Height Wardrobe Curved Entrance End Ribs & Skin (R=180)', 2, `${T}mm`, 2400, 180, 2, 2, `Merino 27164 LV Ballet curved R=180 bullnose end at X=2900..3080 (2400+250 splice to 2650 soffit)`, true);
 
     // 18 Concealed Drawers (4+5+5 = 14x in 758mm bays, 4x in 481mm W4 bay on 480mm runner)
     addTelescopicDrawer('master', 'MB-C1..C4 Drawers (18x)', 'MB-DRW-LG', 14, 758, 38, 203.2, 480, 152, 'W1-W3 Bay');
@@ -306,41 +307,46 @@
     add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-BACK', 'Murphy Structural Back (2x2 Jointed)', 4, `${T}mm`, 1345, Math.round((1500 - T2) / 2), 0, 0, `1462x2690 split 2x2 cleanly for 8x4 sheet`);
     add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-FASCIA', 'Murphy Flush Folding Fascia (2-Pc Biscuit Join)', 2, `${T}mm`, 1950, 649, 2, 2, `Celestial Blue 21082; 1300W split into 2x 649mm base backing; 4E`, true);
     add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-PRINCESS-MEDALLIONS', 'Murphy Princess Round-Round CNC Arch & Concentric Disc Overlays', 2, 'HDHMR', 1770, 575, 2, 2, `CNC scalloped arch + concentric round circles in Flamingo Pink 22134 & Celestial Blue 21082 (4-6mm overlay)`, true);
+    add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-PRINCESS-ALCOVE', 'Murphy Inner Princess Cloud Wing & Concentric Arch Panels', 1, 'HDHMR', 1200, 1180, 2, 2, `Concealed inside-alcove layered Flamingo Pink/Celestial Blue rings + brass tiara crown`, true);
     add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-COT-SD', 'Murphy Cot Frame Long Rails (L/R)', 2, `${T}mm`, 1950, 290, 0, 1, `Heavy frame housing mattress`);
     add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-COT-FB', 'Murphy Cot Frame Head/Foot + Deck', 2, `${T}mm`, 1262, 290, 0, 1, `1300 - ${T2} = 1262`);
     add('bedroom1', 'BR1-WB Murphy Cabinet (1500W)', 'BR1-WB-LOFT-DR', 'Murphy Upper 4 Unified Loft Shutters', 4, `${T}mm`, 576, 371, 2, 2, `All 4 Celestial Blue 21082 (NO checkerboard); 4E 1mm EB`, true);
     add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-ENT-PILLAR', 'Entrance-Side Thick Curved HDHMR Dummy Pillar', 2, 'HDHMR', 2400, 731, 2, 2, `160W x 731D bullnose rounded entrance column beside bed to FC (spliced +290 top)`, true);
 
-    // BR1 Vastu East Window Wall (3550W): NE Study + HDHMR Dummy + Curved-Ends Rectangular Bay Dummy & Loft + SE Mirror Cab & Loft
-    add('bedroom1', 'BR1-T NE Study Desk (875W)', 'BR1-T-TOP', 'Vastu NE Study Desk Working Top', 1, `${T}mm`, 875, 550, 2, 2, `Closed HDHMR dummy above (Y 2110..2690, zero storage above study); 4E`, true);
+    // BR1 Vastu East Window Wall (3550W): NE Study (Open Vastu Wall Above) + Curved-Oak Bay Seat & Loft + SE Pink Chest/Mirror + Pink Bookshelf
+    add('bedroom1', 'BR1-T NE Study Desk (875W)', 'BR1-T-TOP', 'Vastu NE Study Desk Working Top', 1, `${T}mm`, 875, 550, 2, 2, `Open Vastu wall above study (zero loft, shelf, or overhead storage); 4E`, true);
     add('bedroom1', 'BR1-T NE Study Desk (875W)', 'BR1-T-LEG', 'Study Desk L/R End Gables (Bay-Side Curved Ply)', 2, `${T}mm`, 725, 550, 0, 2, `North flat gable + bay-side (Z=875) CNC R=200/R=105 curved front oak ply`, true);
     add('bedroom1', 'BR1-T NE Study Desk (875W)', 'BR1-T-DRW', 'Under-Desk Stationery Drawer Front (Celestial Blue)', 1, `${T}mm`, 839, 110, 2, 2, `Merino 21082 Celestial Blue front; slim 110H pencil drawer`, true);
-    add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-STUDY-HDHMR', 'NE Study Closed HDHMR Upper Dummy Box (875W x 580H)', 2, 'HDHMR', 875, 580, 2, 2, `Flush HDHMR closed dummy fascia + bottom-right curve over Study (Y 2110..2690)`, true);
+    add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-BAY-OAK-ARCH', 'Bay Inner Natural Oak Curved Arch Sleeve & Right-Pier Book Nook', 2, `${T}mm`, 1675, 472, 2, 2, `Warm Natural Oak curved bay lining + 4 illuminated oak display cubby shelves`, true);
     add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-BAY-CURVE-HDR', 'Bay Window Curved Arch Top Surround Header (1800W x 450H)', 1, 'HDHMR', 1800, 450, 2, 2, `Upper curved-corner surround header (Y=1675..2125) CNC-routed + LED groove`, true);
     add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-BAY-CURVE-LEG', 'Bay Window Front Vertical Jamb Fascia Trims (L/R)', 2, 'HDHMR', 1225, 85, 2, 2, `Biscuit-joined down-to-seat front fascia strips (Y=450..1675) flush w/ piers`, true);
     add('bedroom1', 'BR1-DM Curvy HDHMR Dummies (Entrance, Study & Bay)', 'BR1-DM-BAY-PIER', 'Bay Seamless Return Jamb Piers (L/R Down to Seat)', 2, 'HDHMR', 1675, 476, 2, 2, `Seamless down-to-seat left/right piers (Y=450..2125) supporting dual backrests`, true);
 
-    add('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-S-TOP', 'Bay Window Seat Bench Top', 1, `${T}mm`, 1800, 500, 2, 1, `450 H incl. Flamingo Pink cushion; front & ends EB`);
-    add('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-S-VERT', 'Bay Seat End Sides & Center Divider', 3, `${T}mm`, 499, 332, 0, 1, `Supports bench & 2 drawers`);
+    add('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-S-TOP', 'Bay Window Seat Bench Top', 1, `${T}mm`, 1800, 500, 2, 1, `450 H incl. Cream Linen cushion; front & ends EB`);
+    add('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-S-VERT', 'Bay Seat End Sides & Center Divider', 3, `${T}mm`, 499, 332, 0, 1, `Supports bench & 2 Chalk Off-White cutout drawers`);
     add('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-S-PLINTH', 'Bay Seat Recessed Plinth', 2, `${T}mm`, 1800, 80, 0, 0, `80mm base`);
-    addTelescopicDrawer('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-SD', 2, 872, 2, 290, 400, 239, 'Window Seat (Celestial Blue)');
+    addTelescopicDrawer('bedroom1', 'BR1-S Bay Window Seat (1800W)', 'BR1-SD', 2, 872, 2, 290, 400, 239, 'Window Seat (Chalk Off-White w/ Pill Cutouts)');
 
-    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-SIDE', 'South-East Mirror Tower Vertical Sides (2092H)', 2, `${T}mm`, 2092, 400, 0, 1, `Swapped to SE corner (Z=2675..3550) under 580 loft; front -1mm EB`);
-    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-SHF', 'Mirror Tower Storage Shelves (7x)', 7, `${T}mm`, 875 - T2, 370, 0, 1, `ICW ${875 - T2}`);
-    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-DOOR', 'Hidden-Mirror Hinged Door Leaf (Flamingo Pink)', 1, `${T}mm`, 1960, 833, 2, 2, `Merino 22134 Flamingo Pink outer + 6mm inside safety mirror`, true);
+    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-SIDE', 'South-East Mirror & Chest Tower Vertical Sides (2092H)', 2, `${T}mm`, 2092, 400, 0, 1, `Swapped to SE corner (Z=2675..3550) under 580 loft; front -1mm EB`);
+    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-SHF', 'Mirror Tower Storage Shelves (5x)', 5, `${T}mm`, 875 - T2, 370, 0, 1, `ICW ${875 - T2}`);
+    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-CHEST-DRW', 'SE Tower 3-Tier Lower Chest Drawers (3x855 + 2x240)', 5, `${T}mm`, 855, 210, 2, 2, `Merino 22134 Flamingo Pink drawers w/ Cloud & Star knobs; 4E`, true);
+    add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-DOOR', 'Active Flamingo Pink Mirror Door + Corner Return Stile', 2, `${T}mm`, 1317, 505, 2, 2, `505W Hinged Mirror Door (clears South Bookshelf) + 336W L-corner Pink Stile`, true);
     add('bedroom1', 'BR1-M SE Mirror Cab (875W)', 'BR1-M-BACK', 'Mirror Tower Back', 1, `${BACK_T}mm`, 2092, 867, 0, 0, `Wall mount back`);
+
+    add('bedroom1', 'BR1-BS South-Wall Pink Arch Bookshelf (420W)', 'BR1-BS-GABLE', 'Full-Height Pink Bookshelf Sides (L/R)', 2, `${T}mm`, 2400, 340, 2, 2, `Merino 22134 Flamingo Pink 2400H + 210mm top arch splice on South wall (X 2780..3200)`, true);
+    add('bedroom1', 'BR1-BS South-Wall Pink Arch Bookshelf (420W)', 'BR1-BS-SHF', 'Bookshelf Interior Shelves & Plinth (7x)', 7, `${T}mm`, 384, 314, 0, 1, `Bright Linen interior shelves for colorful binders, books & planters`);
+    add('bedroom1', 'BR1-BS South-Wall Pink Arch Bookshelf (420W)', 'BR1-BS-ARCH-CROWN', 'Bookshelf Top Arch Cutout Fascia & Stepped Cornice', 2, `${T}mm`, 550, 444, 2, 2, `Flamingo Pink R=156 open top arch + layered crown moulding`, true);
+    add('bedroom1', 'BR1-BS South-Wall Pink Arch Bookshelf (420W)', 'BR1-BS-GLASS-STILES', 'Middle & Lower Shaker Glass Door Frames (2 Tiers)', 4, `${T}mm`, 1000, 48, 2, 2, `Flamingo Pink shaker stiles/rails w/ 6mm clear glass panes & brass knobs`, true);
 
     add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-BAY-TB', 'Bay Rectangular Loft Top & Bottom (1800W)', 2, `${T}mm`, 1800, 400, 0, 1, `Rectangular loft over 1800 bay window (Y=2110..2690)`);
     add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-DRS-TB', 'Dresser Rectangular Loft Top & Bottom (875W)', 2, `${T}mm`, 875, 400, 0, 1, `Rectangular loft over SE 875 mirror dresser (Y=2110..2690)`);
     add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-DIV', 'Rectangular Loft Vertical Dividers', 6, `${T}mm`, 542, 400, 0, 1, `Divides 3x600 bay + 2x437.5 dresser loft compartments`);
-    add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-BAY-DR', 'Bay Rectangular Loft Shutters (3x600W)', 3, `${T}mm`, 576, 596, 2, 2, `All 3 Celestial Blue 21082 (unified, no checkerboard); 4E 1mm EB`, true);
-    add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-DRS-DR', 'SE Dresser Loft Shutters (2x437.5W)', 2, `${T}mm`, 576, 434, 2, 2, `All 2 Celestial Blue 21082 (unified, no checkerboard); 4E 1mm EB`, true);
+    add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-BAY-DR', 'Bay Rectangular Loft Shutters (3x600W Chalk Off-White)', 3, `${T}mm`, 576, 596, 2, 2, `Chalk Off-White matte HDHMR above bay window w/ clean shadow pulls; 4E 1mm EB`, true);
+    add('bedroom1', 'BR1-O Rectangular Bay & Dresser Loft (2675W)', 'BR1-O-DRS-DR', 'SE Dresser Loft Shutters (2x437.5W Flamingo Pink)', 2, `${T}mm`, 576, 434, 2, 2, `Merino 22134 Flamingo Pink matching full-height SE tower + star knobs; 4E`, true);
 
-    // BR1 North Kids Activity Wall (1920W: Cubby Bench + Whiteboard + Chalkboard + LEGO Board)
-    add('bedroom1', 'BR1-ACT North Kids Activity Wall (1920W)', 'BR1-ACT-BENCH-TOP', 'Activity Toy/LEGO Cubby Bench Top', 1, `${T}mm`, 1920, 220, 2, 1, `Low 480H play shelf along North wall clear of study & wardrobe`);
-    add('bedroom1', 'BR1-ACT North Kids Activity Wall (1920W)', 'BR1-ACT-BENCH-DIV', 'Activity Cubby Dividers & End Gables', 4, `${T}mm`, 422, 220, 0, 1, `3 open toy/block bays along 1920W`);
-    add('bedroom1', 'BR1-ACT North Kids Activity Wall (1920W)', 'BR1-ACT-WHITEBOARD', 'Magnetic Whiteboard Framed Backing (Celestial Blue)', 1, `${T}mm`, 760, 700, 2, 2, `700x760 dry-erase magnetic board w/ curved corners + tray`, true);
-    add('bedroom1', 'BR1-ACT North Kids Activity Wall (1920W)', 'BR1-ACT-CHALK-LEGO', 'Chalkboard & 4-Zone LEGO Baseplate Backings (2x)', 2, `${T}mm`, 760, 540, 2, 2, `540x760 Flamingo Pink Chalkboard + 540x760 Oak LEGO Wall`, true);
+    // BR1 North Kids Activity Trio (Open Floor Below: Whiteboard + Arch Chalkboard + LEGO Panel)
+    add('bedroom1', 'BR1-ACT North Kids Activity Wall (Trio)', 'BR1-ACT-WHITEBOARD', 'Magnetic Whiteboard Framed Backing (Celestial Blue)', 1, `${T}mm`, 720, 560, 2, 2, `560x720 dry-erase magnetic board over hot-air balloon wallpaper`, true);
+    add('bedroom1', 'BR1-ACT North Kids Activity Wall (Trio)', 'BR1-ACT-CHALK-LEGO', 'Flamingo Arch Chalkboard & 4-Zone LEGO Panel Backings (2x)', 2, `${T}mm`, 720, 540, 2, 2, `520x720 Flamingo Pink Arch Chalkboard + 540x720 4-Color LEGO Wall`, true);
 
     // =========================================================================
     // 5. BEDROOM 2 — GUEST ROOM ('bedroom2')
@@ -358,7 +364,8 @@
     add('bedroom2', 'BR2-W1..3 Wardrobe (2220W)', 'BR2-W-BACK', 'Wardrobe 3-Bay BWP Back Panels', 3, `${BACK_T}mm`, 2588, 733, 0, 0, `3 bays back`);
     add('bedroom2', 'BR2-W1..3 Wardrobe (2220W)', 'BR2-D-DOORS', 'Wardrobe Full Doors (6x)', 6, `${T}mm`, 2584, 366, 2, 2, `2220/6 - 4 = 366W; 4E 1mm EB`, true);
     add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-U-DIV', 'Used-Clothes Pocket Internal Divider', 1, `${T}mm`, 1400, 565, 0, 1, `Above drawer cap Y=966..2366`);
-    add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-U-DOOR', 'Flush Side-Opening Pocket Shutter', 1, `${T}mm`, 1250, 550, 2, 2, `Entrance-facing pocket door; 4E 1mm EB`, true);
+    add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-U-DOOR', 'Flush Side-Opening Pocket Shutter (clears Curved End)', 1, `${T}mm`, 1250, 375, 2, 2, `Entrance-facing pocket door beside 200mm curved corner; 4E 1mm EB`, true);
+    add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-W-CURVE-END', 'Full-Height Wardrobe Curved Corridor End (R=200)', 2, `${T}mm`, 2400, 200, 2, 2, `Blue-Slate (#a9b8bc) curved R=200 entrance return (2400+290 splice to 2690 FC)`, true);
     add('bedroom2', 'BR2-U/F Pocket & Scribe', 'BR2-F-SCRIBE', 'West Wall-Gap Scribe Filler (80W)', 1, `${T}mm`, 2690, 80, 2, 2, `Closes 2220 -> 2300mm wall gap`, true);
     addTelescopicDrawer('bedroom2', 'BR2-C1..C3 Drawers (13x)', 'BR2-DRW', 13, br2Bay, 40, 203.2, 508, 152, 'BR2 Wardrobe');
 
