@@ -124,12 +124,12 @@
     // =========================================================================
     // 1. LIVING — TV UNIT & POOJA MANDIR ('living')
     // =========================================================================
-    // 1A. DB-HIDDEN (870 x 2560 x 340 behind 1050 MD Door Swing — Merino 14661 Walnut)
+    // 1A. DB-HIDDEN (870 x 2560 x 340 behind 1050 MD Door Swing — Cream Micro-Fluted Merino 22261 Ecru)
     add('living', 'DB-HIDDEN (870W)', 'LIV-DB-SIDE', 'DB Cabinet Vertical Sides (L/R)', 2, `${T}mm`, 2560, 321, 0, 1, `340 total - 19mm flush door = 321 D; seamless w/ upper tinted glass; front -1mm EB`);
     add('living', 'DB-HIDDEN (870W)', 'LIV-DB-TB', 'DB Cabinet Top & Bottom', 2, `${T}mm`, 870 - T2, 321, 0, 1, `ICW 870 - ${T2} = ${870 - T2}; front -1mm EB`);
     add('living', 'DB-HIDDEN (870W)', 'LIV-DB-SHF', 'DB Adjustable Interior Shelves', 4, `${T}mm`, 870 - T2 - 1, 290, 0, 1, `ICW - 1mm slip tolerance; recessed for DB box`);
     add('living', 'DB-HIDDEN (870W)', 'LIV-DB-BACK', 'DB Removable Service Back', 1, `${BACK_T}mm`, 2556, 866, 0, 0, `Service cutout back around electrical DB`);
-    add('living', 'DB-HIDDEN (870W)', 'LIV-DB-DOOR', 'DB Merino 14661 Walnut Concealment Twin Shutters (L/R)', 2, `${T}mm`, 2556, 431, 2, 2, `870/2 - 4mm gap = 431W twin shutters behind 1050 MD; 4E 1mm EB`, true, '110° Concealed Hinges + Fluting');
+    add('living', 'DB-HIDDEN (870W)', 'LIV-DB-DOOR', 'DB Cream Micro-Fluted Merino 22261 Ecru Shutters (L/R)', 2, `${T}mm`, 2556, 431, 2, 2, `870/2 - 4mm gap = 431W twin shutters behind 1050 MD; 4E 1mm EB`, true, '110° Concealed Hinges + Cream Micro-Fluting');
 
     // 1B. TV-TALL-GLASS (305 / 1 ft x 1960 x 340 — starts above floating credenza at Y=600, seamless with DB-HIDDEN)
     add('living', 'TV-TALL-GLASS (305W / Y600..2560)', 'LIV-GLS-SIDE', '1-Ft Upper Display Vertical Sides (L/R)', 2, `${T}mm`, 1960, 320, 0, 1, `340 total - 20mm door frame = 320 D; starts above credenza at Y=600; front -1mm EB`);

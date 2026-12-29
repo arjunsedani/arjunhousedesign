@@ -667,8 +667,9 @@ try {
   // Area Rug in Living Zone
   box(livRoot, 4250, 8, 2500, 2850, 4, 1850, rugMat, true);
 
-  // 2A. DB-HIDDEN: Full-Height Hidden Storage Behind 1050 MD Door (X 180..1050, Z 0..340, Y 0..2560 -> 870 W)
-  const dbCarcass = box(livRoot, 870, 2560, 320, 615, 1280, 160, walnutMat, true);
+  // 2A. DB-HIDDEN: Full-Height Hidden Storage Behind 1050 MD Door (X 180..1050, Z 0..340, Y 0..2560 -> 870 W, Seamless Cream Micro-Fluted Merino 22261 Ecru)
+  const creamMicroFluteMat = mat('#d3c5b4', { roughness: 0.74 });
+  const dbCarcass = box(livRoot, 870, 2560, 320, 615, 1280, 160, beigeCredenzaMat, true);
   box(livRoot, 380, 360, 60, 520, 1780, 35, blackMetal);
   for (const sy of [500, 960, 1420, 2140]) box(livRoot, 834, 18, 290, 615, sy, 160, beigeCredenzaMat);
   const livDbDoorPivot = new THREE.Group();
@@ -676,14 +677,14 @@ try {
   const livDbDoorRightPivot = new THREE.Group();
   livDbDoorRightPivot.position.set(1048, 1280, 322);
   livRoot.add(livDbDoorPivot, livDbDoorRightPivot);
-  const dbDoorMesh = box(livDbDoorPivot, 431, 2556, 19, 215.5, 0, 9.5, walnutMat, true);
-  box(livDbDoorRightPivot, 431, 2556, 19, -215.5, 0, 9.5, walnutMat, true);
-  for (let fx = 24; fx < 415; fx += 32) {
-    box(livDbDoorPivot, 10, 2528, 6, fx, 0, 21, darkWalnutMat);
-    box(livDbDoorRightPivot, 10, 2528, 6, -fx, 0, 21, darkWalnutMat);
+  const dbDoorMesh = box(livDbDoorPivot, 431, 2556, 19, 215.5, 0, 9.5, beigeCredenzaMat, true);
+  box(livDbDoorRightPivot, 431, 2556, 19, -215.5, 0, 9.5, beigeCredenzaMat, true);
+  for (let fx = 12; fx < 420; fx += 14) {
+    box(livDbDoorPivot, 6, 2528, 4, fx, 0, 20, creamMicroFluteMat);
+    box(livDbDoorRightPivot, 6, 2528, 4, -fx, 0, 20, creamMicroFluteMat);
   }
-  registerPart('living', 'DB-HIDDEN', 'Hidden DB Full-Height Cabinet Behind MD Door (870 x 2560 x 340, Merino Walnut)', 'North TV Wall', dbCarcass, '18 mm BWR Ply + Merino 14661 Walnut Seamless Doors', 1, [870, 2560, 340], true);
-  registerPart('living', 'DB-DOOR', 'Seamless Fluted Merino Walnut Twin DB Shutters (2x 431 x 2556 x 19)', 'North TV Wall', dbDoorMesh, '19 mm BWR Ply + Merino 14661 Glaston Walnut Flutes', 2, [431, 2556, 19]);
+  registerPart('living', 'DB-HIDDEN', 'Hidden DB Full-Height Cabinet Behind MD Door (870 x 2560 x 340, Cream Micro-Fluted)', 'North TV Wall', dbCarcass, '18 mm BWR Ply + Merino 22261 Ecru Seamless Doors', 1, [870, 2560, 340], true);
+  registerPart('living', 'DB-DOOR', 'Seamless Cream Micro-Fluted Twin DB Shutters (2x 431 x 2556 x 19)', 'North TV Wall', dbDoorMesh, '19 mm BWR Ply + Merino 22261 Ecru Cream Micro-Flutes', 2, [431, 2556, 19]);
 
   // 2B. TV-FLOATING: Merino 22261 Ecru Dual-Curved 5-Drawer Credenza (X 1050..4650 = 3600 W, Y 220..600)
   const credenzaCarcass = box(livRoot, 3000, 380, 400, 2850, 410, 200, beigeCredenzaMat, true);
@@ -2231,26 +2232,26 @@ try {
       ],
       schedule: [
         ['Room Dimensions', '8,975 x 3,300 x 2,790 mm'],
-        ['North TV Wall', '870 DB (14661 Walnut) + Seamless 305 Glass (Y 600–2560) + 3,600 TV'],
+        ['North TV Wall', '870 Cream Micro-Flute DB (22261 Ecru) + 305 Glass (Y 600–2560) + 3,600 TV'],
         ['Merino Ecru Credenza', '3,600 W (22261 Ecru: 300L + 5x 600 + 300R R190) + Electrical'],
         ['Vastu East-Wall Mandir', '590 Z x 580 X x 2,120 H (Rotated -90 deg on East wall, Pray East)'],
         ['West-Corner Halo Leaf Wall', 'Clean Ivory Plaster (No Storage) + R1220 Halo Disc & 7 Leaves (West)'],
         ['Cloud Bubble L-Sofa-Cum-Bed', '3,450 W (55 cm Back, 80 cm Seat, 25 cm Right Arm, Movable West Modules)'],
-        ['Marble Dining Table', '1,950 x 1,050 mm oval + 6 brown-polish chairs']
+        ['Marble Dining Table', '1,050 W x 1,950 L (90 deg N–S) + 6 brown-polish chairs']
       ],
       toggles: [
         { id: 'liv-close-main-door', label: 'Close Main Entrance Door (MD)', default: true },
         { id: 'liv-db-glass', label: 'Open Hidden DB & Tall Glass Door' },
-        { id: 'liv-tv-drawers', label: 'Open 4x 600mm Beige TV Drawers' },
+        { id: 'liv-tv-drawers', label: 'Open 5x 600mm Cream TV Drawers' },
         { id: 'liv-pooja-gates', label: 'Open White CNC Mandir Gates' },
         { id: 'liv-pooja-pullouts', label: 'Extend Pooja Sitting Table, Tray & Box' },
         { id: 'liv-sleeper-beds', label: 'Club West Bubble Modules into TV Bed' },
         { id: 'liv-headrests', label: 'Raise 4x Win Star Headrests' }
       ],
       swatches: [
-        { color: '#dfd3c4', label: 'Merino 22261 Ecru Credenza' },
-        { color: '#6b4b35', label: 'Merino 14661 Glaston Walnut' },
-        { color: '#a88972', label: 'Cloud Bubble Taupe-Mocha Sofa' },
+        { color: '#dfd3c4', label: 'Merino 22261 Ecru (DB Micro-Flute & TV)' },
+        { color: '#6f5848', label: 'Merino 22237 Truffle Glass Frame' },
+        { color: '#c98e2f', label: 'Warm Golden Ochre Cloud Boucle Sofa' },
         { color: '#b85435', label: 'Burnt Terracotta Pillows' },
         { color: '#f9f7f2', label: 'Vastu East-Wall Mandir' }
       ],
