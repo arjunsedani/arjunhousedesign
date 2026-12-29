@@ -4,20 +4,20 @@
     1: {
       name: 'Bedroom 1', width: 3630, length: 3560, entryWidth: 3790,
       outline: [[0, 0], [3630, 0], [3630, 3560], [-160, 3560], [-160, 2625], [0, 2625]],
-      window: {side: 'east', start: 875, width: 1800, sill: 910, height: 1200},
+      window: {side: 'east', start: 875, width: 1675, sill: 910, height: 1200},
       entrance: {hinge: [-160, 3560], width: 935, closed: -Math.PI / 2, open: 0},
       wardrobe: {position: [0, 920], rotation: Math.PI / 2, width: 880, bays: 1},
       bed: {x: 520, z: 2360, rotation: Math.PI / 2, width: 1300, mattress: 1220, length: 1950, mattressLength: 1880},
-      seat: {position: [3630, 875], rotation: -Math.PI / 2, width: 1800},
-      dresser: {position: [3630, 2675], rotation: -Math.PI / 2, width: 875},
+      seat: {position: [3630, 875], rotation: -Math.PI / 2, width: 1675},
+      dresser: {position: [3630, 2550], rotation: -Math.PI / 2, width: 1000},
       study: {position: [3630, 0], rotation: -Math.PI / 2, width: 875},
       overview: [1900, 6600, 8600], entryCamera: [350, 1650, 3250], entryTarget: [2350, 1250, 1100],
       wardrobeCamera: [2250, 1550, 1100], bedCamera: [1750, 1450, 3450], seatCamera: [900, 1400, 1850],
       palette: {front: '#6e93b3', panel: '#dfa1ab', fabric: '#f0cad2', accent: '#dfa1ab'},
-      roomNote: '3630 x 3560 nominal room (carpenter east window run 3550 = 875 + 1800 + 875; 2810 slab with 120 curvy perimeter false ceiling -> 2690 soffit). Kids Vastu design aligned to 4-view render in Merino Celestial Blue (21082 #6e93b3), Flamingo Pink (22134 #dfa1ab), Natural Oak & Chalk Cream.',
-      openingNote: 'East wall: NE 875 Flamingo Pink/Oak study + 1800 bay window (Natural Oak curved arch, Chalk Cream bottom drawers, 3 Flamingo Pink loft doors) + SE 875 Dresser (3 Flamingo Pink drawers w/ Blue stars, Dual-Tone Blue/Pink doors, 2 Celestial Blue fluted loft doors). West wall: 880 W1 wardrobe (Pink+Blue drawers, Dual-Tone Blue/Pink doors, 2 Celestial Blue loft doors) + 1500 Murphy bed (4 Flamingo Pink fluted loft doors, Blue alcove back) + 160 Chalk-Fluted entrance dummy.',
+      roomNote: '3630 x 3560 nominal room (carpenter east window run 3550 = 875 NE Study + 1675 Slim-Buffer Bay + 1000 SE Dresser; 2810 slab with 120 curvy perimeter false ceiling -> 2690 soffit). Kids Vastu design aligned to 4-view render in Merino Celestial Blue (21082 #6e93b3), Flamingo Pink (22134 #dfa1ab), Natural Oak & Chalk Cream.',
+      openingNote: 'East wall: NE 875 Flamingo Pink/Oak study + 1675 slim-buffer bay window (45mm Chalk + 30mm Oak curved arch = 1525 inner seat, 3 Flamingo Pink loft doors) + expanded SE 1000 Dresser (3 Flamingo Pink drawers w/ Blue stars, symmetric Blue|Pink|Blue 636W door opening from right, 2 Celestial Blue fluted loft doors). West wall: 880 W1 + 1500 Murphy + 160 Chalk-Fluted dummy.',
       clearances: [['Bed foot to window seat', 640], ['Wardrobe to entry recess', 165], ['West run (880 + 1500)', 2380]],
-      intent: 'Aligned 4-View Kids Room Palette (Merino Celestial Blue 21082 + Flamingo Pink 22134 + Natural Oak + Chalk Cream): West W1 (880) splits cleanly into Celestial Blue loft (Y 2110..2690), Dual-Tone Outer-Blue/Center-Pink fluted doors (Y 572..2090), and Blue/Pink drawers; 1500 Murphy bed features 4 Flamingo Pink fluted loft doors above a Celestial Blue alcove; East Bay window sits under 3 Flamingo Pink loft doors while SE Dresser steps cleanly with 2 Celestial Blue fluted lofts, Dual-Tone Blue/Pink doors & 3 Flamingo Pink drawers with Blue star pulls.'
+      intent: 'Expanded SE Corner & Blue-Pink-Blue Right-Opening Dresser Door: Reduced bay curved arch side buffer from 135mm to 75mm (1675W outer / 1525W inner bench) so SE Dresser-cum-Wardrobe expands from 875mm to 1000mm (Z 2550..3550). The 636W operable mirror/wardrobe door uses symmetric Blue|Pink|Blue fluted panels hinged left (Bay edge) with a right-edge brass pull opening smoothly from the right, clearing the 340D Pink Bookshelf.'
     },
     2: {
       name: 'Bedroom 2', width: 3300, length: 3560, entryWidth: 5185,
@@ -38,6 +38,13 @@
     }
   };
   const config = configurations[roomNumber];
+  const br1Renders = roomNumber === 1 ? [
+    {src: 'renders/bedroom-1/view1-west-murphy-open.jpg', short: 'West (Bed Down)', title: 'View 1 — West Wall: W1 Wardrobe & Murphy Bed (Open)', caption: '880W W1 Wardrobe (Celestial Blue fluted loft, Dual-Tone Outer-Blue / Center-Pink tall doors, Blue + Pink external drawers), 1500W Murphy alcove (4 Flamingo Pink fluted lofts, Blue backing, ribbed Princess headboard) & 160W Chalk Cream fluted entrance dummy pillar.'},
+    {src: 'renders/bedroom-1/view2-west-murphy-foldup.jpg', short: 'West (Bed Up)', title: 'View 2 — West Wall: Murphy Bed Folded-Up Fascia Concept', caption: 'Shows the folded-up Concentric Circle Princess front fascia & clear floor opening; pair with View 1 colors (4 Flamingo Pink Murphy lofts, Dual-Tone Blue/Pink W1 doors, bottom Pink drawer).'},
+    {src: 'renders/bedroom-1/view3-east-bay-study-dresser.jpg', short: 'East Elevation', title: 'View 3 — East Wall: NE Study, Slim-Buffer Bay & SE 1000W Dresser', caption: '875W NE Study (curved Oak gable, backlit floating Oak shelf, zero upper cabinets) + 1675W Slim-Buffer Bay Window (45mm Chalk + 30mm Oak arch, backlit right cubbies, 2 Chalk drawers, 3 Pink lofts in 3D) + 1000W SE Dresser (2 Blue lofts, Blue|Pink|Blue 636W door opening from right, 3 Pink drawers w/ Blue stars).'},
+    {src: 'renders/bedroom-1/view4-north-activity-wall.jpg', short: 'North Activity', title: 'View 4 — North Kids Activity Wall & Transitional Corners', caption: 'Mountain/cloud kids mural with open floor below: Celestial Blue Magnetic Whiteboard, Flamingo Pink Arch Matte Black Chalkboard & 4-Quadrant Pastel LEGO Panel, framed by W1 Left and NE Study + Bay Right.'},
+    {src: 'renders/bedroom-1/view5-se-showcase-overview.jpg', short: 'SE Bookshelf', title: 'View 5 — SE Corner Overview & Flamingo Pink Arch Showcase Bookshelf', caption: 'Shows the 420W x 340D x 2690H Flamingo Pink Arch & Clear Glass Showcase Bookshelf on the South wall right beside the SE 1000W Blue|Pink|Blue Dresser, Slim Bay Window, switchboard wall & entrance door under the 120mm curvy LED false ceiling.'}
+  ] : [];
   const app = document.getElementById('app');
   if (!config) { app.textContent = 'Unknown room configuration.'; return; }
   const spec = {
@@ -58,13 +65,13 @@
   app.innerHTML = `
     <header class="page-header"><div><h1>${config.name} / 04${roomNumber === 1 ? ' / Kids Room' : ' / Guest Room'}</h1><p>${config.width} x ${config.length} mm / Carpenter-measured fitout</p></div><nav aria-label="Room models"><a href="index.html">Overview</a><a href="living-dining.html">Living &amp; Dining</a><a href="bedroom-1.html" ${roomNumber === 1 ? 'aria-current="page"' : ''}>Bedroom 1</a><a href="bedroom-2.html" ${roomNumber === 2 ? 'aria-current="page"' : ''}>Bedroom 2</a><a href="master-bedroom.html">Master bedroom</a><a href="kitchen-design.html">Kitchen</a></nav><div class="revision">CARPENTER MEASURED<br>Revision 04</div></header>
     <div class="workbench"><section class="drawing" aria-label="Room drawing"><div class="toolbar"><select id="view" aria-label="Drawing view"><option value="overview">3D overview</option><option value="entry">Entrance perspective</option><option value="plan">Dimensioned plan</option><option value="wardrobe">Wardrobe elevation</option><option value="bed">Bed / headboard</option><option value="window">Window seat</option><option value="section">Wardrobe section</option><option value="component">Component dimensions</option></select><div class="actions"><button class="icon-button" id="reset" title="Reset room" aria-label="Reset room"><i data-lucide="rotate-ccw"></i></button><button class="icon-button" id="walk" title="Room walkthrough" aria-label="Room walkthrough" aria-pressed="false"><i data-lucide="footprints"></i></button><button class="icon-button" id="png" title="Export current view PNG" aria-label="Export current view PNG"><i data-lucide="camera"></i></button><button class="icon-button" id="print" title="Print coordination drawings" aria-label="Print coordination drawings"><i data-lucide="printer"></i></button></div></div><div id="viewport"><div id="loading" role="status">Loading ${config.name.toLowerCase()}...</div><div class="view-caption" id="view-caption"></div></div><div class="view-footer"><span>Millimetres / X right, Z down the supplied plan</span><span id="view-status" role="status"></span></div></section>
-    <aside><section><h3>Room Schedule</h3><dl><div><dt>Main room</dt><dd>${config.width} x ${config.length}</dd></div><div><dt>Wardrobe W x D</dt><dd>${roomNumber === 1 ? '880 x 610 (2380 w/ bed)' : '2300 overall (2220+80) x 610'}</dd></div><div><dt>Wardrobe doors / bays</dt><dd>${config.wardrobe.bays * 2} main${roomNumber === 1 ? ' (to false ceiling)' : ''} / ${config.wardrobe.bays}</dd></div><div><dt>Slab / cabinet top</dt><dd>${spec.height} / ${spec.soffit}${roomNumber === 2 ? ' (120 FC)' : ' (120 curvy FC)'}</dd></div><div><dt>Loft clear height</dt><dd>${spec.loftClear} (${roomNumber === 1 ? 'Murphy & East lofts' : '1 ft*'})</dd></div><div><dt>Drawers per bay</dt><dd>${roomNumber === 1 ? '2 external (W1)' : '4 / 5 / 4'}*</dd></div><div><dt>Drawer fronts W x H</dt><dd>${roomNumber === 1 ? '876 x 220 (out)' : '676 x 203.2*'}</dd></div><div><dt>${roomNumber === 1 ? 'Wall-bed' : 'Storage-bed'} frame</dt><dd>${spec.bedWidth} x ${spec.bedLength}*</dd></div><div><dt>Mattress</dt><dd>${config.bed.mattress} x ${spec.mattressLength}*</dd></div>${roomNumber === 1 ? '<div><dt>East Vastu window run</dt><dd>875 NE Study + 1800 Bay + 875 SE Mirror</dd></div><div><dt>Curvy HDHMR dummies</dt><dd>Study upper + Bay curved ends + 160 door side</dd></div>' : '<div><dt>Wardrobe clear bay width</dt><dd>716</dd></div><div><dt>Used-clothes side clear</dt><dd>150*</dd></div><div><dt>Mirror / window seat</dt><dd>Removed</dd></div>'}</dl><p class="note">${roomNumber === 1 ? '2810 slab with 120 curvy false ceiling (2690 soffit): W1 wardrobe has 2 external drawers + full-height doors to ceiling, thick curved entrance dummy beside bed, HDHMR study dummy, curved-corner rectangular bay dummy & kids sky wallpaper.' : 'GBR carpenter sheet: 2810 slab with 120 dummy false ceiling (2690 soffit) and 2300 fitted wardrobe run (2220 3-bay carcass + 80 scribe).'}</p></section>
+    <aside><section><h3>Room Schedule</h3><dl><div><dt>Main room</dt><dd>${config.width} x ${config.length}</dd></div><div><dt>Wardrobe W x D</dt><dd>${roomNumber === 1 ? '880 x 610 (2380 w/ bed)' : '2300 overall (2220+80) x 610'}</dd></div><div><dt>Wardrobe doors / bays</dt><dd>${config.wardrobe.bays * 2} main${roomNumber === 1 ? ' (to false ceiling)' : ''} / ${config.wardrobe.bays}</dd></div><div><dt>Slab / cabinet top</dt><dd>${spec.height} / ${spec.soffit}${roomNumber === 2 ? ' (120 FC)' : ' (120 curvy FC)'}</dd></div><div><dt>Loft clear height</dt><dd>${spec.loftClear} (${roomNumber === 1 ? 'Murphy & East lofts' : '1 ft*'})</dd></div><div><dt>Drawers per bay</dt><dd>${roomNumber === 1 ? '2 external (W1)' : '4 / 5 / 4'}*</dd></div><div><dt>Drawer fronts W x H</dt><dd>${roomNumber === 1 ? '876 x 220 (out)' : '676 x 203.2*'}</dd></div><div><dt>${roomNumber === 1 ? 'Wall-bed' : 'Storage-bed'} frame</dt><dd>${spec.bedWidth} x ${spec.bedLength}*</dd></div><div><dt>Mattress</dt><dd>${config.bed.mattress} x ${spec.mattressLength}*</dd></div>${roomNumber === 1 ? '<div><dt>East Vastu window run</dt><dd>875 NE Study + 1675 Bay + 1000 SE Dresser</dd></div><div><dt>Bay curve buffer / Dresser door</dt><dd>75/side -> 636W Blue-Pink-Blue (Right Open)</dd></div>' : '<div><dt>Wardrobe clear bay width</dt><dd>716</dd></div><div><dt>Used-clothes side clear</dt><dd>150*</dd></div><div><dt>Mirror / window seat</dt><dd>Removed</dd></div>'}</dl><p class="note">${roomNumber === 1 ? '2810 slab with 120 curvy false ceiling (2690 soffit): Reduced bay window curved buffer (45 Chalk + 30 Oak) gives SE Dresser-cum-Wardrobe 1000mm width and a symmetric Blue|Pink|Blue 636W door opening from the right.' : 'GBR carpenter sheet: 2810 slab with 120 dummy false ceiling (2690 soffit) and 2300 fitted wardrobe run (2220 3-bay carcass + 80 scribe).'}</p></section>
     <section><h3>Model States</h3><label class="toggle"><input type="checkbox" id="dimensions" checked>Dimensions</label><label class="toggle"><input type="checkbox" id="shell">Full room shell</label><label class="toggle"><input type="checkbox" id="wardrobe-doors">Wardrobe doors open</label><label class="toggle"><input type="checkbox" id="drawers">Wardrobe drawers open</label><label class="toggle"><input type="checkbox" id="bed-storage">${roomNumber === 1 ? 'Wall bed folded up' : 'Bed storage open'}</label><label class="toggle"><input type="checkbox" id="seat-storage">Window seat drawers open</label><label class="toggle"><input type="checkbox" id="dresser-storage">Mirror storage open</label><label class="toggle"><input type="checkbox" id="entry-door" checked>Entrance door open</label><label class="toggle"><input type="checkbox" id="ceiling">Ceiling</label></section>
     <section class="checks-section"><h3>Clearances</h3><dl>${config.clearances.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl><div class="swatches"><span class="swatch"><i style="background:${config.palette.front}"></i>${roomNumber === 1 ? 'Celestial Blue 21082 (#6e93b3)' : 'Matte colour'}</span><span class="swatch"><i style="background:${config.palette.panel}"></i>${roomNumber === 1 ? 'Flamingo Pink 22134 (#dfa1ab)' : 'Accent'}</span><span class="swatch"><i style="background:#c49e74"></i>Oak</span></div><div class="checks"><output id="checks" role="status">Checks pending</output><small id="render-status">Renderer pending</small></div><p class="note">${roomNumber === 1 ? 'Kids room aligned to 4-view design: W1 wardrobe (Celestial Blue loft, Dual-Tone Outer-Blue/Center-Pink doors, Blue+Pink drawers), Murphy bed (4 Flamingo Pink fluted loft doors over Blue alcove), Bay window (Oak curved arch, Chalk Cream drawers, 3 Flamingo Pink lofts) & SE Dresser (2 Blue lofts, Dual-Tone doors, 3 Pink drawers w/ Blue stars).' : 'Full wardrobe drawer extension leaves standing gap to bed; existing north window retained without bay seat or mirror cabinet.'} Model checks do not certify hardware or accessibility.</p></section></aside></div>
     <section class="doc"><h2>Plan Interpretation</h2><p>${config.roomNote}</p><div class="table-wrap"><table><thead><tr><th>Basis</th><th>Model interpretation / hold</th></tr></thead><tbody><tr><td>Measurement screenshot</td><td>${config.openingNote}</td></tr><tr><td>Revised arrangement</td><td>${config.intent}</td></tr><tr><td>Window wall</td><td>${roomNumber === 1 ? 'Vastu east-wall swap: North-East 875-wide study desk (Z 0..875, 550 deep, top 750, under-desk drawer) beneath a flush closed HDHMR upper dummy panel (Y 2110..2690) and kids sky wallpaper; center 1800-wide bay window seat crowned by a rectangular-with-curved-ends HDHMR dummy pelmet &amp; 3 unified Celestial Blue loft shutters (Y 2110..2690); South-East 875-wide Flamingo Pink hidden-mirror dresser + 2 upper loft doors.' : 'Existing north window only; no bay-seat furniture, overhead window cabinets or separate mirror cabinet. Bed remains X 100-2200, Z 430-2060. Bedside moved to the window end so the west wardrobe drawers can extend without striking it.'}</td></tr><tr><td>Bed and finish</td><td>${roomNumber === 1 ? 'West wall: Celestial Blue 880 wardrobe (2 external drawers Y 105..550 + full-height hinged doors Y 572..2688 up to the 2690 curvy false ceiling, no loft split) + 1500 Celestial Blue Murphy bed (4 unified loft doors 2110..2690) + 160 mm thick curved HDHMR dummy pillar (Z 2460..2620) closing the entrance side of the bed up to ceiling. Frame 1300 x 1950 with 1220 x 1880 mattress; fold pivot 120 clears under the 2110 loft shelf (2070 folded max).' : 'Storage bed 1630 x 2100 with 1524 x 2030 mattress; rounded headboard 1830 W x 2400 H x 100 D. Wardrobe fitted run = 2300 W (2220 three-bay carcass + 80 wall scribe) spanning X 0..2300 under the 120 false ceiling drop (2690 soffit).'}</td></tr><tr><td>Slab / ceiling datum</td><td>Carpenter height 2810 mm. ${roomNumber === 1 ? 'In KBR, a 120 mm curvy perimeter false ceiling drops finished soffits to 2690 mm (`2810 - 120`) so W1 wardrobe doors, Murphy loft, SE dresser loft, entrance dummy pillar, and NE study HDHMR dummy align along one sleek horizon.' : 'In GBR, a 120 mm dummy false ceiling drops finished wardrobe soffit to 2690 mm (2688 mm door tops).'} Confirm slab plumbness and ceiling framing before cutting.</td></tr><tr><td>Factory hold</td><td>Clean fitted appearance does not mean zero mechanical clearance. Retain 2-4 mm door joints and supplier movement tolerances. Verify wall plumb, ceiling framing, anchors, laminate thickness, glazing, edge bands, hinges and runners. Model only, not a cutting release.</td></tr></tbody></table></div></section>
     <section class="doc"><h2>Wardrobe / Internal Schedule</h2><p>${roomNumber === 1 ? '880-wide two-door wardrobe with 2110 main doors, 700-high 2-shutter loft, four 8-inch drawers, pull-down hanging rail and right-side 1500 Murphy cabinet (4 loft shutters).' : '2300-wide (2220 + 80 scribe) three-bay wardrobe, six full-height doors up to 2690 false ceiling soffit and 4 / 5 / 4 drawers with concealed entrance-side used-clothes pocket.'}</p><div class="table-wrap"><table><thead><tr><th>Item</th><th>Proposed size / quantity</th><th>Coordination note</th></tr></thead><tbody><tr><td>Carcass / doors</td><td>${roomNumber === 1 ? '880' : '2220 (+80 scribe = 2300)'} W x 610 D x ${spec.soffit} H; 18 panels, 8 back, 101.6 plinth</td><td>${roomNumber === 1 ? 'Main door height 1986.4 (Y 103.6..2090) + 2 loft doors 714 H (2110..2810); each leaf 436 wide.' : 'Full-height door 2584.4 H under 120 false ceiling drop (2690 soffit); each leaf 366 wide.'}</td></tr><tr><td>Clear bays / lofts</td><td>${roomNumber === 1 ? '1 x 844' : '3 x 716'} clear bay width; loft clear ${spec.loftClear}</td><td>Loft shelf 18 thick, top ${spec.soffit - 18 - spec.loftClear}; roof underside ${spec.soffit - 18}.</td></tr><tr><td>Drawer fronts</td><td>${roomNumber === 1 ? '4 x 804' : '13 x 676'} W x 203.2 H x 18</td><td>207.2 pitch with 4 separation. Outer stack allocation top 948.4, cap 966.4; centre top 1155.6, cap 1173.6.</td></tr><tr><td>Outer shelves / hanging</td><td>${roomNumber === 1 ? 'Pull-down rail 2000 (pivot 1580, 420 arms)' : 'Shelf centres 1170, 1390, 1610; rail 2110 / 2210'}</td><td>${roomNumber === 1 ? 'Pull-down rail clears under the 2110 loft datum (lowered ~1300). Short garments only.' : 'Entrance-end upper clear width reduces by 150 side pocket + 18 divider. Short garments only.'}</td></tr>${roomNumber === 2 ? '<tr><td>Hidden used-clothes pocket</td><td>150 clear X-depth x 565 along Z; starts above cap 966.4</td><td>Side door 550 along Z x ' + ((spec.soffit - spec.board - spec.loftClear - 18) - 1100).toFixed(1) + ' H x 18, Y 1100..' + (spec.soffit - spec.board - spec.loftClear - 18).toFixed(1) + ', flush opaque finish.</td></tr>' : ''}<tr><td>Hardware</td><td>${roomNumber === 1 ? '4' : '13'} pairs nominal 508 runners; ${config.wardrobe.bays * 4} straighteners</td><td>Exact Quadro SKU, hinge swing, notching, depth, loads, clips, safety locks and glass specification remain unapproved. No certified drilling or cutting dimensions.</td></tr></tbody></table></div></section>
     <section class="doc" id="factory"><h2>Component Dimensions / Factory Review</h2><p><strong>MODEL ENVELOPES ONLY / NOT RELEASED FOR CUTTING.</strong> W x H x D are in the component's local axes, not the rotated room axes. Assemblies and their constituent panels must not be added together. Grain direction, joints, edge-band deductions, laminate thickness, glass rebates and hardware machining are not defined.</p><div class="part-controls"><select id="part-select" aria-label="Component"></select><button id="inspect-part"><i data-lucide="box"></i>Inspect</button><button id="parts-csv"><i data-lucide="download"></i>Dimensions CSV</button></div><p id="part-size" role="status"></p><div class="table-wrap"><table id="parts-table"><thead><tr><th>ID / module / component</th><th>Type / quantity</th><th>Model W x H x D</th><th>Finish / release</th></tr></thead><tbody id="part-rows"></tbody></table></div></section>
-    <section class="doc"><h2>Reference Direction</h2><p>Original images alongside the proposed model. Perspective renders are not dimensioned shop drawings.</p><div class="reference-grid"><figure><a href="bedroom${roomNumber}-1.png"><img src="bedroom${roomNumber}-1.png" alt="Bedroom ${roomNumber} first supplied design reference" loading="lazy"></a><figcaption>Bedroom ${roomNumber} / supplied reference 1</figcaption></figure><figure><a href="bedroom${roomNumber}-2.png"><img src="bedroom${roomNumber}-2.png" alt="Bedroom ${roomNumber} second supplied design reference" loading="lazy"></a><figcaption>Bedroom ${roomNumber} / supplied reference 2</figcaption></figure></div></section>
+    <section class="doc" id="real-renders"><h2>${roomNumber === 1 ? 'Real Colored Room Renders (Carpenter Visual Guide)' : 'Reference Direction'}</h2><p>${roomNumber === 1 ? 'Photorealistic architectural views matching Merino Celestial Blue (21082), Flamingo Pink (22134), Natural Oak & Chalk Cream finishes across every wall. Click any render to open the full-screen viewer, or click <strong>Real Views (5)</strong> in the top bar.' : 'Original images alongside the proposed model. Perspective renders are not dimensioned shop drawings.'}</p>${roomNumber === 1 ? `<p class="part-controls"><button type="button" id="open-render-gallery"><i data-lucide="images"></i>Preview All ${br1Renders.length} Real Views</button></p><div class="reference-grid br1-gallery">${br1Renders.map((render, idx) => `<figure class="render-card"><a href="${render.src}" data-render-index="${idx}"><img src="${render.src}" alt="${render.title}" loading="lazy"></a><figcaption><strong>${render.title}</strong><br>${render.caption}</figcaption></figure>`).join('')}</div>` : `<div class="reference-grid"><figure><a href="bedroom${roomNumber}-1.png"><img src="bedroom${roomNumber}-1.png" alt="Bedroom ${roomNumber} first supplied design reference" loading="lazy"></a><figcaption>Bedroom ${roomNumber} / supplied reference 1</figcaption></figure><figure><a href="bedroom${roomNumber}-2.png"><img src="bedroom${roomNumber}-2.png" alt="Bedroom ${roomNumber} second supplied design reference" loading="lazy"></a><figcaption>Bedroom ${roomNumber} / supplied reference 2</figcaption></figure></div>`}</section>
     <footer>Revision 03 / Interactive HTML model, not a native SketchUp file. Three.js and icons load from the internet. <a href="floor%20plan%20measurement.pdf">Floor-plan source</a></footer>`;
   const loading = document.getElementById('loading');
   document.getElementById('dresser-storage').closest('section').insertAdjacentHTML('beforeend', `<div ${roomNumber === 2 ? 'hidden' : ''}><label class="toggle"><input type="checkbox" id="pull-down">Lower W1 hanging rail</label><label class="toggle" hidden><input type="checkbox" id="study-glass">Open study glass</label><label class="toggle"><input type="checkbox" id="loft-doors">Open bed &amp; bay/dresser lofts</label></div>`);
@@ -214,8 +221,8 @@
       wallSegment([0, -50], [3630, -50]); wallSegment([-50, 0], [-50, 2625]);
       wallSegment([-160, 3610], [3630, 3610]); wallSegment([-160, 2625], [0, 2625]);
       wallSegment([-210, 2625], [-210, 3560], 2250);
-      wallSegment([3680, 0], [3680, 875]); wallSegment([3680, 2675], [3680, 3560]);
-      wallSegment([3680, 875], [3680, 2675], 0, 910); wallSegment([3680, 875], [3680, 2675], 2110);
+      wallSegment([3680, 0], [3680, 875]); wallSegment([3680, 2550], [3680, 3560]);
+      wallSegment([3680, 875], [3680, 2550], 0, 910); wallSegment([3680, 875], [3680, 2550], 2110);
     } else {
       wallSegment([-50, 0], [-50, 3560]); wallSegment([0, 3610], [5185, 3610]);
       wallSegment([3350, 0], [3350, 2625]); wallSegment([0, -50], [750, -50]); wallSegment([2600, -50], [3300, -50]);
@@ -527,15 +534,15 @@
     for (const sideX of [9, seatWidth / 2, seatWidth - 9]) box(seat, 18, 332, 500, sideX, 246, 250, 'oak', 'Seat side / divider', 'S');
     box(seat, seatWidth, 18, 500, seatWidth / 2, 403, 250, 'oak', 'Seat top', 'S');
     box(seat, seatWidth - 12, 38, 488, seatWidth / 2, 431, 250, 'linen');
-    for (const [bx, rotZ] of [[138, 0.11], [seatWidth - 138, -0.11]]) {
-      const sideBack = box(seat, 105, 420, 400, bx, 660, 245, 'linen', 'Bay window padded side backrest', 'S');
+    for (const [bx, rotZ] of [[105, 0.11], [seatWidth - 105, -0.11]]) {
+      const sideBack = box(seat, 85, 420, 400, bx, 660, 245, 'linen', 'Bay window padded side backrest', 'S');
       sideBack.rotation.z = rotZ;
-      const bolster = new THREE.Mesh(new THREE.CylinderGeometry(58, 58, 340, 16), finishes.blue);
+      const bolster = new THREE.Mesh(new THREE.CylinderGeometry(52, 52, 340, 16), finishes.blue);
       bolster.rotation.x = Math.PI / 2;
-      bolster.position.set(bx + (rotZ > 0 ? 46 : -46), 515, 245);
+      bolster.position.set(bx + (rotZ > 0 ? 42 : -42), 515, 245);
       seat.add(bolster);
     }
-    for (const [pz, pf] of [[280, 'pink'], [440, 'blue'], [1360, 'blue'], [1520, 'pink']]) box(seat, 230, 155, 130, pz, 530, 180, pf);
+    for (const [pz, pf] of [[240, 'pink'], [400, 'blue'], [1275, 'blue'], [1435, 'pink']]) box(seat, 220, 155, 130, pz, 530, 180, pf);
     for (let index = 0; index < 2; index++) drawer(seat, 'SD', seatWidth / 2 - 30, 91, seatWidth * (index ? .75 : .25), 485, 350, seatDrawers, 290, 400, 'dummy');
     footprint(seat, seatWidth, 520, 'Window seat including pulls');
     }
@@ -548,28 +555,25 @@
     for (const sideX of [9, mirrorWidth - 9]) box(dresser, 18, mirrorH, 400, sideX, mirrorH / 2, 200, 'oak', 'Mirror cabinet side', 'M');
     box(dresser, mirrorWidth - 36, mirrorH, 8, mirrorWidth / 2, mirrorH / 2, 4, 'oak', 'Mirror cabinet back', 'M');
     for (const shelfY of [760, 1110, 1460, 1810, mirrorH - 9]) box(dresser, mirrorWidth - 36, 18, 370, mirrorWidth / 2, shelfY, 193, 'oak', 'Mirror storage shelf', 'M');
-    // Lower 3-Tier Flamingo Pink Chest Drawers (Y 0..760) with Celestial Blue Star Pulls
-    for (const [dy, dh, kx] of [[10, 240, 145], [258, 240, 145], [506, 240, 145]]) {
+    // Lower 3-Tier Flamingo Pink Chest Drawers (Y 0..760) with Celestial Blue Star Pulls across 1000W
+    for (const [dy, dh, kx] of [[10, 240, 185], [258, 240, 185], [506, 240, 185]]) {
       box(dresser, mirrorWidth - 20, dh, 20, mirrorWidth / 2, dy + dh / 2, 408, 'pink', 'Dresser chest drawer front (Flamingo Pink)', 'M');
       for (const nx of [mirrorWidth / 2 - kx, mirrorWidth / 2 + kx]) box(dresser, 42, 42, 16, nx, dy + dh / 2, 424, 'blue');
     }
-    // Dual-Tone Outer Celestial Blue + Inner Flamingo Pink Fluted Doors (Y 775..2092)
-    const activeMirrorW = 505, midDoorH = mirrorH - 775;
-    box(dresser, 336, midDoorH, 20, 700, 775 + midDoorH / 2, 405, 'blue', 'Dresser SE L-corner outer Blue/inner Pink fluted stile', 'M');
-    box(dresser, 178, midDoorH - 4, 6, 621, 775 + midDoorH / 2, 417, 'pink');
-    for (let fx = 542; fx < 860; fx += 22) box(dresser, 5, midDoorH - 16, 4, fx, 775 + midDoorH / 2, 420, fx < 710 ? 'pink' : 'blue');
-    box(dresser, 12, 340, 24, 560, 775 + midDoorH * 0.45, 426, 'brass');
-    dresser.add(mirrorPivot); mirrorPivot.position.set(527, 775, 405);
-    const mirrorCenter = -activeMirrorW / 2;
-    box(mirrorPivot, activeMirrorW, midDoorH, 20, mirrorCenter, midDoorH / 2, 0, 'blue', 'Dresser Mirror door Dual-Tone Blue/Pink', 'M');
-    box(mirrorPivot, 340, midDoorH - 4, 6, -170, midDoorH / 2, 12, 'pink');
-    for (let fx = 16; fx < activeMirrorW - 10; fx += 22) box(mirrorPivot, 5, midDoorH - 16, 4, -fx, midDoorH / 2, 15, fx < 340 ? 'pink' : 'blue');
-    box(mirrorPivot, 12, 340, 24, -40, midDoorH * 0.45, 22, 'brass');
+    // Operable 636W Door (X = 22..658) Hinged LEFT & OPENING FROM RIGHT in Symmetric BLUE | PINK | BLUE Fluted Layout + 335W Recessed Corner Return
+    const activeMirrorW = 636, midDoorH = mirrorH - 775;
+    box(dresser, 330, midDoorH, 20, 830, 775 + midDoorH / 2, 405, 'pink', 'Dresser SE corner blind pocket return behind bookshelf', 'M');
+    dresser.add(mirrorPivot); mirrorPivot.position.set(22, 775, 405);
+    const mirrorCenter = activeMirrorW / 2;
+    box(mirrorPivot, activeMirrorW, midDoorH, 20, mirrorCenter, midDoorH / 2, 0, 'blue', 'Dresser Mirror door Blue-Pink-Blue (Right-Opening)', 'M');
+    box(mirrorPivot, 336, midDoorH - 4, 6, mirrorCenter, midDoorH / 2, 12, 'pink');
+    for (let fx = 16; fx < activeMirrorW - 10; fx += 22) box(mirrorPivot, 5, midDoorH - 16, 4, fx, midDoorH / 2, 15, (fx > 150 && fx < 486) ? 'pink' : 'blue');
+    box(mirrorPivot, 12, 340, 24, activeMirrorW - 36, midDoorH * 0.45, 22, 'brass');
     hiddenMirror = box(mirrorPivot, activeMirrorW - 24, midDoorH - 24, 6, mirrorCenter, midDoorH / 2, -13, 'mirror', 'Hidden inside-face mirror', 'M');
     footprint(dresser, mirrorWidth, 421, 'Mirror storage');
     // Colorful Flamingo Pink Full-Height Arch Bookshelf on South Wall Adjacent to SE Dresser (420 W x 340 D x 2690 H, X 2780..3200, Z 3220..3560)
     const bs = new THREE.Group();
-    bs.position.set(885, 0, 430);
+    bs.position.set(1010, 0, 430);
     bs.rotation.y = -Math.PI / 2;
     dresser.add(bs);
     const bsW = 420, bsD = 340;
@@ -618,14 +622,14 @@
     }
     let rectBayLoft = null;
     if (roomNumber === 1) {
-    // 1) Rectangular Loft Bridge above Bay (1800, 3 Flamingo Pink shutters) + SE Dresser (875, 2 Celestial Blue fluted shutters) = 2675 W
+    // 1) Rectangular Loft Bridge above Slim Bay (1675, 3 Flamingo Pink shutters) + Expanded SE Dresser (1000, 2 Celestial Blue fluted shutters) = 2675 W
     positionGroup(groups.bridge, config.seat.position, config.seat.rotation);
     const bridgeWidth = 2675, bridgeHeight = spec.soffit - (loftBottom - 18);
     box(groups.bridge, bridgeWidth, 18, 400, bridgeWidth / 2, loftBottom - 9, 200, 'oak', 'Bay & dresser loft bottom', 'O');
     rectBayLoft = box(groups.bridge, bridgeWidth, 18, 400, bridgeWidth / 2, spec.soffit - 9, 200, 'oak', 'Window bridge roof', 'O');
-    const divs = [9, 600, 1200, 1800, 2237.5, bridgeWidth - 9];
+    const divs = [9, 558.3, 1116.7, 1675, 2175, bridgeWidth - 9];
     for (const dx of divs) box(groups.bridge, 18, bridgeHeight - 36, 400, dx, (loftTop + loftBottom) / 2, 200, 'oak', 'Bridge vertical panel', 'O');
-    const bays = [[0, 600, false], [600, 1200, false], [1200, 1800, false], [1800, 2237.5, true], [2237.5, 2675, true]];
+    const bays = [[0, 558.3, false], [558.3, 1116.7, false], [1116.7, 1675, false], [1675, 2175, true], [2175, 2675, true]];
     bays.forEach(([x0, x1, isDresserLoft]) => {
       const leafW = x1 - x0 - 4, pivot = new THREE.Group();
       groups.bridge.add(pivot);
@@ -635,38 +639,38 @@
       box(pivot, 24, 24, 14, leafW * 0.25, 55, 16, 'brass');
       loftDoors.push({pivot, angle: -Math.PI / 2});
     });
-    // 2) Seamless Down-to-Seat Curved Chalk Surround + Inner Natural Oak Arch Sleeve + Right-Pier Illuminated Oak Book Nook
+    // 2) Slim-Buffer Down-to-Seat Curved Chalk Surround (45mm Chalk + 30mm Oak = 75/side, 1675 W) + Right-Pier Illuminated Oak Book Nook
     const rectCurvSh = new THREE.Shape();
-    rectCurvSh.moveTo(0, 450); rectCurvSh.lineTo(1800, 450);
-    rectCurvSh.lineTo(1800, 2125); rectCurvSh.lineTo(0, 2125); rectCurvSh.closePath();
+    rectCurvSh.moveTo(0, 450); rectCurvSh.lineTo(1675, 450);
+    rectCurvSh.lineTo(1675, 2125); rectCurvSh.lineTo(0, 2125); rectCurvSh.closePath();
     const rectCurvHole = new THREE.Path();
-    rectCurvHole.moveTo(85, 450); rectCurvHole.lineTo(85, 1955);
-    rectCurvHole.quadraticCurveTo(85, 2085, 225, 2085);
-    rectCurvHole.lineTo(1575, 2085);
-    rectCurvHole.quadraticCurveTo(1715, 2085, 1715, 1955);
-    rectCurvHole.lineTo(1715, 450); rectCurvHole.closePath();
+    rectCurvHole.moveTo(45, 450); rectCurvHole.lineTo(45, 1975);
+    rectCurvHole.quadraticCurveTo(45, 2085, 165, 2085);
+    rectCurvHole.lineTo(1510, 2085);
+    rectCurvHole.quadraticCurveTo(1630, 2085, 1630, 1975);
+    rectCurvHole.lineTo(1630, 450); rectCurvHole.closePath();
     rectCurvSh.holes.push(rectCurvHole);
     const rectCurvMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(rectCurvSh, {depth: 24, bevelEnabled: false, curveSegments: 28}), finishes.dummy);
     rectCurvMesh.position.set(0, 0, 476);
     groups.bridge.add(rectCurvMesh);
-    register(rectCurvMesh, 'DM', 'Bay Window Seamless Down-to-Seat Curved HDHMR Surround (1800W x 1675H)', [1800, 1675, 24], 'dummy');
-    // Natural Oak Curved Inner Trim Sleeve & Right-Cheek Illuminated Bookcase Cubbies
+    register(rectCurvMesh, 'DM', 'Bay Window Slim-Buffer Curved HDHMR Surround (1675W x 1675H, 45/side)', [1675, 1675, 24], 'dummy');
+    // Natural Oak Curved Inner Trim Sleeve (30mm) & Compact Right-Cheek Illuminated Bookcase Cubbies
     const oakArchSh = new THREE.Shape();
-    oakArchSh.moveTo(85, 450); oakArchSh.lineTo(85, 1955); oakArchSh.quadraticCurveTo(85, 2085, 225, 2085);
-    oakArchSh.lineTo(1575, 2085); oakArchSh.quadraticCurveTo(1715, 2085, 1715, 1955); oakArchSh.lineTo(1715, 450);
-    oakArchSh.lineTo(1665, 450); oakArchSh.lineTo(1665, 1935); oakArchSh.quadraticCurveTo(1665, 2045, 1555, 2045);
-    oakArchSh.lineTo(245, 2045); oakArchSh.quadraticCurveTo(135, 2045, 135, 1935); oakArchSh.lineTo(135, 450); oakArchSh.closePath();
+    oakArchSh.moveTo(45, 450); oakArchSh.lineTo(45, 1975); oakArchSh.quadraticCurveTo(45, 2085, 165, 2085);
+    oakArchSh.lineTo(1510, 2085); oakArchSh.quadraticCurveTo(1630, 2085, 1630, 1975); oakArchSh.lineTo(1630, 450);
+    oakArchSh.lineTo(1600, 450); oakArchSh.lineTo(1600, 1965); oakArchSh.quadraticCurveTo(1600, 2055, 1495, 2055);
+    oakArchSh.lineTo(180, 2055); oakArchSh.quadraticCurveTo(75, 2055, 75, 1965); oakArchSh.lineTo(75, 450); oakArchSh.closePath();
     const oakArchM = new THREE.Mesh(new THREE.ExtrudeGeometry(oakArchSh, {depth: 472, bevelEnabled: false, curveSegments: 28}), finishes.oak);
     oakArchM.position.set(0, 0, 8);
     groups.bridge.add(oakArchM);
-    for (const pierX of [42.5, 1757.5]) box(groups.bridge, 85, 1675, 476, pierX, 1287.5, 238, 'dummy', 'Bay Window seamless curved side return pier (Y 450..2125)', 'DM');
-    // Right bay pier open backlit oak book cubbies
+    for (const pierX of [22.5, 1652.5]) box(groups.bridge, 45, 1675, 476, pierX, 1287.5, 238, 'dummy', 'Bay Window slim 45mm curved return pier (Y 450..2125)', 'DM');
+    // Right bay pier compact backlit oak book cubbies
     for (const cy of [760, 1080, 1400, 1720]) {
-      box(groups.bridge, 140, 16, 260, 1620, cy, 240, 'oak');
-      box(groups.bridge, 48, 120, 150, 1620, cy + 72, 220, cy % 640 ? 'blue' : 'pink');
-      box(groups.bridge, 100, 6, 10, 1620, cy - 10, 240, 'glow');
+      box(groups.bridge, 110, 16, 260, 1545, cy, 240, 'oak');
+      box(groups.bridge, 44, 120, 150, 1545, cy + 72, 220, cy % 640 ? 'blue' : 'pink');
+      box(groups.bridge, 85, 6, 10, 1545, cy - 10, 240, 'glow');
     }
-    box(groups.bridge, 1300, 8, 22, 900, 2040, 464, 'glow');
+    box(groups.bridge, 1240, 8, 22, 837.5, 2048, 464, 'glow');
     box(groups.bridge, 10, spec.soffit, 19, 2680, spec.soffit / 2, 405, 'pink', 'South wall scribe closure', 'F');
     }
     if (roomNumber === 1) {
@@ -873,7 +877,7 @@
         pullDownPivot.rotation.x = blend(pullDownPivot.rotation.x, states['pull-down'] ? Math.PI * .72 : 0);
         pullDownClothes.position.set(0, 420 * Math.cos(pullDownPivot.rotation.x) - 420, 420 * Math.sin(pullDownPivot.rotation.x));
       }
-      mirrorPivot.rotation.y = blend(mirrorPivot.rotation.y, states['dresser-storage'] ? Math.PI * (roomNumber === 1 ? .49 : -.52) : 0);
+      mirrorPivot.rotation.y = blend(mirrorPivot.rotation.y, states['dresser-storage'] ? Math.PI * (roomNumber === 1 ? -.48 : -.52) : 0);
       if (roomNumber === 1) wallBedFold.rotation.x = blend(wallBedFold.rotation.x, states['bed-storage'] ? -Math.PI / 2 : 0);
       else bedLift.rotation.x = blend(bedLift.rotation.x, states['bed-storage'] ? -Math.PI / 6 : 0);
       doorPivot.rotation.y = blend(doorPivot.rotation.y, -(states['entry-door'] ? config.entrance.open : config.entrance.closed));
@@ -962,7 +966,7 @@
     checks.hiddenMirrorSweep = true;
     if (roomNumber === 1) {
       for (let step = 0; step <= 24; step++) {
-        mirrorPivot.rotation.y = Math.PI * .49 * step / 24; scene.updateMatrixWorld(true);
+        mirrorPivot.rotation.y = -Math.PI * .48 * step / 24; scene.updateMatrixWorld(true);
         const mirrorBounds = new THREE.Box3().setFromObject(mirrorPivot);
         checks.hiddenMirrorSweep = checks.hiddenMirrorSweep && [[mirrorBounds.min.x, mirrorBounds.min.z], [mirrorBounds.max.x, mirrorBounds.max.z]].every(([coordX, coordZ]) => inside(coordX, coordZ));
         for (const obstacle of [groups.bed, groups.seat, groups.study]) checks.hiddenMirrorSweep = checks.hiddenMirrorSweep && !mirrorBounds.intersectsBox(new THREE.Box3().setFromObject(obstacle));
@@ -973,7 +977,7 @@
       checks.wallBedEnvelope = folded.max.y < loftBottom - 18 && folded.min.y >= 0 && [[folded.min.x, folded.min.z], [folded.max.x, folded.max.z]].every(([coordX, coordZ]) => inside(coordX, coordZ));
       wallBedFold.rotation.x = 0; scene.updateMatrixWorld(true);
     }
-    checks.requestedLayout = roomNumber === 1 ? Math.abs(clearBay - 844) < .01 && config.bed.rotation === config.wardrobe.rotation && config.study.position[1] === 0 && config.dresser.position[1] === 2675 && hiddenMirror.position.z < 0 && studyDoors.length === 0 && loftDoors.length === 11 && !!rectBayLoft && !!murphyLoftShelf : groups.seat.children.length === 0 && groups.bridge.children.length === 0 && groups.dresser.children.length === 0 && wardrobeWidth === 2220 && !!usedClothesPivot && config.wardrobe.rotation === Math.PI && config.bed.rotation === Math.PI / 2;
+    checks.requestedLayout = roomNumber === 1 ? Math.abs(clearBay - 844) < .01 && config.bed.rotation === config.wardrobe.rotation && config.study.position[1] === 0 && config.dresser.position[1] === 2550 && hiddenMirror.position.z < 0 && studyDoors.length === 0 && loftDoors.length === 11 && !!rectBayLoft && !!murphyLoftShelf : groups.seat.children.length === 0 && groups.bridge.children.length === 0 && groups.dresser.children.length === 0 && wardrobeWidth === 2220 && !!usedClothesPivot && config.wardrobe.rotation === Math.PI && config.bed.rotation === Math.PI / 2;
     checks.usedClothesSweep = true;
     if (usedClothesPivot) {
       for (let step = 0; step <= 24; step++) {
@@ -1032,6 +1036,16 @@
       pose(1 - Math.exp(-delta * 9)); controls.update(); render();
     });
     installInteriorPanorama({THREE,scene,renderer,getCamera:()=>activeCamera,overlays:[groups.dimensions,groups.section],viewpoint:()=>({position:tourStops[0],target:[config.width*.5,1450,1400]})});
+    if (roomNumber === 1 && window.installRoomRenders && br1Renders.length) {
+      const renderGallery = window.installRoomRenders(br1Renders, 'Bedroom 1 (Kids Room) — Real Colored Renders');
+      document.getElementById('open-render-gallery')?.addEventListener('click', () => renderGallery?.openAt(0));
+      document.querySelectorAll('#real-renders [data-render-index]').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          renderGallery?.openAt(Number(link.dataset.renderIndex) || 0);
+        });
+      });
+    }
     window.bedroomModel = {config, spec, checks, records, furnitureBounds, states, groups, renderer, scene, setView, inspectComponent, pixelCheck, tourStops};
   } catch (error) {
     loading.hidden = false; loading.textContent = `3D could not load: ${error.message}. Internet access and WebGL are required.`;

@@ -47,6 +47,34 @@ vec3 StudioInteriorToneMapping(vec3 light) {
     dialog.onkeydown=event=>{event.stopPropagation();const angles={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]};if(angles[event.key]){event.preventDefault();turn(...angles[event.key]);}else if(event.key==='Escape'){event.preventDefault();dialog.close();}};
     const observer=new ResizeObserver(draw);button.onclick=()=>{const pose=viewpoint();if(!pose)return;restore=prepare?.();presentationOverlays=[...overlays];scene.traverse(node=>{if(node.isSprite)presentationOverlays.push(node);});eye.position.fromArray(pose.position);direction.fromArray(pose.target).sub(eye.position).normalize();yaw=Math.atan2(-direction.x,-direction.z);pitch=Math.asin(direction.y);dialog.showModal();canvas.focus();observer.observe(canvas);draw();};dialog.onclose=()=>{observer.disconnect();drag=null;presentationOverlays=[];restore?.();restore=null;button.focus({preventScroll:true});};
   };
+  window.installRoomRenders=(renders,heading='Real colored room views',buttonLabel)=>{
+    if(!Array.isArray(renders)||!renders.length)return null;
+    const button=document.createElement('button');button.type='button';button.className='studio-renders-btn';button.title='Preview realistic colored architectural renders';button.innerHTML=`<i data-lucide="images"></i><span>${buttonLabel||`Real Views (${renders.length})`}</span>`;actions.append(button);
+    const dialog=document.createElement('dialog');dialog.className='studio-gallery-modal';dialog.setAttribute('aria-label',heading);
+    dialog.innerHTML=`<div class="studio-gal-head"><div class="studio-gal-title"><strong>${heading}</strong><span class="studio-gal-count">1 / ${renders.length}</span></div><div class="studio-gal-nav"><button type="button" data-act="prev" aria-label="Previous render" title="Previous (Left Arrow)"><i data-lucide="chevron-left"></i><span>Prev</span></button><button type="button" data-act="next" aria-label="Next render" title="Next (Right Arrow)"><span>Next</span><i data-lucide="chevron-right"></i></button><a class="studio-gal-ext" href="${renders[0].src}" target="_blank" rel="noopener" title="Open full resolution image"><i data-lucide="external-link"></i><span>Full size</span></a><button type="button" data-act="close" aria-label="Close render preview" title="Close (Esc)"><i data-lucide="x"></i></button></div></div><figure class="studio-gal-stage"><img src="" alt=""><figcaption><strong class="studio-gal-cap-title"></strong><span class="studio-gal-cap-desc"></span></figcaption></figure><div class="studio-gal-thumbs" role="list"></div>`;
+    document.body.append(dialog);icons();
+    const img=dialog.querySelector('.studio-gal-stage img'),capTitle=dialog.querySelector('.studio-gal-cap-title'),capDesc=dialog.querySelector('.studio-gal-cap-desc'),countEl=dialog.querySelector('.studio-gal-count'),extLink=dialog.querySelector('.studio-gal-ext'),thumbs=dialog.querySelector('.studio-gal-thumbs');
+    let index=0;
+    const thumbButtons=renders.map((item,i)=>{
+      const tb=document.createElement('button');tb.type='button';tb.className='studio-gal-thumb';tb.setAttribute('role','listitem');
+      tb.innerHTML=`<img src="${item.src}" alt="" loading="lazy"><span>${item.short||item.title}</span>`;
+      tb.onclick=()=>select(i);thumbs.append(tb);return tb;
+    });
+    function select(next){
+      index=(next+renders.length)%renders.length;const item=renders[index];
+      img.src=item.src;img.alt=item.alt||item.title;capTitle.textContent=item.title;capDesc.textContent=item.caption||'';
+      countEl.textContent=`${index+1} / ${renders.length}`;extLink.href=item.src;
+      thumbButtons.forEach((tb,i)=>{tb.setAttribute('aria-current',i===index?'true':'false');if(i===index)tb.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});});
+    }
+    const openAt=(i=0)=>{select(i);dialog.showModal();};
+    button.onclick=()=>openAt(0);
+    dialog.querySelector('[data-act="prev"]').onclick=()=>select(index-1);
+    dialog.querySelector('[data-act="next"]').onclick=()=>select(index+1);
+    dialog.querySelector('[data-act="close"]').onclick=()=>dialog.close();
+    dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
+    dialog.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();select(index-1);}else if(e.key==='ArrowRight'){e.preventDefault();select(index+1);}};
+    return {openAt};
+  };
   const skip=document.createElement('a');skip.className='studio-skip';skip.href='#studio-workspace';skip.textContent='Skip to workspace';
   document.body.prepend(skip,navigation,actions);document.body.append(pageMenu);document.body.classList.add('studio-app');
   function icons(){import('https://cdn.jsdelivr.net/npm/lucide@0.468.0/+esm').then(({createIcons,icons})=>createIcons({icons})).catch(()=>{});}

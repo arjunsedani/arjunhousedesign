@@ -28,6 +28,22 @@
 .studio-catalog>header{padding:12px 18px}.studio-catalog main{display:block;max-width:1000px;margin:auto}.studio-catalog .editor{padding:20px}.studio-catalog .form-actions{position:sticky;bottom:0;background:var(--studio-paper);padding:12px 0}.studio-panel #items{max-height:none;overflow:visible}.studio-panel .preview{padding:0;border:0}.studio-panel .preview canvas{width:100%;height:auto}.studio-panel .list-tools{position:static}
 .studio-stage-layout{display:block!important}.studio-panel .specs{display:block}.studio-overview .rooms-nav,.studio-overview .hero-banner,.studio-overview .stamp{display:none}.studio-overview .page-header{padding:16px 20px}.studio-overview .page-header h1{font-size:24px}.studio-overview .portal-layout{padding-top:20px}.studio-source>header{top:56px}.studio-source main{height:calc(100dvh - 200px)}
 #studio-phone-preview{box-sizing:border-box;padding:12px;border:1px solid #c6d3ce;border-radius:8px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);background:#fafcfb;color:#233c34}#studio-phone-preview::backdrop{background:#182c2666}#studio-phone-preview form{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;font:13px Verdana,sans-serif}#studio-phone-preview button{width:40px;height:40px;display:grid;place-items:center;background:white;border:1px solid #c6d3ce;border-radius:4px}#studio-phone-preview svg{width:18px;height:18px}#studio-phone-frame{display:block;width:390px;max-width:calc(100vw - 50px);height:min(740px,calc(100dvh - 112px));border:1px solid #c6d3ce}#studio-phone-button{margin-top:8px}
+.studio-renders-btn{background:#254e43!important;color:#fff!important;border-color:#254e43!important;font-weight:600}
+.studio-gallery-modal[open]{position:fixed;inset:0;margin:auto;padding:0;width:min(1180px,96vw);height:min(860px,94dvh);max-width:none;max-height:none;border:1px solid #355046;border-radius:8px;background:#161e1c;color:#eef3f0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px #0008}
+.studio-gallery-modal::backdrop{background:#0b1210cc}
+.studio-gal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#1e2926;border-bottom:1px solid #31423c;flex-wrap:wrap}
+.studio-gal-title{display:flex;align-items:baseline;gap:12px}.studio-gal-title strong{font:16px Georgia,serif;color:#fff}.studio-gal-count{font:12px Verdana,sans-serif;color:#a8c1b6}
+.studio-gal-nav{display:flex;align-items:center;gap:6px}.studio-gal-nav button,.studio-gal-ext{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 10px;border:1px solid #41564f;border-radius:4px;background:#263531;color:#edf3f0;font:12px Verdana,sans-serif;text-decoration:none;cursor:pointer}.studio-gal-nav button:hover,.studio-gal-ext:hover{background:#344842}
+.studio-gal-nav svg{width:16px;height:16px}
+.studio-gal-stage{flex:1;min-height:0;margin:0;padding:14px 18px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.studio-gal-stage img{max-width:100%;flex:1;min-height:0;object-fit:contain;border-radius:4px;background:#0e1413}
+.studio-gal-stage figcaption{width:100%;max-width:980px;text-align:center;font:12px/1.5 Verdana,sans-serif;color:#d6e2dc}
+.studio-gal-cap-title{display:block;font-size:13px;color:#fff;margin-bottom:2px}.studio-gal-cap-desc{display:block;font-size:11.5px;color:#b8ccc3}
+.studio-gal-thumbs{display:flex;gap:8px;padding:10px 14px;background:#1b2522;border-top:1px solid #31423c;overflow-x:auto;flex-shrink:0}
+.studio-gal-thumb{flex:0 0 150px;display:flex;flex-direction:column;gap:5px;padding:5px;border:2px solid transparent;border-radius:5px;background:#25332f;color:#d8e4de;cursor:pointer;text-align:left}
+.studio-gal-thumb img{width:100%;height:76px;object-fit:cover;border-radius:3px}
+.studio-gal-thumb span{font:11px/1.25 Verdana,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.studio-gal-thumb[aria-current=true]{border-color:#dfa1ab;background:#30423d;color:#fff}
 @media(max-width:700px){
   #studio-nav{gap:10px;padding:8px 12px;flex-wrap:nowrap}#studio-nav .studio-brand{font-size:16px}#studio-current{display:none}#studio-nav .studio-primary{font-size:12px}#studio-nav .studio-pages-button{margin-left:auto}#studio-nav .studio-pages-button span{display:none}
   #studio-actions{padding:6px 12px;gap:6px}#studio-actions button{min-height:44px;font-size:12px;padding:8px 10px}
