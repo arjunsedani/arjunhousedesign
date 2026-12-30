@@ -1193,12 +1193,22 @@ try {
   // Woven area rug (clear open 600mm knee space under floating M1 dresser)
   box(mbedRoot, 2650, 8, 2750, 2720, 4, 2320, rugMat, true);
 
-  // SLD2 Balcony Slider (X = 1260..3360, Z = 4350) + Taupe & Sheer Drapery + Sitout 2 Railing
+  // SLD2 Balcony Slider (X = 1260..3360, Z = 4350) + Recessed Curtain Pelmet + Split AC + Sitout 2 Railing
   for (const fx of [1260, 2310, 3360]) box(mbedRoot, 35, 2250, 45, fx, 1125, 4340, blackMetal);
   box(mbedRoot, 1015, 2210, 8, 1785, 1125, 4340, glassMat);
   const sld2Movable = box(mbedRoot, 1015, 2210, 8, 2835, 1125, 4340, glassMat);
   walkSliders.push({ mesh: sld2Movable, axis: 'x', closed: 2835, open: 1785 });
-  box(mbedRoot, 2520, 110, 110, 2310, 2635, 4285, mbedCladding, true);
+  const mbAcMat = mat('#f6f4ef', { roughness: 0.36, metalness: 0.05 }), mbAcDisp = mat('#7ef0c8', { emissive: '#38d19e', emissiveIntensity: 1.6 });
+  box(mbedRoot, 2560, 190, 20, 2310, 2555, 4170, mbedCladding, true);
+  for (const px of [1039, 3581]) box(mbedRoot, 18, 190, 180, px, 2555, 4260, mbedCladding, true);
+  box(mbedRoot, 2524, 18, 180, 2310, 2641, 4260, mbedCladding);
+  box(mbedRoot, 2480, 8, 12, 2310, 2475, 4235, glowMat);
+  box(mbedRoot, 1060, 370, 180, 2310, 2465, 4260, mbedCladding, true);
+  const mbAcUnit = box(mbedRoot, 960, 295, 215, 2310, 2445, 4062.5, mbAcMat, true);
+  box(mbedRoot, 920, 10, 218, 2310, 2405, 4060, steelMat);
+  box(mbedRoot, 880, 22, 38, 2310, 2312, 4028, mbAcMat, true);
+  box(mbedRoot, 64, 18, 6, 2670, 2445, 3953, mbAcDisp);
+  registerPart('master', 'MB-PELMET-AC', 'South Recessed Curtain Pelmet w/ LED (2560 W) & Split AC Unit (960 x 295 x 215)', 'Balcony Pelmet & AC', mbAcUnit, 'Recessed Warm Stucco Pelmet + 2700K Cove LED + Split AC Mounted Above Curtain Line', 1, [960, 295, 215], true);
   for (const [sX, eX] of [[1080, 1480], [3140, 3540]]) {
     for (let p = 0; p < 6; p++) box(mbedRoot, 48, 2570, 55, sX + (p + 0.5) * (eX - sX) / 6, 1290, 4285, drapeMat);
   }
@@ -1441,11 +1451,14 @@ try {
   registerPart('master', 'M1-C-DRAWER', 'Full-Width Floating Terracotta-Blush Drawer at 600 Knee Height (900 W x 140 H x 400 D)', 'Dresser (M1)', m1cProxy, 'Terracotta-Blush Merino (#cc8473) + 600 Knee Clear + 320mm Switchboard Below', 1, [900, 140, 400], true);
 
   function makeWavyMirrorSh(halfW, baseY, topY, inset = 0) {
-    const s = new THREE.Shape(), bY = baseY + inset, tY = topY - inset, hW = halfW - inset, steps = 40;
-    s.moveTo(-hW * 0.75, bY); s.lineTo(hW * 0.75, bY);
-    for (let i = 0; i <= steps; i++) { const t = i / steps; s.lineTo(hW * (0.82 + 0.14 * Math.sin(t * Math.PI * 5)), bY + (tY - bY) * t); }
-    s.absarc(0, tY - hW * 0.42, hW * 0.42, 0, Math.PI, false);
-    for (let i = steps; i >= 0; i--) { const t = i / steps; s.lineTo(-hW * (0.82 + 0.14 * Math.sin((1 - t) * Math.PI * 5)), bY + (tY - bY) * t); }
+    const s = new THREE.Shape(), bY = baseY + inset, tY = topY - inset, hW = halfW - inset, steps = 40, peakDrop = hW * 0.38, sideTop = tY - peakDrop;
+    const waveW = t => hW * (0.82 + 0.13 * Math.sin(t * Math.PI * 5));
+    s.moveTo(-hW * 0.76, bY); s.lineTo(hW * 0.76, bY);
+    for (let i = 0; i <= steps; i++) { const t = i / steps; s.lineTo(waveW(t), bY + (sideTop - bY) * t); }
+    const endW = waveW(1);
+    s.quadraticCurveTo(endW * 0.92, tY, 0, tY);
+    s.quadraticCurveTo(-endW * 0.92, tY, -endW, sideTop);
+    for (let i = steps; i >= 0; i--) { const t = i / steps; s.lineTo(-waveW(t), bY + (sideTop - bY) * t); }
     s.closePath(); return s;
   }
 
@@ -2100,6 +2113,13 @@ try {
       rod(bedside, [1850, 450, 130], [1850, 700, 130], 10, brassMat);
       cylinder(bedside, 65, 110, 150, [1850, 760, 130], brLinen, 20);
       registerPart('bedroom2', 'BR2-N-BEDSIDE', 'Floating Window-Side Bedside Cabinet (360 W x 188 H x 380 D)', 'Bedside (N)', nCab, 'Warm Parent Beige Merino (#d8cab8) Floating Box (360x170x360) clearing West Wardrobe Drawers', 1, [360, 170, 360], true);
+      // Split AC Indoor Unit near Entrance Door on East Wall Opposite Bed (X = 3300, Z = 2050, Y = 2360)
+      const br2AcMat = mat('#f6f4ef', { roughness: 0.36, metalness: 0.05 }), br2AcDisp = mat('#7ef0c8', { emissive: '#38d19e', emissiveIntensity: 1.6 });
+      const br2AcMesh = box(root, 215, 290, 920, 3192.5, 2360, 2050, br2AcMat, true);
+      box(root, 218, 10, 880, 3190, 2320, 2050, steelMat);
+      box(root, 38, 22, 840, 3158, 2228, 2050, br2AcMat, true);
+      box(root, 6, 18, 64, 3083, 2360, 2410, br2AcDisp);
+      registerPart('bedroom2', 'BR2-AC-SPLIT', 'Split AC Indoor Unit Opposite Bed Near Entrance Door (920 W x 290 H x 215 D)', 'AC Unit', br2AcMesh, 'Mounted on East Wall (X=3300, Z=2050, Y=2360) opposite West-Wall Bed beside Entrance Opening', 1, [920, 290, 215], true);
     }
 
     return {
@@ -2324,6 +2344,10 @@ try {
       camera: { pos: [2035 - 3500, 4700, 3420 + 7600], target: [2035 + 2075, 1100, 3420 + 2175] },
       subviews: [
         { id: 'overview', name: 'Master Bedroom 3D Overview', pos: [2035 - 3500, 4700, 3420 + 7600], target: [2035 + 2075, 1100, 3420 + 2175] },
+        { id: 'corner_se', name: 'Corner Perspective (Bed, 3+3 Arches & M1)', pos: [2075 + 700, 1520, 3300 + 880], target: [2075 + 3150, 1260, 3300 + 2950] },
+        { id: 'wardrobe_corner', name: 'Wardrobe Corner & D2 Door', pos: [2075 + 3350, 1520, 3300 + 3880], target: [2075 + 1500, 1280, 3300 + 350] },
+        { id: 'n1_arch', name: 'N1 Floating Bedside & 3+3 Arches', pos: [2075 + 1550, 1450, 3300 + 2100], target: [2075 + 4100, 1380, 3300 + 2150] },
+        { id: 'pelmet_ac', name: 'Curtain Pelmet, Split AC & Balcony', pos: [2075 + 1350, 1620, 3300 + 1650], target: [2075 + 2450, 1850, 3300 + 4150] },
         { id: 'wardrobe', name: '2850x570 Wardrobe (7 Full Doors)', pos: [2035 + 1475, 1400, 3420 + 7200], target: [2035 + 1475, 1400, 3420], span: 4100 },
         { id: 'headboard', name: '3+3 Backlit Stucco Arches & Blush Headboard', pos: [2035 - 4500, 1400, 3420 + 2650], target: [2035 + 4150, 1400, 3420 + 2650], span: 4200 },
         { id: 'dresser', name: '900W Wavy-Mirror + Arch Tower Dresser (600 Knee)', pos: [2035 - 4500, 1300, 3420 + 3875], target: [2035 + 4150, 1300, 3420 + 3875], span: 3000 },
@@ -2336,6 +2360,7 @@ try {
         ['Headboard & Wall (H1/N1)', 'Dusty Blush R=260 curved-shoulder headboard + 3 stacked left & 3 equal above-bed arches'],
         ['Bedside (N1, Z 950..1200)', 'Floating Terracotta-Blush drawer (Y 380..540) + switchboard + 3 stacked niches (No pendant)'],
         ['Floating Dresser (M1)', '600W Organic Wavy Perimeter-Lit Mirror + 300W Arch-Top Tower (R=132) @ 600 knee'],
+        ['Balcony Pelmet & Split AC', '2,560 W LED curtain pelmet + 960 x 295 Split AC centered above curtain'],
         ['6x6.6 Ft Bed & Balcony', 'Curved-foot 1,930 x 2,050 Terracotta-Blush cot (1,830x1,980) + 4,470x1,525 Sitout']
       ],
       toggles: [
@@ -2393,6 +2418,7 @@ try {
       subviews: [
         { id: 'overview', name: 'Bedroom 2 3D Overview', pos: [6400, 6900, -6600], target: [1650, 1100, -1780] },
         { id: 'entry', name: 'Corridor Entrance Perspective', pos: [4750, 1650, -3560 + 3100], target: [1400, 1300, -3560 + 2050] },
+        { id: 'east_ac', name: 'East Wall & Split AC (Opposite Bed near Door)', pos: [650, 1520, -3560 + 2150], target: [3300, 1850, -3560 + 2200] },
         { id: 'wardrobe', name: '2300 Wardrobe (120 FC -> 2690)', pos: [700, 1500, -3560 + 1350], target: [2300, 1400, -3560 + 3560], span: 4000 },
         { id: 'bed', name: 'Beige Arch Headboard & Storage Bed (West)', pos: [1200, 1500, -3560 + 700], target: [100, 1300, -3560 + 2060], span: 3700 },
         { id: 'side', name: 'Used-Clothes Side Pocket Entrance', pos: [3300 + 1200, 1800, -3560 + 3200], target: [2300, 1400, -3560 + 3560] }
@@ -2404,6 +2430,7 @@ try {
         ['Hidden Used-Clothes Pocket', '150 clear X-depth pocket at entrance-facing end'],
         ['Parent Storage Bed (B)', '1,630 W x 2,100 L Warm Beige Merino frame (1524x2030 mattress)'],
         ['Arch Headboard (HB)', '1,830 W x 2,400 H Warm Beige arch w/ Oatmeal Linen cushions'],
+        ['East Wall Split AC', '920 W x 290 H Split AC opposite bed near entrance opening (Z=2,050)'],
         ['Floating Bedside (N)', '360 W x 380 D Warm Beige floating bedside table']
       ],
       toggles: [
@@ -3065,7 +3092,10 @@ try {
     {src: 'renders/kitchen/view2-wet-elevation-sage.jpg', short: 'Kitchen: Wet Sage', title: 'Kitchen 2 — Whole-Kitchen Sage Green Wet Wall & Crockery', caption: 'Unified Sage Green Merino (#748f71) wet counter, hob/chimney, sink/window, Utility door, Stainless Fridge & fluted Crockery Screen C1.'},
     {src: 'renders/kitchen/view3-aisle-rear-elevators.jpg', short: 'Kitchen: Aisle View', title: 'Kitchen 3 — Whole-Kitchen Sage Green Aisle & Rear Elevators', caption: '1,230 mm aisle perspective showing Sage Green Dry Left, Sage Green Wet Right & Warm Beige P1+P2 rear glass cabinets.'},
     {src: 'renders/kitchen/view4-dry-fluted-closed.jpg', short: 'Kitchen: Dry Closed', title: 'Kitchen 4 — Sage Green Dry Run (Closed Doors)', caption: 'Closed fluted-glass Sage Green crockery fronts over Sage vein-marble counter.'},
-    {src: 'renders/master-bedroom/view1-entry-terracotta-blush.jpg', short: 'MBR: Terracotta-Blush', title: 'Master Bedroom 1 — Terracotta-Blush, Stucco Arches & Wavy Dresser', caption: 'Terracotta-Blush Merino 7-door wardrobe & curved cot, Dusty Blush R=260 headboard, 3+3 backlit stucco arches, floating N1 drawer, wavy mirror & R=132 arch tower.'},
+    {src: 'renders/master-bedroom/view1-entry-terracotta-blush.jpg', short: 'MBR: Concept View', title: 'Master Bedroom 1 — Terracotta-Blush, Stucco Arches & Wavy Dresser', caption: 'Terracotta-Blush Merino 7-door wardrobe & curved cot, Dusty Blush R=260 headboard, 3+3 backlit stucco arches, floating N1 drawer, wavy mirror & R=132 arch tower.'},
+    {src: 'renders/master-bedroom/view2-wardrobe-corner-3d.jpg', short: 'MBR: Wardrobe & D2', title: 'Master Bedroom 2 — 3D Reverse Angle: 7-Door Wardrobe & D2 Door', caption: '2,850 W full-height Terracotta-Blush wardrobe to 120 mm cove soffit (no loft), R=180 curved end & flush D2 bathroom door.'},
+    {src: 'renders/master-bedroom/view3-n1-3plus3-arches-3d.jpg', short: 'MBR: N1 & Arches', title: 'Master Bedroom 3 — 3D Angle: Floating N1 & 3+3 Stucco Arches', caption: 'Floating Terracotta-Blush bedside drawer below 3 stacked niches + Blush R=260 headboard & 3 equal above-bed arches.'},
+    {src: 'renders/master-bedroom/view4-pelmet-ac-balcony-3d.jpg', short: 'MBR: Pelmet & AC', title: 'Master Bedroom 4 — 3D Angle: South Curtain Pelmet, Split AC & M1', caption: '2,560 W LED curtain pelmet + centered 960 x 295 Split AC above balcony slider drapery beside wavy mirror dresser.'},
     {src: 'renders/bedroom-1/view1-west-murphy-open.jpg', short: 'BR1: West Open', title: 'Bedroom 1 — West Wall: W1 Wardrobe & Murphy Bed (Open)', caption: '880W Dual-Tone W1 + 1500W Murphy alcove (4 Pink lofts) & 160W Chalk fluted dummy pillar.'},
     {src: 'renders/bedroom-1/view2-west-murphy-foldup.jpg', short: 'BR1: West FoldUp', title: 'Bedroom 1 — West Wall: Murphy Folded-Up Fascia Concept', caption: 'Concentric Circle Princess front fascia concept over clear oak floor.'},
     {src: 'renders/bedroom-1/view3-east-bay-study-dresser.jpg', short: 'BR1: East Wall', title: 'Bedroom 1 — East Wall: NE Study, Slim Bay & SE 1000W Dresser', caption: '875W NE Study + 1675W Slim-Buffer Bay + 1000W SE Dresser (Blue|Pink|Blue 636W door, 3 Pink drawers w/ Blue stars).'},
@@ -3074,7 +3104,7 @@ try {
     {src: 'renders/bedroom-2/view1-entry-overview.jpg', short: 'BR2: Entry Overview', title: 'Bedroom 2 (Parent Room) 1 — Warm Beige Overview', caption: '2,300 W Warm Parent Beige Merino (#d8cab8) wardrobe w/ R200 curved return, Beige arch headboard, Beige storage bed & North window.'},
     {src: 'renders/bedroom-2/view2-wardrobe-curved-elevation.jpg', short: 'BR2: Wardrobe', title: 'Bedroom 2 (Parent Room) 2 — Warm Beige 2,300 W Wardrobe', caption: '6 continuous full-height Warm Beige doors to 2,690 mm soffit (no loft) + R200 curve into concealed side door.'},
     {src: 'renders/bedroom-2/view3-bed-north-window.jpg', short: 'BR2: Bed & Window', title: 'Bedroom 2 (Parent Room) 3 — Warm Beige Arch Headboard & Bed', caption: '1,830 x 2,400 Warm Beige arch headboard (#cbbba6), floating bedside + lamp & Warm Beige storage bed under North window.'}
-  ], 'Full House (All 5 Rooms) — Real Colored Renders', 'Real Views (17)');
+  ], 'Full House (All 5 Rooms) — Real Colored Renders', 'Real Views (20)');
   await window.installModelEditor({THREE,scene,renderer,roots:Object.fromEntries(Object.entries(groups).filter(([name])=>!['dimensions','component'].includes(name))),records:Object.values(roomComponentRegisters).flat(),getCamera:()=>activeCamera,getControls:()=>controls,prepare:()=>{if(fpvActive)exitFirstPerson(false);touring=false;controls.enabled=true;if(groups.component.visible)switchRoom(currentRoom);}});
 
   // Render Loop
