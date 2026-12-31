@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit 6_3BHK / 19mm Green Gold BWP Cutout List &amp; Zero-Waste Ply Optimizer</title>
+<title>Unit 6_3BHK / Block Board, BWP Ply, HDHMR (&gt;8ft) &amp; Merino 56156 TD Laminate-First Cutout Optimizer</title>
 <link rel="stylesheet" href="studio-ui.css">
 <script defer src="studio-ui.js"></script>
 <script src="cutlist-data.js"></script>
@@ -11,9 +11,9 @@
 :root{font-family:Georgia,serif;color:#1d3129;background:#ebefeb;--ink:#1f4336;--line:#c9d3cb;--accent:#2f634f;--muted:#586d63}
 *{box-sizing:border-box}
 body{margin:0;background:#ebefeb;color:var(--ink)}
-.cl-wrap{max-width:1440px;margin:0 auto;padding:18px 20px 60px}
+.cl-wrap{max-width:1460px;margin:0 auto;padding:18px 20px 60px}
 .cl-header{background:#fafcf9;border:1px solid var(--line);border-radius:6px;padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-.cl-header h1{margin:0;font-size:24px;font-weight:normal;color:var(--ink)}
+.cl-header h1{margin:0;font-size:23px;font-weight:normal;color:var(--ink)}
 .cl-header p{margin:5px 0 0;font:12px/1.6 Verdana,sans-serif;color:var(--muted)}
 .cl-actions{display:flex;gap:8px;flex-wrap:wrap}
 button,.cl-btn{font:12px Verdana,sans-serif;border:1px solid #aebfb4;background:#fff;color:var(--ink);border-radius:4px;padding:8px 12px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
@@ -23,45 +23,62 @@ button.primary:hover{background:#17352a}
 .cl-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .cl-tabs button{font:600 12px Verdana,sans-serif;padding:8px 14px;border-radius:20px;background:#fff;border:1px solid var(--line)}
 .cl-tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.cl-controls{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;align-items:end;margin-bottom:14px;font:11px Verdana,sans-serif}
+.cl-controls{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;align-items:end;margin-bottom:14px;font:11px Verdana,sans-serif}
 .cl-field label{display:block;font-weight:bold;color:var(--muted);margin-bottom:4px;font-size:10px;text-transform:uppercase}
 .cl-field select,.cl-field input[type="number"],.cl-field input[type="search"]{width:100%;padding:7px 9px;border:1px solid #b9c7bd;border-radius:4px;font:12px Verdana,sans-serif;background:#fafcf9}
 .cl-check{display:flex;align-items:center;gap:7px;min-height:34px;font:11px Verdana,sans-serif;cursor:pointer}
-.cl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
-.kpi{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 15px}
+.cl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:11px 13px}
 .kpi.gold{border-left-color:#b88849;background:#fffdf7}
-.kpi small{display:block;font:10px Verdana,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.kpi strong{display:block;font:bold 22px Georgia,serif;color:var(--ink);margin:4px 0 2px}
-.kpi span{font:11px Verdana,sans-serif;color:#475c52}
-.room-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:18px}
+.kpi.bb{border-left-color:#8e6548;background:#fdf8f3}
+.kpi.hdmr{border-left-color:#6b46c1;background:#faf7ff}
+.kpi small{display:block;font:10px Verdana,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.kpi strong{display:block;font:bold 21px Georgia,serif;color:var(--ink);margin:3px 0 2px}
+.kpi span{font:10.5px/1.45 Verdana,sans-serif;color:#475c52}
+.lam-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-bottom:16px}
+.lam-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 11px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.lam-card:hover,.lam-card.active{border-color:var(--ink);box-shadow:0 3px 10px #0001;background:#f8fbf8}
+.lam-swatch{width:34px;height:34px;border-radius:5px;border:1px solid #0003;flex:none;box-shadow:inset 0 0 0 1px #fff4}
+.lam-info{min-width:0;font:11px/1.35 Verdana,sans-serif}
+.lam-info strong{display:block;font-size:11px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lam-info span{display:block;font-size:10.5px;color:var(--muted)}
+.room-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px;margin-bottom:16px}
 .room-card{background:#fafcf9;border:1px solid var(--line);border-radius:6px;padding:11px 13px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .room-card:hover,.room-card.active{border-color:var(--ink);box-shadow:0 3px 10px #0001;background:#fff}
 .room-card .rc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .room-card h3{margin:0;font:15px Georgia,serif;color:var(--ink)}
 .room-badge{font:bold 10px monospace;color:#fff;padding:2px 7px;border-radius:10px}
-.room-card .rc-stats{font:11px/1.6 Verdana,sans-serif;color:#41554c;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.room-card .rc-stats{font:10.5px/1.6 Verdana,sans-serif;color:#41554c;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
 .panel-box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-bottom:18px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .panel-head h2{margin:0;font:20px Georgia,serif;color:var(--ink)}
-.table-scroll{overflow:auto;max-height:580px;border:1px solid #dfe6e0;border-radius:4px}
-table{width:100%;border-collapse:collapse;font:11px/1.5 Verdana,sans-serif;min-width:980px}
+.table-scroll{overflow:auto;max-height:600px;border:1px solid #dfe6e0;border-radius:4px}
+table{width:100%;border-collapse:collapse;font:11px/1.5 Verdana,sans-serif;min-width:1120px}
 th{position:sticky;top:0;z-index:2;background:#edf3ee;color:#27473a;font-weight:bold;text-align:left;padding:9px 10px;border-bottom:2px solid #c5d1c8}
 td{padding:7px 10px;border-bottom:1px solid #e7ece8;vertical-align:top}
 tr.mod-group td{background:#f4f8f5;font-weight:bold;color:#1d4234;border-top:2px solid #d2ddd4}
 tr.highlight td{background:#fff6df}
 .lbl{font:bold 11px monospace;background:#eef3ef;color:#173b2d;padding:2px 6px;border-radius:3px;border:1px solid #cbd7ce;display:inline-block;white-space:nowrap}
+.core-pill{font:bold 10px monospace;padding:2px 6px;border-radius:3px;display:inline-block;white-space:nowrap}
+.core-bb{background:#f7ece1;color:#6c3e19;border:1px solid #d9bda4}
+.core-ply{background:#eaf3ed;color:#1d4a35;border:1px solid #b5cfb8}
+.core-hdmr{background:#f0eafa;color:#4a2b82;border:1px solid #cbb9eb}
+.core-thin{background:#edf2f7;color:#2c4a66;border:1px solid #bccad8}
+.lam-pill{display:inline-flex;align-items:center;gap:5px;font:10.5px/1.3 Verdana,sans-serif;padding:2px 7px;border-radius:10px;border:1px solid #cfd8d1;background:#fafcf9;margin-bottom:2px}
+.lam-dot{width:10px;height:10px;border-radius:50%;border:1px solid #0003;flex:none}
 .cut-dim{font:bold 12px monospace;color:#143a2b;background:#e6f3eb;padding:2px 7px;border-radius:3px;display:inline-block;white-space:nowrap}
 .sheet-pill{font:bold 10px monospace;background:#fff;border:1px solid #8ea699;color:#1c4134;padding:1px 6px;border-radius:10px;cursor:pointer;margin:1px 2px 1px 0;display:inline-block}
 .sheet-pill:hover{background:var(--ink);color:#fff}
 .formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:18px;font:11px/1.6 Verdana,sans-serif}
 .formula-card{background:#f8fbf8;border:1px solid #d5dfd7;border-radius:5px;padding:10px 13px}
 .formula-card strong{color:#1c4234;display:block;margin-bottom:3px}
-.sheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:16px}
 .sheet-card{border:1px solid #c3d0c6;border-radius:6px;padding:12px;background:#fafcf9;scroll-margin-top:70px}
 .sheet-card.flash{outline:3px solid #b88849;background:#fffaf0}
-.sheet-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font:11px Verdana,sans-serif}
-.sheet-card-head strong{font:bold 14px Georgia,serif;color:var(--ink)}
-.sheet-svg{width:100%;height:auto;display:block;background:#f2eee4;border:1px solid #9e9585;border-radius:2px}
+.sheet-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:7px;font:11px Verdana,sans-serif}
+.sheet-card-head strong{font:bold 14px Georgia,serif;color:var(--ink);display:block}
+.sheet-lam-banner{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:4px;margin-bottom:8px;font:600 10.5px/1.35 Verdana,sans-serif;border:1px solid #0002}
+.sheet-svg{width:100%;height:auto;display:block;border:1px solid #6e675b;border-radius:3px}
 .toast{position:fixed;bottom:18px;right:20px;background:#1c3d32;color:#fff;padding:10px 16px;border-radius:5px;font:12px Verdana,sans-serif;box-shadow:0 4px 16px #0004;z-index:99;display:none}
 @media print{
   #studio-nav,#studio-actions,.cl-controls,.cl-tabs,.cl-actions{display:none!important}
@@ -76,11 +93,11 @@ tr.highlight td{background:#fff6df}
 <main class="cl-wrap" id="studio-workspace">
   <header class="cl-header">
     <div>
-      <h1>Green Gold BWP 19mm Plywood Cutout &amp; Zero-Waste Sheet Optimizer</h1>
-      <p>Unit 6_3BHK Complete Carpentry Cutting Schedule &bull; Accurate 19mm Ply + 1mm PVC Edge Banding Deductions &bull; Tandem &amp; Telescopic Runner Clearances</p>
+      <h1>Factory Laminate-First Cutout &amp; Sheet Optimizer — Unit 6_3BHK</h1>
+      <p><strong>Merino 56156 TD Carnaby Wood</strong> Inside All Wardrobes, Kitchen Cabinets, Drawers &amp; Bed Inners &bull; <strong>19mm Block Board</strong> (&le;8ft Doors, Kids/Kitchen Shutters &amp; Drawers) &bull; <strong>HDHMR</strong> (&gt;8ft Full-Height Doors &amp; CNC)</p>
     </div>
     <div class="cl-actions">
-      <button id="btn-copy-order" type="button">Copy Ply Order</button>
+      <button id="btn-copy-order" type="button">Copy Ply + Laminate Order</button>
       <button id="btn-export-csv" type="button">Export Full CSV</button>
       <button id="btn-print" class="primary" type="button">Print Cut Sheets</button>
     </div>
@@ -92,12 +109,12 @@ tr.highlight td{background:#fff6df}
     <button type="button" data-room="kitchen">Kitchen</button>
     <button type="button" data-room="master">Master Bedroom</button>
     <button type="button" data-room="bedroom1">Bedroom 1 (Kids)</button>
-    <button type="button" data-room="bedroom2">Bedroom 2 (Guest)</button>
+    <button type="button" data-room="bedroom2">Bedroom 2 (Parent)</button>
   </nav>
 
-  <section class="cl-controls" aria-label="Plywood and edge banding parameters">
+  <section class="cl-controls" aria-label="Factory substrate and laminate-first cutting parameters">
     <div class="cl-field">
-      <label for="opt-sheet-mode">Green Gold BWP Sheet Size</label>
+      <label for="opt-sheet-mode">Board Sheet Size</label>
       <select id="opt-sheet-mode">
         <option value="mixed" selected>Optimal Mix: 8x4 (2440x1220) + 10x4 Tall Only</option>
         <option value="strict8x4">Strict 8x4 Only (2440x1220 + Auto-Split &gt;2420)</option>
@@ -105,14 +122,15 @@ tr.highlight td{background:#fff6df}
       </select>
     </div>
     <div class="cl-field">
-      <label for="opt-scope">Sheet Nesting Scope</label>
+      <label for="opt-scope">Sheet Split Strategy (Factory Press-First)</label>
       <select id="opt-scope">
-        <option value="pooled" selected>Whole-House Pooled (Min Waste)</option>
-        <option value="per-room">Separate Sheets Per Room</option>
+        <option value="laminate-pooled" selected>By Laminate Color + Material (Pooled)</option>
+        <option value="room-laminate">Per Room &times; Laminate + Material</option>
+        <option value="element-laminate">Per Room Element &times; Laminate + Material</option>
       </select>
     </div>
     <div class="cl-field">
-      <label for="opt-board">Core Ply (mm)</label>
+      <label for="opt-board">Core Thick (mm)</label>
       <input id="opt-board" type="number" min="16" max="25" step="1" value="19">
     </div>
     <div class="cl-field">
@@ -128,46 +146,60 @@ tr.highlight td{background:#fff6df}
       <input id="opt-trim" type="number" min="0" max="24" step="2" value="10">
     </div>
     <div class="cl-field">
-      <label for="opt-search">Filter Label / Element</label>
-      <input id="opt-search" type="search" placeholder="e.g. T2, TD1, MB-DRW, POOJA...">
+      <label for="opt-search">Filter Label / Laminate / Element</label>
+      <input id="opt-search" type="search" placeholder="e.g. 56156, 21082, 22134, T2, MB-DRW...">
     </div>
     <label class="cl-check"><input id="opt-rotate" type="checkbox"> Allow 90° rotate on grain doors</label>
   </section>
 
-  <section class="cl-kpis" id="kpi-cards" aria-label="Plywood sheet requirements"></section>
+  <section class="cl-kpis" id="kpi-cards" aria-label="Board and laminate sheet requirements"></section>
+
+  <section class="panel-box" style="padding:12px 16px;margin-bottom:14px">
+    <div class="panel-head" style="margin-bottom:8px">
+      <h2 style="font-size:17px">Merino Laminate Sheets to Press Before Cutting (Click Swatch to Filter)</h2>
+      <span id="lam-filter-status" style="font:11px Verdana,sans-serif;color:var(--muted)">Showing all laminates</span>
+    </div>
+    <div class="lam-strip" id="lam-strip" style="margin-bottom:0"></div>
+  </section>
 
   <section class="room-strip" id="room-strip" aria-label="Per-room cutout module summary"></section>
 
-  <section class="formulas" aria-label="Carpentry gap and edge-banding rules">
+  <section class="formulas" aria-label="Factory substrate and laminate rules">
     <div class="formula-card">
-      <strong>19mm Carcass &amp; 1mm Edge Banding</strong>
-      Internal Clear Width <code>ICW = W - 38mm</code> (2&times;19mm sides). Every <code>1mm</code> PVC edge banded reduces raw cut size by <code>1mm</code> (4E = <code>-2mm</code> each axis; Front-only = <code>-1mm</code> depth).
+      <strong>All Interiors = Merino 56156 TD Carnaby Wood</strong>
+      Every wardrobe carcass, internal shelf, drawer side/back/bottom, bed storage interior, and inner shutter face receives <code>Merino 56156 TD Carnaby Wood</code> wooden-look laminate pasted onto full sheets prior to cutting.
     </div>
     <div class="formula-card">
-      <strong>Kitchen Tandem Drawers (T2–T6)</strong>
-      Front reveal <code>4mm</code> (<code>W-4</code>, <code>H-4</code> minus <code>2mm</code> EB). 600mm Metal Tandem Bottom Cut = <code>(ICW - 75) &times; 576mm</code>; Back Cut = <code>(ICW - 87)mm</code>.
+      <strong>19mm Block Board vs HDHMR (&gt;8 ft)</strong>
+      All non-full-height doors (&le;8 ft / <code>&le;2438mm</code>) — Kitchen cabinets &amp; drawers, Kids BR1 wardrobe/loft/study doors, Mandir gates, drawer fronts, bed lift decks — use <code>19mm Block Board</code>. Full-height doors <code>&gt;8 ft</code> use anti-warp <code>HDHMR</code>.
     </div>
     <div class="formula-card">
-      <strong>Telescopic Wardrobe &amp; Credenza Drawers</strong>
-      Channel gap <code>26mm</code> (<code>13mm</code>/side) + box walls <code>38mm</code> (2&times;19mm). Inner Back/Front Cut = <code>Opening - 26 - 38 = Opening - 64mm</code>.
+      <strong>Laminate-First Full-Sheet Splitting</strong>
+      Each Merino color combo (e.g. Kids <code>21082 Celestial Blue</code>, <code>22134 Flamingo Pink</code>, <code>Blue+Pink Combo</code>, Kitchen <code>Sage Green</code>) gets its own full sheets colored below so factory presses laminates first and beam-saws cleanly.
     </div>
     <div class="formula-card">
-      <strong>Doors, Shutters &amp; Zero-Waste Nesting</strong>
-      4mm door gap + 4-edge 1mm EB = <code>Leaf - 2mm</code>. <code>4mm</code> saw kerf + leftover <code>10x4</code> tall offcuts automatically pack small shelves/backs for <code>&lt;9%</code> waste.
+      <strong>Gap &amp; 1mm Edge-Banding Math</strong>
+      Internal clear <code>ICW = W - 38mm</code>. Every <code>1mm</code> PVC edge banded reduces cut size by <code>1mm</code> (4E = <code>-2mm</code> each axis). Kitchen Tandem Base = <code>ICW - 75</code>, Back = <code>ICW - 87</code>. Telescopic = <code>-26mm</code>.
     </div>
   </section>
 
   <section class="panel-box">
     <div class="panel-head">
-      <h2 id="table-title">Total Element Cutout Schedule (19mm BWP + HDHMR + 12mm + 8mm)</h2>
-      <div style="display:flex;gap:8px;align-items:center;font:11px Verdana,sans-serif">
-        <label>Material / Ply:
+      <h2 id="table-title">Total Element Cutout Schedule (Core Substrate + Pasted Merino Laminates)</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:11px Verdana,sans-serif">
+        <label>Substrate:
           <select id="opt-thick-filter" style="padding:5px 8px;border:1px solid #b9c7bd;border-radius:4px">
-            <option value="all" selected>All Sheets (19mm BWP / HDHMR / 12 / 8 mm)</option>
-            <option value="19mm">19 mm Green Gold BWP Carcass &amp; Shutters</option>
-            <option value="HDHMR">HDHMR CNC (TV Back Panel &amp; Master Bed Rest)</option>
-            <option value="12mm">12 mm Drawer Bottoms</option>
-            <option value="8mm">8 mm Back Panels</option>
+            <option value="all" selected>All Cores (Block Board / BWP Ply / HDHMR / 12 / 8mm)</option>
+            <option value="19mm BB">19 mm Block Board (&le;8ft Doors &amp; Drawers)</option>
+            <option value="19mm">19 mm Green Gold BWP Ply (Carcasses)</option>
+            <option value="HDHMR">HDHMR (&gt;8ft Full-Height Doors &amp; CNC)</option>
+            <option value="12mm">12 mm BWP Drawer Bottoms (56156 TD)</option>
+            <option value="8mm">8 mm BWP Back Panels (56156 TD)</option>
+          </select>
+        </label>
+        <label>Laminate:
+          <select id="opt-lam-filter" style="padding:5px 8px;border:1px solid #b9c7bd;border-radius:4px">
+            <option value="all" selected>All Merino Laminates</option>
           </select>
         </label>
         <span id="table-count" style="font-weight:bold;color:var(--ink)"></span>
@@ -178,10 +210,11 @@ tr.highlight td{background:#fff6df}
         <thead>
           <tr>
             <th>Label</th>
-            <th>Room / Module</th>
+            <th>Room / Element &amp; Module</th>
             <th>Element Description &amp; Hardware</th>
             <th>Qty</th>
-            <th>Ply</th>
+            <th>Core Material</th>
+            <th>Pasted Laminate Combo (Ext / Inner)</th>
             <th>Finished (mm)</th>
             <th>1mm EB</th>
             <th>Gap &amp; Allowance Basis</th>
@@ -196,35 +229,64 @@ tr.highlight td{background:#fff6df}
 
   <section class="panel-box">
     <div class="panel-head">
-      <h2 id="maps-title">Zero-Waste Cutting Nesting Maps (Green Gold BWP &amp; HDHMR)</h2>
+      <h2 id="maps-title">Laminate-Colored Full Sheet Cutting Maps (Paste Laminate First, Then Cut)</h2>
       <div class="cl-tabs" id="sheet-thick-tabs" style="margin:0">
-        <button type="button" data-thick="19mm" class="active">19 mm BWP Sheets</button>
-        <button type="button" data-thick="HDHMR">HDHMR CNC Sheets</button>
-        <button type="button" data-thick="12mm">12 mm Drawer Base</button>
-        <button type="button" data-thick="8mm">8 mm Back Panels</button>
+        <button type="button" data-thick="19mm BB" class="active">19mm Block Board (Doors &le;8ft)</button>
+        <button type="button" data-thick="19mm">19mm BWP Carcass (56156 TD)</button>
+        <button type="button" data-thick="HDHMR">HDHMR (&gt;8ft Doors &amp; CNC)</button>
+        <button type="button" data-thick="12mm">12mm Drawer Base</button>
+        <button type="button" data-thick="8mm">8mm Back Panels</button>
       </div>
     </div>
     <p id="maps-summary" style="font:12px/1.6 Verdana,sans-serif;color:var(--muted);margin:0 0 12px"></p>
     <div class="sheet-grid" id="sheet-grid"></div>
+  </section>
+
+  <section class="panel-box">
+    <div class="panel-head">
+      <h2>Sofa Back Wall — 5 ft Backlit 3D Leaf &amp; Moon Mural CNC DXF Bundle</h2>
+      <a class="cl-btn primary" href="sofabackwalldxfs/Leaf_Moon_Mural_5ft_CNC_DXF_Factory_Guide.pdf" target="_blank">Open 5-Page Factory PDF Guide</a>
+    </div>
+    <p style="font:12px/1.65 Verdana,sans-serif;color:var(--muted);margin:0 0 10px">
+      Assembled Footprint: <strong>1,500 &times; 823 mm</strong> (<code>37–71 mm</code> wall projection; separate painter handoff — factory cuts all parts, glues only the 15 raised ribs onto their leaves, and delivers <strong>8 loose unpainted pieces: Moon + L1–L7</strong>). Direct 1:1 mm files in <code>sofabackwalldxfs/</code>:
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font:11px Verdana,sans-serif">
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/FACTORY_CNC_TOOLPATH_README.txt">Toolpath README</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/MASTER_1to1_ASSEMBLED_REFERENCE.dxf">MASTER 1:1 Reference DXF</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/SHEET_1_12MM_HDHMR_2440x1220.dxf">SHEET 1 (12mm HDHMR 8&times;4)</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/SHEET_2_8MM_HDHMR_2440x1220.dxf">SHEET 2 (8mm HDHMR 8&times;4)</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/SHEET_3_25MM_BWR_PLY_SUBFRAME.dxf">SHEET 3 (25mm C-Ring)</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/00_moon_base_12mm.dxf">00 Moon</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/01_leaf1_top_right_white_8mm.dxf">L1 White</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/02_leaf2_upper_left_sand_8mm.dxf">L2 Sand</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/03_leaf3_center_beige_12mm.dxf">L3 Beige</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/04_leaf4_right_terracotta_12mm.dxf">L4 Terracotta</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/05_leaf5_hero_walnut_12mm.dxf">L5 Hero Walnut</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/06_leaf6_lower_left_clay_12mm.dxf">L6 Rose Clay</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/07_leaf7_bottom_sand_8mm.dxf">L7 Biscuit Sand</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/08_raised_major_vein_ribs_6mm.dxf">08 Ribs</a>
+      <a class="cl-btn" href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/09_rear_subframe_batten_25mm.dxf">09 C-Ring</a>
+    </div>
   </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 (() => {
-  const { ROOM_META, computeProjectCutPlan } = window.CutoutEngine;
+  const { ROOM_META, LAMINATE_META, computeProjectCutPlan } = window.CutoutEngine;
   const params = new URLSearchParams(location.search);
   let state = {
     room: ROOM_META[params.get('room')] ? params.get('room') : 'all',
     sheetMode: 'mixed',
-    scope: 'pooled',
+    scope: 'laminate-pooled',
     boardThick: 19,
     ebThick: 1,
     kerf: 4,
     trim: 10,
     allowAllRotate: false,
     thickFilter: 'all',
-    mapThick: '19mm',
+    lamFilter: 'all',
+    mapThick: '19mm BB',
     search: '',
     highlightedLabel: null
   };
@@ -237,6 +299,22 @@ tr.highlight td{background:#fff6df}
     t.style.display = 'block';
     clearTimeout(showToast._tmr);
     showToast._tmr = setTimeout(() => { t.style.display = 'none'; }, 2800);
+  }
+
+  function coreLabel(th, tKey) {
+    if (th === `${tKey} BB`) return `${state.boardThick}mm Block Board`;
+    if (th === tKey) return `${state.boardThick}mm BWP Ply`;
+    if (th === 'HDHMR') return 'HDHMR (>8ft / CNC)';
+    if (th === '12mm') return '12mm BWP Ply';
+    if (th === '8mm') return '8mm BWP Ply';
+    return th;
+  }
+
+  function coreClass(th, tKey) {
+    if (th === `${tKey} BB`) return 'core-bb';
+    if (th === tKey) return 'core-ply';
+    if (th === 'HDHMR') return 'core-hdmr';
+    return 'core-thin';
   }
 
   function refresh() {
@@ -255,58 +333,112 @@ tr.highlight td{background:#fff6df}
       allowAllRotate: state.allowAllRotate
     });
 
-    // Update map thickness label names if boardThick changed
     const tKey = `${state.boardThick}mm`;
-    const btn19 = document.querySelector('#sheet-thick-tabs button[data-thick="19mm"], #sheet-thick-tabs button:first-child');
-    if (btn19) { btn19.dataset.thick = tKey; btn19.textContent = `${state.boardThick} mm BWP Sheets`; }
-    if (!currentPlan.packs[state.mapThick]) state.mapThick = tKey;
+    const bbKey = `${tKey} BB`;
+    const tabs = document.querySelectorAll('#sheet-thick-tabs button');
+    if (tabs[0]) { tabs[0].dataset.thick = bbKey; tabs[0].textContent = `${state.boardThick}mm Block Board (Doors <=8ft)`; }
+    if (tabs[1]) { tabs[1].dataset.thick = tKey; tabs[1].textContent = `${state.boardThick}mm BWP Carcass (56156 TD)`; }
+    if (!currentPlan.packs[state.mapThick]) state.mapThick = bbKey;
 
+    populateLamFilter();
     renderTabs();
-    renderKPIs(tKey);
+    renderKPIs(tKey, bbKey);
+    renderLaminateStrip();
     renderRoomStrip();
-    renderTable();
-    renderSheetMaps();
+    renderTable(tKey);
+    renderSheetMaps(tKey);
+  }
+
+  function populateLamFilter() {
+    const sel = document.getElementById('opt-lam-filter');
+    const prev = state.lamFilter;
+    const seen = new Map();
+    for (const it of currentPlan.catalog) {
+      if (!seen.has(it.lamKey)) seen.set(it.lamKey, it.lamShort);
+    }
+    sel.innerHTML = '<option value="all">All Merino Laminates</option>' +
+      [...seen.entries()].map(([k, lbl]) => `<option value="${k}">${lbl}</option>`).join('');
+    if (prev !== 'all' && !seen.has(prev)) state.lamFilter = 'all';
+    sel.value = state.lamFilter;
   }
 
   function renderTabs() {
     document.querySelectorAll('#room-tabs button').forEach(b => b.classList.toggle('active', b.dataset.room === state.room));
   }
 
-  function renderKPIs(tKey) {
+  function renderKPIs(tKey, bbKey) {
+    const pBB = currentPlan.packs[bbKey];
     const pCore = currentPlan.packs[tKey];
     const pHdmr = currentPlan.packs['HDHMR'];
     const p12 = currentPlan.packs['12mm'];
     const p8 = currentPlan.packs['8mm'];
-    const scopeText = state.room === 'all' ? (state.scope === 'pooled' ? 'Whole-House Pooled' : 'Room-by-Room Sum') : ROOM_META[state.room].name;
+    const scopeText = state.scope === 'element-laminate' ? 'Per Element + Laminate' : (state.scope === 'room-laminate' ? 'Per Room + Laminate' : 'By Laminate (Pooled)');
     const rolls = Math.ceil((currentPlan.totalEbMetres * 1.1) / 50);
 
     document.getElementById('kpi-cards').innerHTML = `
+      <div class="kpi bb">
+        <small>${bbKey} Block Board (&le;8ft Doors &amp; Drawers)</small>
+        <strong>${pBB.totalSheets} Sheets</strong>
+        <span>${pBB.sheetCount8}&times; 8x4${pBB.sheetCount10 ? ` + ${pBB.sheetCount10}&times; 10x4` : ''} &bull; <b>${pBB.wastePct.toFixed(1)}%</b> waste</span>
+      </div>
       <div class="kpi gold">
-        <small>Green Gold BWP ${tKey} (${scopeText})</small>
+        <small>${tKey} Green Gold BWP Carcass (56156 TD)</small>
         <strong>${pCore.totalSheets} Sheets</strong>
-        <span>${pCore.sheetCount8 ? `${pCore.sheetCount8}&times; 8x4` : ''}${pCore.sheetCount8 && pCore.sheetCount10 ? ' + ' : ''}${pCore.sheetCount10 ? `${pCore.sheetCount10}&times; 10x4 Tall` : ''} &bull; <b>${pCore.wastePct.toFixed(1)}%</b> waste</span>
+        <span>${pCore.sheetCount8 ? `${pCore.sheetCount8}&times; 8x4` : ''}${pCore.sheetCount8 && pCore.sheetCount10 ? ' + ' : ''}${pCore.sheetCount10 ? `${pCore.sheetCount10}&times; 10x4 Tall` : ''} &bull; <b>${pCore.wastePct.toFixed(1)}%</b> w</span>
       </div>
-      <div class="kpi" style="border-left-color:#6b46c1;background:#faf7ff">
-        <small>HDHMR CNC (TV Back &amp; Master Bed Rest)</small>
+      <div class="kpi hdmr">
+        <small>HDHMR (&gt;8ft Full-Height Doors &amp; CNC)</small>
         <strong>${pHdmr.totalSheets} Sheets</strong>
-        <span>8x4 (2440&times;1220) HDHMR &bull; <b>${pHdmr.wastePct.toFixed(1)}%</b> waste</span>
+        <span>${pHdmr.sheetCount8}&times; 8x4${pHdmr.sheetCount10 ? ` + ${pHdmr.sheetCount10}&times; 10x4 Tall` : ''} &bull; <b>${pHdmr.wastePct.toFixed(1)}%</b> w</span>
       </div>
       <div class="kpi">
-        <small>Green Gold BWP 12mm (Drawer Bottoms)</small>
-        <strong>${p12.totalSheets} Sheets</strong>
-        <span>8x4 (2440&times;1220) &bull; ${p12.wastePct.toFixed(1)}% waste</span>
+        <small>12mm &amp; 8mm BWP (56156 TD Inners)</small>
+        <strong>${p12.totalSheets + p8.totalSheets} Sheets</strong>
+        <span>12mm Drw Btm: <b>${p12.totalSheets}</b> &bull; 8mm Backs: <b>${p8.totalSheets}</b></span>
       </div>
       <div class="kpi">
-        <small>Green Gold BWP 8mm (Back Panels)</small>
-        <strong>${p8.totalSheets} Sheets</strong>
-        <span>${p8.sheetCount8}&times; 8x4${p8.sheetCount10 ? ` + ${p8.sheetCount10}&times; 10x4` : ''} &bull; ${p8.wastePct.toFixed(1)}% waste</span>
-      </div>
-      <div class="kpi">
-        <small>${state.ebThick}mm &times; 22mm PVC Edge Banding</small>
+        <small>${state.ebThick}mm &times; 22mm Edge Band (${scopeText})</small>
         <strong>${currentPlan.totalEbMetres} m</strong>
-        <span><b>${currentPlan.totalPieces}</b> total cutouts &bull; Order ~<b>${rolls}</b> rolls (50m/roll +10%)</span>
+        <span><b>${currentPlan.totalPieces}</b> cutouts &bull; Order ~<b>${rolls}</b> rolls (50m/roll)</span>
       </div>
     `;
+  }
+
+  function renderLaminateStrip() {
+    const el = document.getElementById('lam-strip');
+    const st = document.getElementById('lam-filter-status');
+    st.textContent = state.lamFilter === 'all'
+      ? `Showing all Merino laminates (Carcasses/Inners = 56156 TD Carnaby Wood)`
+      : `Filtered to ${LAMINATE_META[state.lamFilter]?.name || state.lamFilter} (click active swatch to clear)`;
+
+    el.innerHTML = currentPlan.laminateOrder.map(l => {
+      const canFilter = LAMINATE_META[l.key] !== undefined;
+      const isAct = state.lamFilter === l.key;
+      const bgStyle = l.hex2 ? `background:linear-gradient(90deg,${l.hex} 50%,${l.hex2} 50%)` : `background:${l.hex}`;
+      const sizeStr = `${l.buy8 ? `${l.buy8}&times; 8x4` : ''}${l.buy8 && l.buy10 ? ' + ' : ''}${l.buy10 ? `${l.buy10}&times; 10x4` : ''}`;
+      return `
+        <div class="lam-card ${isAct ? 'active' : ''}" data-pick-lam="${canFilter ? l.key : ''}" title="${l.name}">
+          <span class="lam-swatch" style="${bgStyle}"></span>
+          <div class="lam-info">
+            <strong>${l.code} &mdash; ${l.buyTotal} Sheets</strong>
+            <span>${l.name}</span>
+            <span><b>${sizeStr || '0'}</b> Merino 1mm lam</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    el.querySelectorAll('[data-pick-lam]').forEach(card => {
+      const k = card.dataset.pickLam;
+      if (!k) return;
+      card.addEventListener('click', () => {
+        state.lamFilter = state.lamFilter === k ? 'all' : k;
+        document.getElementById('opt-lam-filter').value = state.lamFilter;
+        renderLaminateStrip();
+        renderTable(`${state.boardThick}mm`);
+        renderSheetMaps(`${state.boardThick}mm`);
+      });
+    });
   }
 
   function renderRoomStrip() {
@@ -318,10 +450,10 @@ tr.highlight td{background:#fff6df}
           <span class="room-badge" style="background:${r.meta.color}">${r.meta.badge}</span>
         </div>
         <div class="rc-stats">
-          <span><b>${r.sheets19}</b> &times; ${state.boardThick}mm ply</span>
-          <span><b>${r.piecesCount}</b> cutouts</span>
-          <span><b>${r.sheetsHdmr}</b>&times;HDHMR &bull; <b>${r.sheets12}</b>&times;12m &bull; <b>${r.sheets8}</b>&times;8m</span>
-          <span>EB: <b>${r.ebMetres}m</b> (${r.waste19Pct}% w)</span>
+          <span><b>${r.sheetsBB}</b>&times; 19mm BB (Doors)</span>
+          <span><b>${r.sheets19}</b>&times; 19mm BWP (56156)</span>
+          <span><b>${r.sheetsHdmr}</b>&times; HDHMR &bull; <b>${r.sheets12}+${r.sheets8}</b>&times; Thin</span>
+          <span><b>${r.piecesCount}</b> pcs &bull; EB: <b>${r.ebMetres}m</b></span>
         </div>
       </div>
     `).join('');
@@ -333,28 +465,31 @@ tr.highlight td{background:#fff6df}
     });
   }
 
-  function renderTable() {
+  function renderTable(tKey) {
     const q = state.search.trim().toLowerCase();
     const tbody = document.getElementById('cutout-tbody');
     const filtered = currentPlan.catalog.filter(it => {
       if (state.thickFilter !== 'all' && it.thick !== state.thickFilter) return false;
+      if (state.lamFilter !== 'all' && it.lamKey !== state.lamFilter) return false;
       if (!q) return true;
-      return `${it.label} ${it.mod} ${it.name} ${it.roomName} ${it.gapNote}`.toLowerCase().includes(q);
+      return `${it.label} ${it.mod} ${it.elemGroup} ${it.name} ${it.roomName} ${it.gapNote} ${it.lamExt} ${it.lamInt} ${it.lamShort}`.toLowerCase().includes(q);
     });
 
     const scopeLabel = state.room === 'all' ? 'All Rooms Total' : ROOM_META[state.room].name;
-    document.getElementById('table-title').textContent = `${scopeLabel} — Element Cutout Details (${state.boardThick}mm Ply + ${state.ebThick}mm EB)`;
+    document.getElementById('table-title').textContent = `${scopeLabel} — Element Cutout Details (Block Board / BWP / HDHMR + Merino Laminate)`;
     document.getElementById('table-count').textContent = `${filtered.length} line items / ${filtered.reduce((s, i) => s + i.qty, 0)} pieces`;
 
     let html = '';
     let lastGroup = '';
     for (const it of filtered) {
-      const grp = `${it.roomName} › ${it.mod}`;
+      const grp = `${it.roomName} › ${it.elemGroup} › ${it.mod}`;
       if (grp !== lastGroup) {
         lastGroup = grp;
-        html += `<tr class="mod-group"><td colspan="10">${grp}</td></tr>`;
+        html += `<tr class="mod-group"><td colspan="11">${grp}</td></tr>`;
       }
       const isHi = state.highlightedLabel === it.label;
+      const lm = LAMINATE_META[it.lamKey] || LAMINATE_META['56156-TD'];
+      const dotStyle = lm.hex2 ? `background:linear-gradient(90deg,${lm.hex} 50%,${lm.hex2} 50%)` : `background:${lm.hex}`;
       const sheetPills = it.sheetRefs.map(s => `<button type="button" class="sheet-pill" data-jump-sheet="${s}" data-jump-thick="${it.thick}">${s}</button>`).join('');
       html += `
         <tr class="${isHi ? 'highlight' : ''}" data-row-label="${it.label}">
@@ -362,26 +497,30 @@ tr.highlight td{background:#fff6df}
           <td>${it.roomName}<br><small style="color:#586d63">${it.mod}</small></td>
           <td>${it.name}${it.hardware ? `<br><small style="color:#8a5a19">${it.hardware}</small>` : ''}</td>
           <td><b>${it.qty}</b></td>
-          <td>${it.thick}</td>
+          <td><span class="core-pill ${coreClass(it.thick, tKey)}">${coreLabel(it.thick, tKey)}</span></td>
+          <td style="min-width:175px">
+            <span class="lam-pill"><span class="lam-dot" style="${dotStyle}"></span><b>${lm.code}</b></span>
+            <br><small style="color:#445a4f">Ext: ${it.lamExt}<br>Int: ${it.lamInt}</small>
+          </td>
           <td>${it.finL} &times; ${it.finW}</td>
           <td>${it.ebCode}<br><small style="color:#586d63">${(it.ebLenTotalMm / 1000).toFixed(2)}m</small></td>
-          <td style="max-width:250px;color:#3d5248">${it.gapNote}</td>
+          <td style="max-width:230px;color:#3d5248">${it.gapNote}</td>
           <td><span class="cut-dim">${it.cutL} &times; ${it.cutW}</span></td>
           <td>${sheetPills}</td>
         </tr>
       `;
     }
-    tbody.innerHTML = html || '<tr><td colspan="10">No cutouts match your current filter.</td></tr>';
+    tbody.innerHTML = html || '<tr><td colspan="11">No cutouts match your current filter.</td></tr>';
 
     tbody.querySelectorAll('[data-jump-sheet]').forEach(btn => {
       btn.addEventListener('click', () => {
         const th = btn.dataset.jumpThick;
         if (state.mapThick !== th) {
           state.mapThick = th;
-          renderSheetMaps();
+          renderSheetMaps(tKey);
         }
         const sNo = btn.dataset.jumpSheet.replace('S', '');
-        const card = document.getElementById(`sheet-card-${th}-${sNo}`);
+        const card = document.getElementById(`sheet-card-${th.replace(/\s+/g, '_')}-${sNo}`);
         if (card) {
           card.scrollIntoView({ behavior: 'smooth', block: 'center' });
           card.classList.add('flash');
@@ -391,30 +530,65 @@ tr.highlight td{background:#fff6df}
     });
   }
 
-  function renderSheetMaps() {
+  function renderSheetMaps(tKey) {
     document.querySelectorAll('#sheet-thick-tabs button').forEach(b => b.classList.toggle('active', b.dataset.thick === state.mapThick));
     const pack = currentPlan.packs[state.mapThick];
     const grid = document.getElementById('sheet-grid');
     if (!pack || !pack.allSheets.length) {
-      document.getElementById('maps-summary').textContent = `No ${state.mapThick} sheets required for this selection.`;
+      document.getElementById('maps-summary').textContent = `No ${coreLabel(state.mapThick, tKey)} sheets required for this selection.`;
       grid.innerHTML = '';
       return;
     }
 
-    document.getElementById('maps-summary').textContent =
-      `${pack.allSheets.length} total ${state.mapThick} sheets (${pack.sheetCount8} × 8x4 + ${pack.sheetCount10} × 10x4) • Overall waste ${pack.wastePct.toFixed(1)}% (${(100 - pack.wastePct).toFixed(1)}% utilized). Click any cutout piece to highlight its row in the schedule.`;
+    const visibleSheets = state.lamFilter === 'all'
+      ? pack.allSheets
+      : pack.allSheets.filter(sh => sh.lamKey === state.lamFilter);
 
-    grid.innerHTML = pack.allSheets.map(sh => {
+    document.getElementById('maps-summary').textContent =
+      `${visibleSheets.length} of ${pack.allSheets.length} ${coreLabel(state.mapThick, tKey)} sheets (${pack.sheetCount8} × 8x4 + ${pack.sheetCount10} × 10x4) • Overall waste ${pack.wastePct.toFixed(1)}% — Each sheet background reflects the exact Merino Laminate pasted BEFORE cutting.`;
+
+    grid.innerHTML = visibleSheets.map(sh => {
       const pctUsed = ((sh.usedArea / (sh.width * sh.height)) * 100).toFixed(1);
       const scale = 600 / sh.width;
       const svgW = 600;
       const svgH = Math.round(sh.height * scale);
+      const patId = `sheet-pat-${state.mapThick.replace(/[^a-zA-Z0-9]/g, '')}-${sh.globalNo}`;
+
+      // Build Laminate-colored sheet SVG background definition (woodgrain, dual-tone Blue+Pink split, or solid Merino laminate)
+      let bgFill = sh.lamHex || '#f2eee4';
+      let defsSvg = '';
+      if (sh.lamHex2) {
+        defsSvg = `<defs>
+          <pattern id="${patId}" width="120" height="40" patternUnits="userSpaceOnUse">
+            <rect width="60" height="40" fill="${sh.lamHex}"/>
+            <rect x="60" width="60" height="40" fill="${sh.lamHex2}"/>
+            <line x1="60" y1="0" x2="60" y2="40" stroke="#ffffffaa" stroke-width="1"/>
+          </pattern>
+        </defs>`;
+        bgFill = `url(#${patId})`;
+      } else if (sh.lamGrain === 'wood') {
+        defsSvg = `<defs>
+          <pattern id="${patId}" width="180" height="22" patternUnits="userSpaceOnUse">
+            <rect width="180" height="22" fill="${sh.lamHex}"/>
+            <path d="M0 6 Q45 3 90 6 T180 6 M0 15 Q50 18 100 15 T180 15" fill="none" stroke="#00000022" stroke-width="1"/>
+          </pattern>
+        </defs>`;
+        bgFill = `url(#${patId})`;
+      } else if (sh.lamGrain === 'flute') {
+        defsSvg = `<defs>
+          <pattern id="${patId}" width="10" height="10" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="${sh.lamHex}"/>
+            <line x1="5" y1="0" x2="5" y2="10" stroke="#00000018" stroke-width="1"/>
+          </pattern>
+        </defs>`;
+        bgFill = `url(#${patId})`;
+      }
 
       const offcutSvg = sh.freeRects.filter(r => r.w >= 140 && r.h >= 110).map(r => {
         const x = (r.x * scale).toFixed(1), y = (r.y * scale).toFixed(1), w = (r.w * scale).toFixed(1), h = (r.h * scale).toFixed(1);
         return `<g>
-          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e8e2d3" stroke="#998f7c" stroke-dasharray="3,2" stroke-width="0.8"/>
-          ${w > 54 && h > 16 ? `<text x="${Number(x) + Number(w) / 2}" y="${Number(y) + Number(h) / 2 + 3}" text-anchor="middle" font-size="8" font-family="monospace" fill="#6b6354">OFF ${Math.round(r.w)}×${Math.round(r.h)}</text>` : ''}
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff55" stroke="#ffffffaa" stroke-dasharray="4,2" stroke-width="0.9"/>
+          ${w > 54 && h > 16 ? `<text x="${Number(x) + Number(w) / 2}" y="${Number(y) + Number(h) / 2 + 3}" text-anchor="middle" font-size="8" font-family="monospace" font-weight="bold" fill="#1d221f">OFF ${Math.round(r.w)}×${Math.round(r.h)}</text>` : ''}
         </g>`;
       }).join('');
 
@@ -424,20 +598,37 @@ tr.highlight td{background:#fff6df}
         const showLabel = Number(w) > 34 && Number(h) > 14;
         const showDim = Number(w) > 48 && Number(h) > 25;
         return `<g class="svg-piece" data-lbl="${pl.baseLabel}" style="cursor:pointer">
-          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}22" stroke="${col}" stroke-width="1.2"/>
-          <title>${pl.uid} (${pl.roomName} - ${pl.mod}): Cut ${pl.w}×${pl.h} mm | ${pl.ebCode}${pl.rotated ? ' | Rotated 90°' : ''}</title>
-          ${showLabel ? `<text x="${Number(x) + Number(w) / 2}" y="${Number(y) + Number(h) / 2 - (showDim ? 2 : -3)}" text-anchor="middle" font-size="${Number(w) < 68 ? 7 : 8.5}" font-family="monospace" font-weight="bold" fill="#142d22">${pl.uid}${pl.rotated ? ' ↻' : ''}</text>` : ''}
-          ${showDim ? `<text x="${Number(x) + Number(w) / 2}" y="${Number(y) + Number(h) / 2 + 8}" text-anchor="middle" font-size="7.5" font-family="monospace" fill="#2c4439">${Math.round(pl.w)}×${Math.round(pl.h)}</text>` : ''}
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffffc8" stroke="${col}" stroke-width="1.5"/>
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}1e" pointer-events="none"/>
+          <title>${pl.uid} (${pl.roomName} › ${pl.elemGroup} › ${pl.mod}): Cut ${pl.w}×${pl.h} mm | Laminate: ${sh.lamName} | ${pl.ebCode}${pl.rotated ? ' | Rotated 90°' : ''}</title>
+          ${showLabel ? `<text x="${Number(x) + Number(w) / 2}" y="${Number(y) + Number(h) / 2 - (showDim ? 2 : -3)}" text-anchor="middle" font-size="${Number(w) < 68 ? 7 : 8.5}" font-family="monospace" font-weight="bold" fill="#11241b">${pl.uid}${pl.rotated ? ' ↻' : ''}</text>` : ''}
+          ${showDim ? `<text x="${Number(x) + Number(w) / 2}" y="${Number(y) + Number(h) / 2 + 8}" text-anchor="middle" font-size="7.5" font-family="monospace" fill="#1f352b">${Math.round(pl.w)}×${Math.round(pl.h)}</text>` : ''}
         </g>`;
       }).join('');
 
+      const bannerBg = sh.lamHex2
+        ? `background:linear-gradient(90deg,${sh.lamHex}44 0%,${sh.lamHex2}44 100%);color:${sh.lamTextInk}`
+        : `background:${sh.lamHex}38;color:${sh.lamTextInk}`;
+      const dotBg = sh.lamHex2
+        ? `background:linear-gradient(90deg,${sh.lamHex} 50%,${sh.lamHex2} 50%)`
+        : `background:${sh.lamHex}`;
+
       return `
-        <article class="sheet-card" id="sheet-card-${state.mapThick}-${sh.globalNo}">
+        <article class="sheet-card" id="sheet-card-${state.mapThick.replace(/\s+/g, '_')}-${sh.globalNo}">
           <div class="sheet-card-head">
-            <strong>Sheet #${sh.globalNo} (${state.mapThick})</strong>
-            <span>${sh.grade || ''}${sh.roomScope ? ` • ${sh.roomScope}` : ''} &bull; <b>${pctUsed}%</b> used (${sh.placements.length} pcs)</span>
+            <div>
+              <strong>Sheet #${sh.globalNo} (${coreLabel(state.mapThick, tKey)})</strong>
+              <span style="color:var(--muted)">${sh.grade || ''}${sh.roomScope ? ` &bull; <b>${sh.roomScope}</b>` : ''}</span>
+            </div>
+            <span style="text-align:right"><b>${pctUsed}%</b> used<br>${sh.placements.length} pcs</span>
           </div>
-          <svg class="sheet-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Sheet ${sh.globalNo} cutting map">
+          <div class="sheet-lam-banner" style="${bannerBg};border-color:${sh.lamBorder}55">
+            <span class="lam-swatch" style="width:18px;height:18px;border-radius:3px;${dotBg}"></span>
+            <span>PASTE FIRST: ${sh.lamName}</span>
+          </div>
+          <svg class="sheet-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Sheet ${sh.globalNo} ${sh.lamName} cutting map">
+            ${defsSvg}
+            <rect width="${svgW}" height="${svgH}" fill="${bgFill}"/>
             ${offcutSvg}
             ${pieceSvg}
           </svg>
@@ -448,7 +639,7 @@ tr.highlight td{background:#fff6df}
     grid.querySelectorAll('.svg-piece').forEach(el => {
       el.addEventListener('click', () => {
         state.highlightedLabel = el.dataset.lbl;
-        renderTable();
+        renderTable(tKey);
         const row = document.querySelector(`tr[data-row-label="${state.highlightedLabel}"]`);
         if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
@@ -466,7 +657,7 @@ tr.highlight td{background:#fff6df}
     const btn = e.target.closest('button[data-thick]');
     if (!btn) return;
     state.mapThick = btn.dataset.thick;
-    renderSheetMaps();
+    renderSheetMaps(`${state.boardThick}mm`);
   });
   document.getElementById('opt-sheet-mode').addEventListener('change', e => { state.sheetMode = e.target.value; refresh(); });
   document.getElementById('opt-scope').addEventListener('change', e => { state.scope = e.target.value; refresh(); });
@@ -475,50 +666,63 @@ tr.highlight td{background:#fff6df}
   document.getElementById('opt-kerf').addEventListener('change', e => { state.kerf = Math.max(1, Number(e.target.value) || 4); refresh(); });
   document.getElementById('opt-trim').addEventListener('change', e => { state.trim = Math.max(0, Number(e.target.value) || 0); refresh(); });
   document.getElementById('opt-rotate').addEventListener('change', e => { state.allowAllRotate = e.target.checked; refresh(); });
-  document.getElementById('opt-thick-filter').addEventListener('change', e => { state.thickFilter = e.target.value; renderTable(); });
-  document.getElementById('opt-search').addEventListener('input', e => { state.search = e.target.value; renderTable(); });
+  document.getElementById('opt-thick-filter').addEventListener('change', e => { state.thickFilter = e.target.value; renderTable(`${state.boardThick}mm`); });
+  document.getElementById('opt-lam-filter').addEventListener('change', e => {
+    state.lamFilter = e.target.value;
+    renderLaminateStrip();
+    renderTable(`${state.boardThick}mm`);
+    renderSheetMaps(`${state.boardThick}mm`);
+  });
+  document.getElementById('opt-search').addEventListener('input', e => { state.search = e.target.value; renderTable(`${state.boardThick}mm`); });
 
   document.getElementById('btn-print').addEventListener('click', () => window.print());
 
   document.getElementById('btn-export-csv').addEventListener('click', () => {
+    const tKey = `${state.boardThick}mm`;
     const rows = [
-      ['Room', 'Module', 'Label', 'Element Name', 'Qty', 'Ply Thickness', 'Finished L (mm)', 'Finished W (mm)', 'Edge Banding', 'EB Total (m)', 'Gap / Clearance Basis', 'Cut L (mm)', 'Cut W (mm)', 'Sheet Map Refs'],
+      ['Room', 'Element Group', 'Module', 'Label', 'Element Name', 'Qty', 'Core Material', 'Exterior / Face Laminate', 'Inner / Back Laminate', 'Finished L (mm)', 'Finished W (mm)', 'Edge Banding', 'EB Total (m)', 'Gap / Clearance Basis', 'Cut L (mm)', 'Cut W (mm)', 'Sheet Map Refs'],
       ...currentPlan.catalog.map(i => [
-        i.roomName, i.mod, i.label, i.name, i.qty, i.thick, i.finL, i.finW, i.ebCode, (i.ebLenTotalMm / 1000).toFixed(2), i.gapNote, i.cutL, i.cutW, i.sheetRefs.join(' ')
+        i.roomName, i.elemGroup, i.mod, i.label, i.name, i.qty, coreLabel(i.thick, tKey), i.lamExt, i.lamInt, i.finL, i.finW, i.ebCode, (i.ebLenTotalMm / 1000).toFixed(2), i.gapNote, i.cutL, i.cutW, i.sheetRefs.join(' ')
       ])
     ];
     const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = `unit6-3bhk-${state.room}-green-gold-bwp-${state.boardThick}mm-cutlist.csv`;
+    a.download = `unit6-3bhk-${state.room}-blockboard-bwp-hdmr-56156td-cutlist.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast('Downloaded cut-list CSV');
+    showToast('Downloaded factory laminate-first cut-list CSV');
   });
 
   document.getElementById('btn-copy-order').addEventListener('click', async () => {
-    const tKey = `${state.boardThick}mm`;
-    const pC = currentPlan.packs[tKey], pH = currentPlan.packs['HDHMR'], p12 = currentPlan.packs['12mm'], p8 = currentPlan.packs['8mm'];
+    const tKey = `${state.boardThick}mm`, bbKey = `${tKey} BB`;
+    const pBB = currentPlan.packs[bbKey], pC = currentPlan.packs[tKey], pH = currentPlan.packs['HDHMR'], p12 = currentPlan.packs['12mm'], p8 = currentPlan.packs['8mm'];
     const lines = [
-      `UNIT 6_3BHK — GREEN GOLD BWP & HDHMR ORDER (${state.room === 'all' ? 'FULL HOUSE POOLED' : ROOM_META[state.room].name.toUpperCase()})`,
-      `• ${tKey} Green Gold BWP: ${pC.totalSheets} sheets (${pC.sheetCount8}x 8x4 + ${pC.sheetCount10}x 10x4 Tall) — ${pC.wastePct.toFixed(1)}% waste`,
-      `• HDHMR 18/19mm CNC (TV Back & Master Bed Rest): ${pH.totalSheets} sheets (8x4)`,
+      `UNIT 6_3BHK — FACTORY SUBSTRATE + MERINO LAMINATE ORDER (${state.room === 'all' ? 'BY LAMINATE + MATERIAL' : ROOM_META[state.room].name.toUpperCase()})`,
+      `• ${bbKey} Block Board (<=8ft Doors, Shutters, Drawers, Decks): ${pBB.totalSheets} sheets (${pBB.sheetCount8}x 8x4${pBB.sheetCount10 ? ` + ${pBB.sheetCount10}x 10x4` : ''}) — ${pBB.wastePct.toFixed(1)}% waste`,
+      `• ${tKey} Green Gold BWP Ply (Carcasses & Shelves): ${pC.totalSheets} sheets (${pC.sheetCount8}x 8x4 + ${pC.sheetCount10}x 10x4 Tall) — ${pC.wastePct.toFixed(1)}% waste`,
+      `• HDHMR (>8ft Full-Height Doors & CNC): ${pH.totalSheets} sheets (${pH.sheetCount8}x 8x4${pH.sheetCount10 ? ` + ${pH.sheetCount10}x 10x4 Tall` : ''})`,
       `• 12mm Green Gold BWP (Drawer Bottoms): ${p12.totalSheets} sheets (8x4)`,
       `• 8mm Green Gold BWP (Back Panels): ${p8.totalSheets} sheets (${p8.sheetCount8}x 8x4${p8.sheetCount10 ? ` + ${p8.sheetCount10}x 10x4` : ''})`,
-      `• ${state.ebThick}mm x 22mm PVC Edge Banding: ${currentPlan.totalEbMetres} m (~${Math.ceil(currentPlan.totalEbMetres * 1.1 / 50)} rolls @ 50m)`
+      `• ${state.ebThick}mm x 22mm PVC Edge Banding: ${currentPlan.totalEbMetres} m (~${Math.ceil(currentPlan.totalEbMetres * 1.1 / 50)} rolls @ 50m)`,
+      '',
+      'MERINO LAMINATE SHEETS (PASTE BEFORE CUTTING — 56156 TD CARNABY WOOD ALL INTERIORS):'
     ];
+    for (const l of currentPlan.laminateOrder) {
+      lines.push(`- ${l.code} (${l.name}): ${l.buyTotal} sheets (${l.buy8 ? `${l.buy8}x 8x4` : ''}${l.buy8 && l.buy10 ? ' + ' : ''}${l.buy10 ? `${l.buy10}x 10x4` : ''})`);
+    }
     if (state.room === 'all') {
       lines.push('', 'ROOM-WISE BREAKDOWN:');
       for (const r of Object.values(currentPlan.byRoom)) {
-        lines.push(`- ${r.meta.name}: ${r.sheets19}x${tKey} (${r.sheets19_8}x8x4 + ${r.sheets19_10}x10x4), ${r.sheetsHdmr}xHDHMR, ${r.sheets12}x12mm, ${r.sheets8}x8mm, ${r.ebMetres}m EB (${r.piecesCount} pcs)`);
+        lines.push(`- ${r.meta.name}: ${r.sheetsBB}xBB, ${r.sheets19}x${tKey}, ${r.sheetsHdmr}xHDHMR, ${r.sheets12}x12mm, ${r.sheets8}x8mm, ${r.ebMetres}m EB (${r.piecesCount} pcs)`);
       }
     }
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
-      showToast('Copied merchant ply order to clipboard');
+      showToast('Copied board + Merino laminate order to clipboard');
     } catch {
-      showToast('See KPI cards above for ply totals');
+      showToast('See KPI cards & Merino strip above');
     }
   });
 

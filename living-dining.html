@@ -8,6 +8,7 @@
 :root{font-family:Georgia,serif;color:#283c37;background:#edf0ec;--line:#cbd5cd;--ink:#274b3e;--accent:#537a65;letter-spacing:0}*{box-sizing:border-box}body{margin:0}button,input,select{font:12px Verdana,sans-serif}button{border:1px solid #becdc2;background:#fcfdfb;color:var(--ink);border-radius:3px;padding:8px 10px;cursor:pointer;min-height:34px;display:inline-flex;gap:7px;align-items:center;justify-content:center}button.active,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bb8a4c;outline-offset:3px}button:disabled{opacity:.5;cursor:default}button svg{width:16px;height:16px;flex-shrink:0}header{background:#fafcf8;border-bottom:1px solid var(--line);padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:25px;font-weight:normal;margin:0}header p{font:11px/1.6 Verdana,sans-serif;margin:5px 0 0;color:#586b60}.stamp{font:10px/1.7 Verdana,sans-serif;border:1px solid #aebfb2;padding:6px 10px;flex-shrink:0}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 316px}.stage{min-width:0;background:#dce5df}.toolbar{padding:9px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:#f8faf6}.toolbar .spacer{flex:1}#viewport{position:relative;height:calc(100vh - 185px);min-height:500px;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}#view-label{position:absolute;top:15px;left:16px;max-width:calc(100% - 32px);font:10px/1.5 Verdana,sans-serif;background:#fffffff0;padding:8px 11px;pointer-events:none}.loading{position:absolute;inset:0;display:grid;place-items:center;background:#e4e9e3;font:13px/1.7 Verdana,sans-serif;padding:30px;text-align:center}.loading[hidden]{display:none}.stage-footer{display:flex;justify-content:space-between;gap:12px;padding:9px 15px;font:10px/1.5 Verdana,sans-serif;border-top:1px solid var(--line);background:#f8faf6}.stage-footer span{max-width:74%}aside{background:#fafcf8;border-left:1px solid var(--line);padding:20px 19px;font:11px/1.65 Verdana,sans-serif;overflow-y:auto;max-height:calc(100vh - 75px)}h2{font:21px Georgia,serif;margin:0 0 12px}h3{font:16px Georgia,serif;margin:21px 0 8px}dl{margin:0}dl div{padding:6px 0;border-bottom:1px solid #e0e6df;display:flex;justify-content:space-between;gap:10px}dt{color:#607266}dd{margin:0;font-weight:bold;text-align:right}.toggle{display:flex;gap:9px;align-items:center;padding:5px 0;cursor:pointer}.toggle input{accent-color:var(--accent);flex-shrink:0}.note{border-left:3px solid #b78a51;padding-left:10px;color:#6b563e;font-size:11px;line-height:1.75}.swatches{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.swatches span{display:inline-flex;align-items:center;gap:5px}.swatch{width:12px;height:12px;border:1px solid #0001;display:inline-block}small{font-size:10px;color:#5a6c61}.checks{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}.checks output{display:block}.doc{background:#fff;border-top:1px solid var(--line);padding:30px 5%;font:12px/1.8 Verdana,sans-serif}.doc h2{font-size:25px}.doc p{max-width:1150px}.doc nav{display:flex;gap:12px;flex-wrap:wrap}.doc a{color:var(--ink)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font:11px/1.65 Verdana,sans-serif;min-width:680px}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #dfe5df}th{background:#eef3ed;font-weight:normal;color:#39594a}.stats{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;margin:15px 0}.stats strong{font:23px Georgia,serif;display:block;color:var(--ink)}.factory-link{align-self:center;padding:8px;color:#315c46;font:12px Verdana,sans-serif}@media(max-width:850px){.workspace{grid-template-columns:1fr}#viewport{height:65vh;min-height:440px}aside{border-left:0;border-top:1px solid var(--line);max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:18px}.aside-bottom{grid-column:1/-1}header{padding:14px}h1{font-size:21px}.toolbar{padding:8px}.toolbar button{font-size:10px;padding:7px}.doc{padding:24px 16px}}@media(max-width:430px){header{align-items:flex-start}.stamp{font-size:9px;max-width:100px}h1{font-size:19px}header p{font-size:10px}.toolbar .spacer{display:none}.stage-footer{font-size:9px}}@media print{header{padding:0 0 12px}.toolbar,aside,.stage-footer,.print-hide,.factory-link{display:none}.workspace{display:block}#viewport{height:160mm;min-height:0}.doc{break-before:page;padding:0;border:0}table{min-width:0}tr{break-inside:avoid}.table-wrap{overflow:visible}body{background:white}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script src="leaf-mural-dxf.js"></script>
 <link rel="stylesheet" href="studio-ui.css">
 <script defer src="studio-ui.js"></script>
 </head>
@@ -70,7 +71,7 @@
       <div><dt>5'11" User Floor-Touch Table</dt><dd>518 W x 520 D x 420 H (Y 0–420)</dd></div>
       <div><dt>Pooja Tray / Thin / Box</dt><dd>820 H / 366 H / 310 H</dd></div>
       <div><dt>South Sofa Wall (Z = 3300)</dt><dd>5170 Clean Plaster Wall (No Back Storage)</dd></div>
-      <div><dt>West-Corner Leaf Relief</dt><dd>R1220 Backlit Stone Disc + 7 Leaves (West)</dd></div>
+      <div><dt>West-Corner Leaf Relief (DXF)</dt><dd>1,500 H x 823 W (R710 Moon + 7 Leaves, 37–71 mm Z)</dd></div>
       <div><dt>Cloud Bubble L-Sofa S1</dt><dd>3450 W x 1000 / 1780 West L (X 20–3470)</dd></div>
       <div><dt>Backrest / Seat / Right Arm</dt><dd>55 cm H (550) / 80 cm Seat (800) / 25 cm Arm</dd></div>
       <div><dt>Side-Wall Bubble Chaise</dt><dd>Zero Side Backrest (Clubs to TV Bed)</dd></div>
@@ -100,6 +101,8 @@
     <label class="toggle"><input id="pooja-pullouts" type="checkbox">Extend Mandir Drawers, Trays &amp; Sitting Table</label>
     <label for="sofa-operation">Modular Cloud Bed Mode</label>
     <select id="sofa-operation" style="width:100%;margin:7px 0;padding:8px"><option value="closed">L-Sofa Mode (West Chaise)</option><option value="pulled">1 / Slide 1st West Bubble Module</option><option value="bed">2 / Club Both Modules into TV Bed</option></select>
+    <label for="leaf-placement">5ft DXF Leaf Mural Position</label>
+    <select id="leaf-placement" style="width:100%;margin:7px 0;padding:8px"><option value="west">West Corner (1:1 DXF Above L-Sofa, X 25–848)</option><option value="sofa_right">Sofa Right End (X 2,647–3,470, Flipped)</option><option value="east_mirrored">East Open Wall End (X 4,302–5,125, Flipped)</option></select>
     <h3>Sofa Construction</h3>
     <label for="sofa-layer">Construction layer</label>
     <select id="sofa-layer" style="width:100%;margin:7px 0;padding:8px"><option value="finished">Finished upholstery</option><option value="cutaway">Frame with cushions</option><option value="frame">Timber frame and metal decks</option><option value="layers">Exploded cushion layers</option></select>
@@ -155,7 +158,7 @@
         <tr><td>TV-WAVE / 3D Wavy Wall + R320 Curved East Border</td><td>3300 W x 1960 H x 46 D; North wall X 1350–4650, Z 0–46, Y 600–2560</td><td>Wrapped along its top &amp; East perimeter by a sculpted **60 mm wide × R320 Curved Arch Border (`TV-WAVE-BORDER`)** in **Merino 27104 LV Hazel** with concealed backlit halo LED flowing down to meet the `R190` curved credenza end below, enclosing 3 modular CNC-carved 3D dune-wave HDHMR panels (`X = 1355..4590`) &amp; 75&quot; OLED TV.</td></tr>
         <tr><td>P1 / Vastu East-Wall White CNC Pooja Mandir (-90°)</td><td>590 W x 580 D x 2120 H; Rotated -90° flush on East 600 mm wall return @ X = 8975, Z = 5..595, Y = 0–2120</td><td>**Rotated `-90°` onto the East wall for Vastu (worshippers face East `+X` during prayer).** Engineered for your **5'11" (`1,803.4 mm`)** height with CNC Lotus-Jaali gates, pull-out Prasad tray (`Y = 816`), floor-touching sitting table (`Y = 0..420`), thin samagri tray (`Y = 366`), and rolling puja box (`Y = 310`).</td></tr>
         <tr><td>S1 / Modular Cloud Bubble L-Sofa-Cum-Bed</td><td>3450 W x 1000 / 1780 West L (X 20–3470); Backrest 550 H (55 cm); Seat 800 D (80 cm); Right Arm 250 W (25 cm)</td><td>Zero backrest &amp; zero armrest on West side wall (`X = 20`)! Built from `4 × 800 mm` quilted Cloud Bubble modules (`800 D`, `400 H` seat + `550 H` South backrest) plus `250 W × 550 H` Right arm. Both West-wall armless bubble modules (`800 × 780` + `800 × 800`) **slide &amp; club edge-to-edge in front of the main sofa (`X = 1,620..3,220, Z = 1,500..2,300`)** to form a level **`1,600 × 1,580+` Cloud Sofa-Cum-Bed facing the TV**, leaving `1,700 mm` clear walkway to `M.Bed D1`.</td></tr>
-        <tr><td>W-LEAF / West-Corner Backlit Half-Moon Leaf Relief (No Back Storage)</td><td>Plaster Wall: X 0–5150 (No Storage); West Half-Moon Disc: R1220 at X 25–1245 + 7 Feather Leaves; East Wavy Mirror at X 4480</td><td>Zero cabinets behind sofa: full matte ivory limewash plaster wall (`#ebe3d6`). The **2700K golden-backlit grey stone half-moon disc (`R = 1,220 mm`)** &amp; **7 carved feather plaster leaves** (Roasted Cocoa, Copper-Terracotta, Warm Sand, Cream &amp; Chalk) cascade from the **West/left corner** up-right above the L-chaise, balanced by a sculptural black wavy floor mirror on the open East plaster wall.</td></tr>
+        <tr><td>W-LEAF / 1:1 DXF Backlit 5 ft Leaf &amp; Moon Mural (No Back Storage)</td><td>Plaster Wall: X 0–5150 (No Storage); DXF Mural: 1,500 H x 823 W (Y 730–2,230, 37–71 mm Z-stack); East Wavy Mirror at X 4480</td><td>Built from exact 1:1 factory DXF vectors (<a href="sofabackwalldxfs/Leaf_Moon_Mural_5ft_CNC_DXF_Factory_Guide.pdf">Factory Guide PDF</a>): 25 mm rear BWR ply C-ring (`09`) with 2,700K COB halo arc, `12 mm` Pale Travertine Moon (`00`), 7 loose stacked HDHMR leaves (`L1..L7`) on 6 mm alignment dowels + 15 raised vein ribs + 41 deep ball-nose channels, hung `180 mm` above the `550 mm` backrest. Includes selector for West Corner (`1:1`), Sofa Right, or East End.</td></tr>
         <tr><td>D-TBL &amp; D-CHR-1..6 / 90° Rotated N–S Marble Dining &amp; 6 Chairs</td><td>Table: 1050 W (X) x 1950 L (Z) x 760 H centered @ (6850, 1650); 6x Chairs: 540 W x 530 D x 790 H</td><td>**Rotated `90°` North–South** centered at `(6850, 1650)` so its long axis parallels `SLD1` and opens **`1,020 mm` table-to-Mandir worship clearance** in front of the East-wall Pooja (`640 mm` behind East chairs), with **6 curved-back Warm Brown Wood Polish (`#5c3a21`) chairs**.</td></tr>
       </tbody>
     </table>
@@ -196,6 +199,15 @@
   <h3>Assembly Sequence</h3>
   <ol><li>Obtain supplier drawings and a sample of the wheeled pop-up mechanism before cutting.</li><li>Dry-assemble the curved back frame, mounting cheeks, central deck and fixed end seats. Keep the carriage route clear.</li><li>Trial wheels and guides on the actual floor. Pull fully before raising; engage approved positive locks before loading.</li><li>Match cushion tops, then fit the boucle backrest, seats and concealed pull strap.</li><li>Verify loading, stability, closing sequence, pinch protection and upholstery through the furniture maker and mechanism supplier.</li></ol>
   <p><strong>Bed-mode restriction:</strong> move the coffee table clear before pulling. The fixed seat and back remain in place. Lower completely before rolling back underneath; never use the lift partly engaged. The model hides the coffee table but does not allocate its storage location. Keep hands away from scissor links and do not let children operate the mechanism.</p>
+  <h3>5 ft Backlit 3D Leaf &amp; Moon Sofa-Wall Mural — Factory CNC DXF Files &amp; Guide</h3>
+  <p>1:1 mm millimeter DXF bundle (<strong>1,500 H &times; 823 W mm</strong>; 1&times; `12 mm` HDHMR + 1&times; `8 mm` HDHMR + `25 mm` BWR C-ring offcut; separate painter workflow before assembly):</p>
+  <ul>
+    <li><a href="sofabackwalldxfs/Leaf_Moon_Mural_5ft_CNC_DXF_Factory_Guide.pdf">Leaf_Moon_Mural_5ft_CNC_DXF_Factory_Guide.pdf</a> — 5-page Split-Vendor Execution Manual, Layer-to-Bit Table &amp; Painter Swatch Sheet</li>
+    <li><a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/FACTORY_CNC_TOOLPATH_README.txt">FACTORY_CNC_TOOLPATH_README.txt</a> — ArtCAM / Aspire / AutoCAD toolpath summary</li>
+    <li><a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/MASTER_1to1_ASSEMBLED_REFERENCE.dxf">MASTER_1to1_ASSEMBLED_REFERENCE.dxf</a> — Assembled + exploded 1:1 verification DXF (rendered live in this 3D model)</li>
+    <li>Pre-nested 8&times;4 Sheets: <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/SHEET_1_12MM_HDHMR_2440x1220.dxf">SHEET_1_12MM_HDHMR_2440x1220.dxf</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/SHEET_2_8MM_HDHMR_2440x1220.dxf">SHEET_2_8MM_HDHMR_2440x1220.dxf</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/SHEET_3_25MM_BWR_PLY_SUBFRAME.dxf">SHEET_3_25MM_BWR_PLY_SUBFRAME.dxf</a></li>
+    <li>Standalone Parts: <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/00_moon_base_12mm.dxf">00 Moon (12mm)</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/01_leaf1_top_right_white_8mm.dxf">L1 White</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/02_leaf2_upper_left_sand_8mm.dxf">L2 Sand</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/03_leaf3_center_beige_12mm.dxf">L3 Beige</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/04_leaf4_right_terracotta_12mm.dxf">L4 Terracotta</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/05_leaf5_hero_walnut_12mm.dxf">L5 Hero Walnut</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/06_leaf6_lower_left_clay_12mm.dxf">L6 Rose Clay</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/07_leaf7_bottom_sand_8mm.dxf">L7 Biscuit Sand</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/08_raised_major_vein_ribs_6mm.dxf">08 Raised Ribs (15 pcs)</a> &bull; <a href="sofabackwalldxfs/leaf_moon_mural_5ft_factory_DXF_bundle/individual_parts/09_rear_subframe_batten_25mm.dxf">09 Rear C-Ring</a></li>
+  </ul>
 </section>
 
 <section class="doc" id="real-renders">
@@ -1022,59 +1034,11 @@ try {
   sofaPart('S1-FABRIC', 'Cloud Boucle Cover', box(sofaLayers, 1600, 2, 780, sofaCenter, 432, seatCenterZ, sofaFabric), 'Warm Ochre Cloud Boucle weave');
   label(groups.labels, 'S1 / CLOUD L-SOFA-CUM-BED (55H / 80D / 25 ARM)', [1745, 920, 2650], 115);
 
-  // --- 6B. SOUTH SOFA BACK WALL (NO STORAGE BEHIND SOFA; LEAF DESIGN IN WEST/LEFT CORNER):
-  // Clean Full-Span Warm Ivory Plaster Wall (X = 0..5150) + West-Corner Glowing Stone Half-Moon Disc (X = 25..1245) & 7 Carved Feather Leaves ---
+  // --- 6B. SOUTH SOFA BACK WALL (NO STORAGE BEHIND SOFA; 1:1 DXF 5 FT LEAF & MOON MURAL + OPTION):
+  // Clean Full-Span Warm Ivory Plaster Wall (X = 0..5150)
   const mainPlasterWall = box(groups.leafWall, 5150, 2690, 24, 2575, 1345, 3288, plasterWallMat, true);
   box(groups.leafWall, 22, 2690, 32, 5156, 1345, 3284, haloDiscMat, true);
   registerPart('W-PLASTER-WALL', 'Clean Full-Span Ivory Limewash Plaster Wall (5150 W x 2690 H, No Back Storage)', 'Sofa Back Wall', mainPlasterWall, 'Zero storage behind sofa; hand-troweled matte ivory plaster cladding', 1, 'x');
-
-  // West-Corner Glowing Half-Moon Stone Architectural Disc (R = 1220, X = 25..1245, Y = 220..2660)
-  const discCenterX = 25, discCenterY = 1440, discR = 1220;
-  const discShape = new THREE.Shape();
-  discShape.moveTo(0, -discR);
-  discShape.absarc(0, 0, discR, -Math.PI / 2, Math.PI / 2, false);
-  discShape.closePath();
-  const discMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(discShape, { depth: 24, bevelEnabled: true, bevelThickness: 4, bevelSize: 4, curveSegments: 48 }), haloDiscMat);
-  discMesh.position.set(discCenterX, discCenterY, 3242);
-  discMesh.castShadow = true; discMesh.receiveShadow = true;
-  groups.leafWall.add(discMesh);
-  const haloPts = [];
-  for (let i = 0; i <= 48; i++) {
-    const a = -Math.PI * 0.5 + (i / 48) * Math.PI;
-    haloPts.push(new THREE.Vector3(discCenterX + Math.cos(a) * (discR - 8), discCenterY + Math.sin(a) * (discR - 8), 3268));
-  }
-  groups.leafWall.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(haloPts), 56, 22, 12, false), glowMat));
-  registerPart('W-HALO-DISC', 'West-Corner Backlit Stone Half-Moon Disc (R1220, 2700K Halo Glow)', 'Sofa Back Wall', discMesh, 'Soft Stone-Grey Carved Half-Moon Disc in West Corner with Warm Halo LED', 1, 'x', true);
-
-  // 7 Carved Feathered Plaster Leaves Bursting Up-Right from Bottom-Left West Corner across Glowing Halo
-  function createFeatheredLeaf(id, title, anchorX, anchorY, len, w, tiltDeg, zFront, thickness, mainMat, veinMat) {
-    const lg = new THREE.Group();
-    lg.position.set(anchorX, anchorY, zFront);
-    lg.rotation.z = THREE.MathUtils.degToRad(tiltDeg);
-    groups.leafWall.add(lg);
-    const shape = new THREE.Shape(), hw = w / 2;
-    shape.moveTo(0, 0);
-    shape.bezierCurveTo(hw * 0.92, len * 0.22, hw * 1.06, len * 0.62, 0, len);
-    shape.bezierCurveTo(-hw * 1.06, len * 0.62, -hw * 0.92, len * 0.22, 0, 0);
-    const lm = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: true, bevelThickness: 5, bevelSize: 4, curveSegments: 32 }), mainMat);
-    lm.castShadow = true; lm.receiveShadow = true; lg.add(lm);
-    rod(lg, [0, -65, -3], [0, len * 0.94, -4], 8, veinMat);
-    for (let i = 1; i <= 11; i++) {
-      const f = i / 12, vy = len * (0.08 + f * 0.80), sp = hw * Math.sin(f * Math.PI) * 0.84;
-      rod(lg, [0, vy, -3], [sp, vy + len * 0.08, -3], 3.8, veinMat);
-      rod(lg, [0, vy, -3], [-sp, vy + len * 0.08, -3], 3.8, veinMat);
-    }
-    const proxy = new THREE.Mesh(new THREE.BoxGeometry(w, len, thickness + 8), mainMat);
-    proxy.visible = false; lg.add(proxy);
-    registerPart(id, title, 'Sofa Back Wall (West-Corner Leaf Relief)', lg, 'Carved 3D Plaster/HDHMR Feathered Botanical Relief', 1, 'x', true);
-  }
-  createFeatheredLeaf('LEAF-1-CHALK', 'Top Chalk-Ivory Feather Leaf', 55, 960, 1520, 560, -12, 3228, 16, leafChalkMat, haloDiscMat);
-  createFeatheredLeaf('LEAF-2-CREAM', 'Upper-Right Cream Feather Leaf (Beyond Halo)', 610, 1180, 1220, 520, -38, 3218, 18, leafCream, leafSand);
-  createFeatheredLeaf('LEAF-3-SAND', 'Upright Warm Sand Center Feather Leaf', 115, 680, 1680, 590, -17, 3206, 20, leafSand, whiteOakMat);
-  createFeatheredLeaf('LEAF-4-COPPER', 'West Edge Burnt Copper-Terracotta Leaf', 40, 560, 1540, 540, -5, 3194, 20, leafCopperMat, leafCocoaMat);
-  createFeatheredLeaf('LEAF-5-COCOA', 'Hero Foreground Roasted Cocoa Feather Leaf', 75, 340, 2040, 740, -54, 3172, 26, leafCocoaMat, darkWalnutMat);
-  createFeatheredLeaf('LEAF-6-TAUPE', 'Lower-Right Warm Copper-Taupe Leaf', 115, 285, 1400, 510, -69, 3186, 18, leafBronzeMat, leafCocoaMat);
-  createFeatheredLeaf('LEAF-7-BLUSH', 'Bottom Horizontal Blush-Sand Accent Leaf', 195, 235, 920, 370, -83, 3182, 16, leafBlushMat, leafSand);
 
   // Subtle Wavy Matte-Black Full-Length Mirror leaning on Open East Plaster Wall (X = 4480, clear of sofa & M.Bed D1)
   const mirrorGrp = new THREE.Group(); mirrorGrp.position.set(4480, 0, 3245); groups.leafWall.add(mirrorGrp);
@@ -1083,6 +1047,14 @@ try {
   wMirrorFrame.position.z = 0; mirrorGrp.add(wMirrorFrame);
   const wMirrorGlass = box(mirrorGrp, 440, 1560, 8, 0, 840, -4, glassMat);
   registerPart('W-WAVY-MIRROR', 'Sculptural Wavy Matte-Black Mirror on Open East Plaster Wall', 'Sofa Back Wall', mirrorGrp, 'Matte-Black Frame Mirror leaning on clean East Plaster Wall', 1, 'x', true);
+
+  // Exact 1:1 DXF 5ft Backlit 3D Leaf & Moon Mural (1,500 H x 823 W, 37..71 mm projection, 180 mm above 550 backrest)
+  const leafMuralApi = window.buildLeafMoonMuralGroup({
+    THREE,
+    onPart: (id, title, mesh, finishSpec) => registerPart(id, title, 'Sofa Back Wall (1:1 DXF Mural)', mesh, finishSpec, 1, 'x', true)
+  });
+  groups.leafWall.add(leafMuralApi.group);
+  leafMuralApi.setPlacement('west', mirrorGrp);
 
   // Soft ceiling grazing spotlight bar across the West-corner Halo Leaf Wall & Cloud Sofa
   box(groups.ceiling, 2600, 18, 28, 2100, 2675, 2850, blackMetal);
@@ -1271,7 +1243,7 @@ try {
 
   // South Cloud L-Sofa-Cum-Bed & West-Corner Halo Leaf Wall Dimensions
   dimension(dimensionGroups.sofa, [20, 0, 1480], [3470, 0, 1480], '3450 / CLOUD BUBBLE (55H / 80D / 25 ARM)', [0, -240, 0]);
-  dimension(dimensionGroups.sofa, [25, 2660, 3240], [1245, 2660, 3240], 'R1220 WEST HALO + 7 LEAVES', [0, 140, 0]);
+  dimension(dimensionGroups.sofa, [25, 2240, 3240], [848, 2240, 3240], '823 W x 1,500 H DXF LEAF & MOON MURAL (37–71 Z)', [0, 140, 0]);
   dimension(dimensionGroups.sofaBuild, [20, 0, 2260], [3470, 0, 2260], '4x 800 + 250 RIGHT ARM = 3450', [0, -180, -140], 100);
   dimension(dimensionGroups.sofaBuild, [20, 400, 1520], [20, 400, 3100], '1580 ARMLESS WEST BUBBLE MODULES', [-170, 0, 0], 100);
   dimension(dimensionGroups.sofaBuild, [1620, 400, 1510], [3220, 400, 1510], '1600 CLUBBED TV BED', [0, 50, -170], 100);
@@ -1379,10 +1351,12 @@ try {
       groups.sofa.visible = false;
       groups.leafWall.visible = false;
       groups.accent.visible = false;
+      groups.doors.visible = false;
     }
     if (currentView === 'sofa') {
       groups.tvUnit.visible = false;
       groups.accent.visible = false;
+      groups.doors.visible = false;
     }
     if (currentView === 'sofaBuild') {
       for (const [name, group] of Object.entries(groups)) group.visible = ['sofa', 'dimensions'].includes(name);
@@ -1531,6 +1505,7 @@ try {
 
   document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => setView(btn.dataset.view)));
   document.getElementById('sofa-operation').addEventListener('change', () => { stopTour();setStates();renderer.render(scene, activeCamera); });
+  document.getElementById('leaf-placement').addEventListener('change', () => { stopTour();leafMuralApi.setPlacement(document.getElementById('leaf-placement').value, mirrorGrp);renderer.render(scene, activeCamera); });
   document.getElementById('sofa-layer').addEventListener('change', () => { stopTour();setStates(true);setView('sofaBuild');pixelCheck(); });
   document.getElementById('sofa-foam').addEventListener('change', () => {
     const density = document.getElementById('sofa-foam').value === 'firm' ? 40 : 35;
@@ -1556,6 +1531,8 @@ try {
     document.getElementById('ceiling').checked = true;
     document.getElementById('sofa-layer').value = 'finished';
     document.getElementById('sofa-operation').value = 'closed';
+    document.getElementById('leaf-placement').value = 'west';
+    leafMuralApi.setPlacement('west', mirrorGrp);
     setStates(true);
     setView('overview');
   });

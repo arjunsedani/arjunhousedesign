@@ -69,6 +69,7 @@ th{background:#edf3ee;font-weight:normal;color:#355648}
 @media print{header{padding:0}.toolbar,aside,.stage-footer,.factory-controls,.factory-link{display:none}.workspace{display:block}#viewport{height:150mm}.doc{padding:0;border:0}table{min-width:0}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script src="leaf-mural-dxf.js"></script>
 <link rel="stylesheet" href="studio-ui.css">
 <script defer src="studio-ui.js"></script>
 </head>
@@ -879,39 +880,20 @@ try {
   livRoot.add(sofaProxy);
   registerPart('living', 'S1-SOFA', 'Modular Cloud Bubble L-Sofa-Cum-Bed (3450 W, 55 cm Back, 80 cm Seat, 25 cm Right Arm)', 'South Sofa Wall', sofaProxy, 'Armless movable West bubble modules club to 1600 x 1580 TV bed in Warm Ochre Cloud Boucle', 1, [3450, 550, 1780], true);
 
-  // Clean Plaster Wall (NO Back Storage) + West-Corner Glowing Half-Moon Disc (X 25..1245) + 7 Carved Leaves + Right Wavy Mirror
+  // Clean Plaster Wall (NO Back Storage) + Exact 1:1 DXF 5 ft Leaf & Moon Mural (1,500 H x 823 W) + Wavy Mirror
   box(livRoot, 5150, 2690, 24, 2575, 1345, 3288, livPlasterMat, true);
-  const livDiscShape = new THREE.Shape();
-  livDiscShape.moveTo(0, -1220); livDiscShape.absarc(0, 0, 1220, -Math.PI / 2, Math.PI / 2, false); livDiscShape.closePath();
-  const livDiscMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(livDiscShape, { depth: 24, bevelEnabled: false, curveSegments: 36 }), livHaloDiscMat);
-  livDiscMesh.position.set(25, 1440, 3242); livRoot.add(livDiscMesh);
-  const livHaloPts = [];
-  for (let i = 0; i <= 36; i++) {
-    const a = -Math.PI * 0.5 + (i / 36) * Math.PI;
-    livHaloPts.push(new THREE.Vector3(25 + Math.cos(a) * 1212, 1440 + Math.sin(a) * 1212, 3268));
-  }
-  livRoot.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(livHaloPts), 40, 22, 10, false), glowMat));
-  function addFeatheredWallLeaf(ax, ay, len, w, tiltDeg, zFront, thick, mMat, vMat) {
-    const lg = new THREE.Group();
-    lg.position.set(ax, ay, zFront); lg.rotation.z = THREE.MathUtils.degToRad(tiltDeg);
-    livRoot.add(lg);
-    const sh = new THREE.Shape(), hw = w / 2;
-    sh.moveTo(0, 0); sh.bezierCurveTo(hw * 0.92, len * 0.22, hw * 1.06, len * 0.62, 0, len); sh.bezierCurveTo(-hw * 1.06, len * 0.62, -hw * 0.92, len * 0.22, 0, 0);
-    lg.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: thick, bevelEnabled: true, bevelThickness: 4, bevelSize: 4, curveSegments: 24 }), mMat));
-    rod(lg, [0, -60, -3], [0, len * 0.94, -4], 7, vMat);
-  }
-  addFeatheredWallLeaf(55, 960, 1520, 560, -12, 3228, 16, livLeafChalkMat, livHaloDiscMat);
-  addFeatheredWallLeaf(610, 1180, 1220, 520, -38, 3218, 18, leafCreamMat, leafSandMat);
-  addFeatheredWallLeaf(115, 680, 1680, 590, -17, 3206, 20, leafSandMat, whiteOakMat);
-  addFeatheredWallLeaf(40, 560, 1540, 540, -5, 3194, 20, livLeafCopperMat, livLeafCocoaMat);
-  addFeatheredWallLeaf(75, 340, 2040, 740, -54, 3172, 26, livLeafCocoaMat, darkWalnutMat);
-  addFeatheredWallLeaf(115, 285, 1400, 510, -69, 3186, 18, livLeafBronzeMat, livLeafCocoaMat);
-  addFeatheredWallLeaf(195, 235, 920, 370, -83, 3182, 16, livLeafBlushMat, leafSandMat);
-
-  // Subtle Wavy Matte-Black Full-Length Mirror on East Open Plaster Wall (X = 4480)
+  const livWMirrorGrp = new THREE.Group();
+  livWMirrorGrp.position.set(4480, 0, 3245);
+  livRoot.add(livWMirrorGrp);
   const livWMirror = new THREE.Mesh(new THREE.ExtrudeGeometry(makeRoundedRectShape(260, 0, 1680, 140), { depth: 28, bevelEnabled: false, curveSegments: 24 }), blackMetal);
-  livWMirror.position.set(4480, 0, 3245); livRoot.add(livWMirror);
-  box(livRoot, 440, 1560, 8, 4480, 840, 3241, glassMat);
+  livWMirrorGrp.add(livWMirror);
+  box(livWMirrorGrp, 440, 1560, 8, 0, 840, -4, glassMat);
+  const livLeafMuralApi = window.buildLeafMoonMuralGroup({
+    THREE,
+    onPart: (id, title, mesh, finishSpec) => registerPart('living', id, title, 'Sofa Back Wall (1:1 DXF Mural)', mesh, finishSpec, 1, [823, 1500, 71], true)
+  });
+  livRoot.add(livLeafMuralApi.group);
+  livLeafMuralApi.setPlacement('west', livWMirrorGrp);
 
   // 2G. Organic Cloud Travertine Coffee Table + East Ivory Boucle Accent Chair + Marble Dining
   const livCoffeeTable = new THREE.Group();
@@ -2280,7 +2262,7 @@ try {
         ['North TV Wall', '870 Cream Micro-Flute DB (22261 Ecru) + 305 Glass (Y 600–2560) + 3,600 TV'],
         ['Merino Ecru Credenza', '3,600 W (22261 Ecru: 300L + 5x 600 + 300R R190) + Electrical'],
         ['Vastu East-Wall Mandir', '590 Z x 580 X x 2,120 H (Rotated -90 deg on East wall, Pray East)'],
-        ['West-Corner Halo Leaf Wall', 'Clean Ivory Plaster (No Storage) + R1220 Halo Disc & 7 Leaves (West)'],
+        ['West-Corner DXF Leaf Mural', '1,500 H x 823 W (R710 Moon + 7 Loose Leaves, 37–71 mm Z, 180 above backrest)'],
         ['Cloud Bubble L-Sofa-Cum-Bed', '3,450 W (55 cm Back, 80 cm Seat, 25 cm Right Arm, Movable West Modules)'],
         ['Marble Dining Table', '1,050 W x 1,950 L (90 deg N–S) + 6 brown-polish chairs']
       ],
@@ -2291,7 +2273,8 @@ try {
         { id: 'liv-pooja-gates', label: 'Open White CNC Mandir Gates' },
         { id: 'liv-pooja-pullouts', label: 'Extend Pooja Sitting Table, Tray & Box' },
         { id: 'liv-sleeper-beds', label: 'Club West Bubble Modules into TV Bed' },
-        { id: 'liv-headrests', label: 'Raise 4x Win Star Headrests' }
+        { id: 'liv-headrests', label: 'Raise 4x Win Star Headrests' },
+        { id: 'liv-leaf-mirror', label: 'Move 5ft DXF Leaf Mural (West ↔ East)' }
       ],
       swatches: [
         { color: '#dfd7ca', label: 'Merino 27104 LV Hazel (DB, Glass & TV)' },
@@ -2300,7 +2283,7 @@ try {
         { color: '#b85435', label: 'Burnt Terracotta Pillows' },
         { color: '#f9f7f2', label: 'Vastu East-Wall Mandir' }
       ],
-      notes: 'Clean ivory plaster wall with ZERO storage behind sofa; West-corner glowing stone half-moon disc & 7 leaves above the Cloud Bubble L-sofa hugging the solid West wall.'
+      notes: 'Clean ivory plaster wall with ZERO storage behind sofa; 1:1 DXF 5 ft Backlit Leaf & Moon Mural (1,500 x 823 mm, sofabackwalldxfs/Leaf_Moon_Mural_5ft_CNC_DXF_Factory_Guide.pdf) mounted 180 mm above sofa backrest.'
     },
     kitchen: {
       title: 'Parallel Kitchen & Utility Balcony (Rev 05 / Carpenter)',
@@ -2608,6 +2591,9 @@ try {
     kinematics.livPoojaPull = document.getElementById('liv-pooja-pullouts')?.checked ? 1 : 0;
     kinematics.livSleeper = document.getElementById('liv-sleeper-beds')?.checked ? 1 : 0;
     kinematics.livHeadrests = document.getElementById('liv-headrests')?.checked ? 1 : 0;
+    if (document.getElementById('liv-leaf-mirror')) {
+      livLeafMuralApi.setPlacement(document.getElementById('liv-leaf-mirror').checked ? 'east_mirrored' : 'west', livWMirrorGrp);
+    }
 
     // Kitchen
     kinematics.kitDrawers = document.getElementById('kit-drawers')?.checked ? 1 : 0;

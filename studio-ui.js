@@ -123,21 +123,22 @@ vec3 StudioInteriorToneMapping(vec3 light) {
         if(!window.CutoutEngine){
           await new Promise((res,rej)=>{const s=document.createElement('script');s.src='cutlist-data.js';s.onload=res;s.onerror=rej;document.head.append(s);});
         }
-        const plan=window.CutoutEngine.computeProjectCutPlan({boardThick:19,ebThick:1,sheetMode:'mixed',scope:cutRoom==='all'?'pooled':'per-room',room:cutRoom});
-        const p19=plan.packs['19mm'],pH=plan.packs['HDHMR'],p12=plan.packs['12mm'],p8=plan.packs['8mm'];
+        const plan=window.CutoutEngine.computeProjectCutPlan({boardThick:19,ebThick:1,sheetMode:'mixed',scope:cutRoom==='all'?'laminate-pooled':'room-laminate',room:cutRoom});
+        const pBB=plan.packs['19mm BB'],p19=plan.packs['19mm'],pH=plan.packs['HDHMR'],p12=plan.packs['12mm'],p8=plan.packs['8mm'];
         cutBody.innerHTML=`
           <div style="background:#f3f8f4;border:1px solid #c4d5c8;border-radius:4px;padding:9px 11px;margin-bottom:10px;font:11px/1.6 Verdana,sans-serif">
-            <strong>Green Gold BWP &amp; HDHMR Requirement (${cutRoom==='all'?'Full Apartment':plan.ROOM_META[cutRoom].name}):</strong><br>
-            &bull; <b>19mm BWP:</b> ${p19.totalSheets} sheets (${p19.sheetCount8}x 8x4${p19.sheetCount10?` + ${p19.sheetCount10}x 10x4`:''}, ${p19.wastePct.toFixed(1)}% waste)<br>
-            ${pH.totalSheets?`&bull; <b>HDHMR CNC (TV Back / Bed Rest):</b> ${pH.totalSheets} sheets (8x4)<br>`:''}
-            &bull; <b>12mm Drawer Bottom:</b> ${p12.totalSheets} sheets &bull; <b>8mm Back:</b> ${p8.totalSheets} sheets<br>
+            <strong>Block Board, BWP Ply, HDHMR (&gt;8ft) &amp; Merino 56156 TD (${cutRoom==='all'?'Full Apartment':plan.ROOM_META[cutRoom].name}):</strong><br>
+            ${pBB.totalSheets?`&bull; <b>19mm Block Board (&le;8ft Doors/Drawers):</b> ${pBB.totalSheets} sheets (${pBB.sheetCount8}x 8x4${pBB.sheetCount10?` + ${pBB.sheetCount10}x 10x4`:''})<br>`:''}
+            &bull; <b>19mm BWP Carcass (56156 TD Inner):</b> ${p19.totalSheets} sheets (${p19.sheetCount8}x 8x4${p19.sheetCount10?` + ${p19.sheetCount10}x 10x4`:''}, ${p19.wastePct.toFixed(1)}% waste)<br>
+            ${pH.totalSheets?`&bull; <b>HDHMR (&gt;8ft Doors &amp; CNC):</b> ${pH.totalSheets} sheets (${pH.sheetCount8}x 8x4${pH.sheetCount10?` + ${pH.sheetCount10}x 10x4`:''})<br>`:''}
+            &bull; <b>12mm Drw Bottom:</b> ${p12.totalSheets} sheets &bull; <b>8mm Back:</b> ${p8.totalSheets} sheets<br>
             &bull; <b>1mm PVC Edge Banding:</b> ${plan.totalEbMetres} m (${plan.totalPieces} labeled pieces)<br>
-            <a href="cutlist.html?room=${cutRoom}" style="display:inline-block;margin-top:6px;padding:5px 10px;background:#1f4336;color:#fff;text-decoration:none;border-radius:3px;font-weight:bold">Open Visual Sheet Maps &amp; CSV &rarr;</a>
+            <a href="cutlist.html?room=${cutRoom}" style="display:inline-block;margin-top:6px;padding:5px 10px;background:#1f4336;color:#fff;text-decoration:none;border-radius:3px;font-weight:bold">Open Laminate-Colored Sheet Maps &amp; CSV &rarr;</a>
           </div>
           <div style="max-height:48vh;overflow:auto;border:1px solid #d8e1da;border-radius:4px">
             <table style="width:100%;border-collapse:collapse;font:10.5px/1.45 Verdana,sans-serif">
-              <thead><tr style="background:#edf3ee;position:sticky;top:0"><th style="padding:5px;text-align:left">Label / Element</th><th style="padding:5px">Qty</th><th style="padding:5px">Ply</th><th style="padding:5px">Cutout (mm)</th></tr></thead>
-              <tbody>${plan.catalog.map(i=>`<tr style="border-bottom:1px solid #e9eeea"><td style="padding:5px"><code style="font:bold 10px monospace;color:#1b4335">${i.label}</code><br>${i.name}<br><small style="color:#586d63">${i.ebCode} &bull; ${i.gapNote}</small></td><td style="padding:5px;text-align:center"><b>${i.qty}</b></td><td style="padding:5px">${i.thick}</td><td style="padding:5px;white-space:nowrap"><b>${i.cutL}&times;${i.cutW}</b></td></tr>`).join('')}</tbody>
+              <thead><tr style="background:#edf3ee;position:sticky;top:0"><th style="padding:5px;text-align:left">Label / Element &amp; Laminate</th><th style="padding:5px">Qty</th><th style="padding:5px">Core</th><th style="padding:5px">Cutout (mm)</th></tr></thead>
+              <tbody>${plan.catalog.map(i=>`<tr style="border-bottom:1px solid #e9eeea"><td style="padding:5px"><code style="font:bold 10px monospace;color:#1b4335">${i.label}</code><br>${i.name}<br><small style="color:#6c482c"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${i.lamHex};border:1px solid #0003;margin-right:4px"></span>${i.lamShort} &bull; ${i.ebCode}</small></td><td style="padding:5px;text-align:center"><b>${i.qty}</b></td><td style="padding:5px">${i.thick}</td><td style="padding:5px;white-space:nowrap"><b>${i.cutL}&times;${i.cutW}</b></td></tr>`).join('')}</tbody>
             </table>
           </div>`;
       });
