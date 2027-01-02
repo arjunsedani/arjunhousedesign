@@ -17,8 +17,9 @@
     '56156-TD': {
       key: '56156-TD',
       code: '56156 TD',
-      name: 'Merino 56156 TD Carnaby Wood (All Interiors)',
+      name: 'Merino 56156 TD Carnaby Wood (All Room Interiors)',
       short: '56156 TD Carnaby Wood',
+      eb: '56156TD',
       hex: '#8e6548',
       border: '#4d321f',
       textInk: '#fff8ef',
@@ -26,9 +27,10 @@
     },
     'SAGE': {
       key: 'SAGE',
-      code: 'SAGE-GRN',
-      name: 'Merino Sage Green + 56156 TD Inner',
-      short: 'Sage Green / 56156 TD',
+      code: '22153 / 22153 VL',
+      name: 'Merino 22153 Saga Green (Matte + 22153 VL Fluted) + 56156 TD',
+      short: '22153 Saga Green / 56156 TD',
+      eb: '22153VL',
       hex: '#748f71',
       border: '#2d472b',
       textInk: '#132412',
@@ -36,9 +38,10 @@
     },
     '27164-BALLET': {
       key: '27164-BALLET',
-      code: '27164 LV',
-      name: 'Merino 27164 LV Ballet (Terracotta-Blush) + 56156 TD Inner',
-      short: '27164 Ballet / 56156 TD',
+      code: '27164 LV + ROSE GOLD',
+      name: 'Merino 27164 LV Ballet (8ft split w/ 12mm Rose Gold Strip) + 56156 TD',
+      short: '27164 LV + Rose Gold Strip',
+      eb: '27164LV',
       hex: '#cc8473',
       border: '#6e3426',
       textInk: '#2c110b',
@@ -46,9 +49,10 @@
     },
     '22261-ECRU': {
       key: '22261-ECRU',
-      code: '22261 / 27104',
-      name: 'Merino 22261 Ecru & 27104 Hazel + 56156 TD Inner',
-      short: '22261 Ecru / 56156 TD',
+      code: '22261 / 27184 LV',
+      name: 'Merino 22261 MR+ TM Ecru & 27184 LV Hazel + 56156 TD Inner',
+      short: '22261 Ecru / 27184 Hazel',
+      eb: '27184LV',
       hex: '#dfd7ca',
       border: '#6c6252',
       textInk: '#241f18',
@@ -57,8 +61,9 @@
     '21082-BLUE': {
       key: '21082-BLUE',
       code: '21082',
-      name: 'Merino 21082 Celestial Blue + 56156 TD Inner',
+      name: 'Merino 21082 Celestial Blue (Pg 73) + 56156 TD Inner',
       short: '21082 Blue / 56156 TD',
+      eb: '21082',
       hex: '#6e93b3',
       border: '#214564',
       textInk: '#0e2235',
@@ -67,8 +72,9 @@
     '22134-PINK': {
       key: '22134-PINK',
       code: '22134',
-      name: 'Merino 22134 Flamingo Pink + 56156 TD Inner',
+      name: 'Merino 22134 Flamingo Pink (Pg 73) + 56156 TD Inner',
       short: '22134 Pink / 56156 TD',
+      eb: '22134',
       hex: '#dfa1ab',
       border: '#79313e',
       textInk: '#351017',
@@ -77,8 +83,9 @@
     'BR1-DUAL': {
       key: 'BR1-DUAL',
       code: '21082+22134',
-      name: 'Kids 2-Color Combo (21082 Blue + 22134 Pink) + 56156 TD Inner',
-      short: 'Blue+Pink Combo / 56156 TD',
+      name: 'Kids 2-Color Combo (21082 Blue + 22134 Pink) + 56156 TD',
+      short: '21082+22134 Combo / 56156 TD',
+      eb: '21082 / 22134',
       hex: '#6e93b3',
       hex2: '#dfa1ab',
       border: '#442663',
@@ -87,19 +94,32 @@
     },
     'BR2-BEIGE': {
       key: 'BR2-BEIGE',
-      code: 'WARM-BEIGE',
-      name: 'Merino Warm Parent Beige + 56156 TD Inner',
-      short: 'Parent Beige / 56156 TD',
+      code: '21054 / 22107 VL',
+      name: 'Merino 21054 MR+ TM Light Beige + 22107 VL Fluted Band + 56156 TD',
+      short: '21054 Beige / 22107 VL Flute',
+      eb: '21054 / 22107VL',
       hex: '#d8cab8',
       border: '#6d5c48',
       textInk: '#261e15',
       grain: 'solid'
     },
+    '22107-VL': {
+      key: '22107-VL',
+      code: '22107 VL',
+      name: 'Merino 22107 VL British Buff (Vertiline Fluted Band, Pg 52)',
+      short: '22107 VL British Buff Flute',
+      eb: '22107VL',
+      hex: '#c8bba7',
+      border: '#685942',
+      textInk: '#261e12',
+      grain: 'flute'
+    },
     'NAT-OAK': {
       key: 'NAT-OAK',
-      code: 'NAT-OAK',
-      name: 'Merino Natural Oak + 56156 TD Inner',
-      short: 'Natural Oak / 56156 TD',
+      code: '15506 FNW RH',
+      name: 'Merino 15506 FNW RH Balton Oak Beige (Pg 47) + 56156 TD',
+      short: '15506 FNW Oak / 56156 TD',
+      eb: '15506FNW',
       hex: '#c49e74',
       border: '#614322',
       textInk: '#291a0a',
@@ -107,9 +127,10 @@
     },
     'CHALK-CREAM': {
       key: 'CHALK-CREAM',
-      code: 'CHALK',
-      name: 'Merino Chalk Cream + 56156 TD Inner',
-      short: 'Chalk Cream / 56156 TD',
+      code: '27181 LV',
+      name: 'Merino 27181 LV Chalky White (Pg 23) + 56156 TD Inner',
+      short: '27181 LV Chalky / 56156 TD',
+      eb: '27181LV',
       hex: '#f2eee6',
       border: '#7a7263',
       textInk: '#29251e',
@@ -118,8 +139,9 @@
     '14661-WALNUT': {
       key: '14661-WALNUT',
       code: '14661 RH',
-      name: 'Merino 14661 Glaston Walnut + 56156 TD Inner',
+      name: 'Merino 14661 RH Glaston Walnut (Pg 18/64) + 56156 TD',
       short: '14661 Walnut / 56156 TD',
+      eb: '14661RH',
       hex: '#6b4b35',
       border: '#342114',
       textInk: '#fff7ee',
@@ -127,7 +149,10 @@
     },
     'CNC-PAINT': {
       key: 'CNC-PAINT',
-      code: 'CNC / PU',
+      code: '27247 LV / CNC',
+      name: 'Merino 27247 LV Stone (Stucco Arches) & CNC PU Mural',
+      short: '27247 LV Stone / CNC PU',
+      eb: '27247LV',
       name: 'CNC Stucco / Acrylic / PU Finish (Murals & Arches)',
       short: 'CNC Stucco / PU Finish',
       hex: '#cbbba6',
@@ -211,20 +236,20 @@
         thick = over8Ft ? 'HDHMR' : `${T}mm BB`;
         lamKey = '22261-ECRU';
         faceMode = 'ext+56156';
-        extDesc = 'Merino 22261 Ecru (Cream Micro-Fluted)';
+        extDesc = 'Merino 22261 MR+ TM Ecru + 380mm 22107 VL Fluted Band (<=8ft)';
       } else if (lbl === 'LIV-DB-SIDE' || lbl === 'LIV-DB-BACK') {
         faceMode = '56156+liner';
         intDesc = '0.8mm White Liner';
       } else if (lbl.startsWith('LIV-GLS-')) {
         lamKey = '22261-ECRU';
         faceMode = 'ext+56156';
-        extDesc = 'Merino 27104 LV Hazel (Seamless Glass Carcass)';
-        intDesc = 'Merino 27104 LV Hazel';
+        extDesc = 'Merino 27184 LV Hazel (EB 27184LV)';
+        intDesc = 'Merino 27184 LV Hazel';
       } else if (lbl.startsWith('LIV-WAVE-')) {
         thick = 'HDHMR';
         lamKey = '22261-ECRU';
         faceMode = 'ext+56156';
-        extDesc = 'Merino 27104 LV Hazel / CNC Wave';
+        extDesc = 'Merino 27184 LV Hazel / CNC Wave';
         intDesc = '0.8mm Balancing Liner';
       } else if (lbl === 'LIV-TV-DRW-FRT') {
         thick = `${T}mm BB`;
@@ -262,19 +287,24 @@
 
     // ---- KITCHEN ----
     else if (item.room === 'kitchen') {
-      if (lbl.includes('-DF') || lbl === 'KIT-B1-SHUTTER-LWR' || lbl === 'KIT-B1-SHUTTER-UPR' || lbl === 'KIT-S1-DOORS' || lbl === 'KIT-W1-DOOR' || lbl.startsWith('KIT-G-SHAKER') || /^KIT-L[123]-DOOR/.test(lbl)) {
+      if (lbl.includes('-DF') || lbl === 'KIT-B1-SHUTTER-LWR' || lbl === 'KIT-B1-SHUTTER-UPR' || lbl === 'KIT-S1-DOORS' || lbl === 'KIT-W1-DOOR' || /^KIT-L[123]-DOOR/.test(lbl)) {
         thick = `${T}mm BB`;
         lamKey = 'SAGE';
         faceMode = 'ext+56156';
-        extDesc = 'Merino Sage Green (#748f71)';
+        extDesc = 'Merino 22153 Saga Green (Pg 73)';
+      } else if (lbl.startsWith('KIT-G-SHAKER')) {
+        thick = `${T}mm BB`;
+        lamKey = 'SAGE';
+        faceMode = 'ext+56156';
+        extDesc = 'Merino 22153 VL Saga Green Vertiline (Pg 52)';
       } else if (lbl === 'KIT-C1-SIDE') {
         lamKey = 'SAGE';
         faceMode = 'ext+56156';
-        extDesc = 'Merino Sage Green (#748f71)';
+        extDesc = 'Merino 22153 Saga Green (Pg 73)';
       } else if (lbl === 'KIT-C1-TB' || lbl === 'KIT-G-SIDE' || lbl === 'KIT-G-TB' || lbl === 'KIT-W1-SIDE' || lbl === 'KIT-W1-TB' || /^KIT-L[123]-(SIDE|TB)/.test(lbl)) {
         lamKey = '56156-TD';
         faceMode = '56156+liner';
-        extDesc = 'Merino 56156 TD Carnaby Wood (Exposed edges Sage EB)';
+        extDesc = 'Merino 56156 TD Carnaby Wood (Front EB 22153VL)';
         intDesc = '0.8mm White Liner';
       } else {
         // Kitchen Tandem Carcasses, Tandem Base & Back Ply, Under-Sink, Elevator, Back Panels -> 56156 TD Carnaby Wood
@@ -288,17 +318,16 @@
     // ---- MASTER BEDROOM ----
     else if (item.room === 'master') {
       if (lbl === 'MB-7-DOORS' || lbl === 'MB-W-CURVE-END') {
-        // Full-height above 8 ft -> HDHMR
+        // Full-height >8ft -> Action TESA HDHMR core + 12mm Rose Gold T-strip @ Y=820 so 27164 LV Ballet stays <=8ft (716 + 1816)!
         thick = 'HDHMR';
         lamKey = '27164-BALLET';
         faceMode = 'ext+56156';
-        extDesc = 'Merino 27164 LV Ballet (Terracotta-Blush)';
+        extDesc = 'Merino 27164 LV Ballet (716+1816 <=8ft) + 12mm Brushed Rose Gold T-Strip';
       } else if (lbl === 'MB-M1A-DOOR' || lbl === 'MB-M1C-DRW-FRT' || lbl === 'MB-N1-DRW') {
-        // Non-full-height doors/drawers -> Block Board
         thick = `${T}mm BB`;
         lamKey = '27164-BALLET';
         faceMode = 'ext+56156';
-        extDesc = 'Merino 27164 LV Ballet (Terracotta-Blush)';
+        extDesc = 'Merino 27164 LV Ballet (EB 27164LV)';
       } else if (lbl.endsWith('-FRT') || lbl === 'MB-B1-DECK') {
         // Concealed wardrobe drawer facias & hydraulic lift bed decks -> Block Board in 56156 TD Carnaby Wood
         thick = `${T}mm BB`;
@@ -308,13 +337,13 @@
       } else if (lbl === 'MB-B1-SIDE' || lbl === 'MB-B1-HEADFOOT' || lbl === 'MB-N1-TB' || lbl === 'MB-N1-SIDE' || lbl === 'MB-M1C-TB' || lbl === 'MB-M1C-SIDE' || lbl === 'MB-M1B-SIDE' || lbl === 'MB-M1B-TB' || lbl === 'MB-M1A-SIDE') {
         lamKey = '27164-BALLET';
         faceMode = 'ext+56156';
-        extDesc = 'Merino 27164 LV Ballet (Terracotta-Blush)';
+        extDesc = 'Merino 27164 LV Ballet (EB 27164LV)';
       } else if (item.thick === 'HDHMR' || mod.startsWith('MB-H1')) {
         thick = 'HDHMR';
         lamKey = 'CNC-PAINT';
         faceMode = 'cnc-paint';
-        extDesc = 'Warm Stucco Texture / Dusty Blush Upholstery';
-        intDesc = 'Primer Sealer';
+        extDesc = 'Merino 27247 LV Stone (Arches) / Blush Boucle';
+        intDesc = '0.8mm White Liner';
       } else {
         lamKey = '56156-TD';
         faceMode = (lbl.includes('VERT') || lbl.includes('HORIZ') || lbl.includes('SHF') || lbl.includes('PKT') || lbl.includes('DRW') || lbl.includes('PART') || lbl.includes('CROSS')) ? 'both-56156' : '56156+liner';
@@ -361,20 +390,20 @@
         thick = `${T}mm BB`;
         lamKey = 'CHALK-CREAM';
         faceMode = 'ext+56156';
-        extDesc = 'Merino Chalk Cream (Bay Drawer Pill Cutout)';
+        extDesc = 'Merino 27181 LV Chalky White (EB 27181LV)';
       } else if (lbl === 'BR1-S-PLINTH') {
         lamKey = 'CHALK-CREAM';
         faceMode = '56156+liner';
-        extDesc = 'Merino Chalk Cream';
+        extDesc = 'Merino 27181 LV Chalky White';
       } else if (lbl === 'BR1-T-LEG' || lbl === 'BR1-T-SHF' || lbl === 'BR1-S-TOP' || lbl === 'BR1-DM-BAY-OAK-ARCH') {
         thick = `${T}mm BB`;
         lamKey = 'NAT-OAK';
         faceMode = 'ext+56156';
-        extDesc = 'Merino Natural Oak';
+        extDesc = 'Merino 15506 FNW RH Balton Oak Beige (Pg 47)';
       } else if (lbl === 'BR1-WB-SIDE' || lbl === 'BR1-WB-ROOF-SHF') {
         lamKey = 'NAT-OAK';
         faceMode = 'ext+56156';
-        extDesc = 'Merino Natural Oak Exterior / 56156 TD Inside';
+        extDesc = 'Merino 15506 FNW RH Balton Oak Beige / 56156 TD';
       } else if (item.thick === 'HDHMR') {
         thick = 'HDHMR';
         if (lbl.startsWith('BR1-WB-PRINCESS')) {
@@ -385,7 +414,7 @@
         } else {
           lamKey = 'CHALK-CREAM';
           faceMode = 'ext+56156';
-          extDesc = 'Merino Chalk Cream (Curved Bay & Entrance Pillar)';
+          extDesc = 'Merino 27181 LV Chalky White (Curved Bay & Entrance Pillar)';
           intDesc = '0.8mm Balancing Liner';
         }
       } else {
@@ -397,18 +426,18 @@
       }
     }
 
-    // ---- BEDROOM 2 (PARENT ROOM — WARM BEIGE + >8FT HDHMR DOORS + 56156 TD INSIDE) ----
+    // ---- BEDROOM 2 (PARENT ROOM — 21054 LIGHT BEIGE + 22107 VL FLUTED BAND <=8FT + >8FT HDHMR + 56156 TD INSIDE) ----
     else if (item.room === 'bedroom2') {
       if (lbl === 'BR2-D-DOORS' || lbl === 'BR2-W-CURVE-END' || lbl === 'BR2-F-SCRIBE') {
         thick = 'HDHMR';
         lamKey = 'BR2-BEIGE';
         faceMode = 'ext+56156';
-        extDesc = 'Merino Warm Parent Beige (#d8cab8)';
+        extDesc = 'Merino 21054 MR+ TM Light Beige (Top/Bot <=8ft) + 22107 VL Fluted Band';
       } else if (lbl === 'BR2-U-DOOR' || lbl === 'BR2-N-TOP') {
         thick = `${T}mm BB`;
         lamKey = 'BR2-BEIGE';
         faceMode = 'ext+56156';
-        extDesc = 'Merino Warm Parent Beige (#d8cab8)';
+        extDesc = 'Merino 21054 MR+ TM Light Beige (Pg 59)';
       } else if (lbl === 'BR2-DRW-FRT' || lbl === 'BR2-B-DECK') {
         thick = `${T}mm BB`;
         lamKey = '56156-TD';
@@ -417,12 +446,12 @@
       } else if (lbl === 'BR2-B-SIDE' || lbl === 'BR2-B-HEADFOOT' || lbl === 'BR2-N-SIDE') {
         lamKey = 'BR2-BEIGE';
         faceMode = 'ext+56156';
-        extDesc = 'Merino Warm Parent Beige (#d8cab8)';
+        extDesc = 'Merino 21054 MR+ TM Light Beige (Pg 59)';
       } else if (lbl === 'BR2-HB-ARCH-HALF') {
         thick = 'HDHMR';
         lamKey = 'BR2-BEIGE';
         faceMode = 'cnc-paint';
-        extDesc = 'Warm Parent Beige / Taupe Sand Arch Panel';
+        extDesc = 'Merino 21054 MR+ TM Light Beige / Taupe Sand Arch';
         intDesc = '0.8mm White Liner';
       } else {
         lamKey = '56156-TD';
@@ -677,11 +706,11 @@
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W4-PKT-SHF', 'W4 Side-Pocket Shelves', 2, `${T}mm`, 510, 150, 1, 0, `56156 TD both sides`);
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-BACK-758', 'W1..W3 Bay Back Panels', 3, `${BACK_T}mm`, 2548, 777, 0, 0, `56156 TD Carnaby Wood inner`);
     add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-BACK-481', 'W4 Bay Back Panel', 1, `${BACK_T}mm`, 2548, 500, 0, 0, `56156 TD Carnaby Wood inner`);
-    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-7-DOORS', '7 Full-Height Seamless Wardrobe Doors (>8ft) [HDHMR]', 7, 'HDHMR', 2544, 403, 2, 2, `2544H > 8ft -> HDHMR anti-warp; 27164 LV Ballet Ext / 56156 TD Int`, true, 'HDHMR >8ft + 27164 Ballet + Bronze Pulls');
-    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-CURVE-END', 'Full-Height Wardrobe Curved End (R=180) [HDHMR]', 2, 'HDHMR', 2400, 180, 2, 2, `27164 LV Ballet curved R=180 bullnose end up to 2650 soffit`, true);
+    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-7-DOORS', '7 Full-Height Seamless Doors w/ 12mm Rose Gold T-Strip @ Y=820 [Action TESA HDHMR]', 7, 'HDHMR', 2544, 403, 2, 2, `2544H HDHMR; laminated <=8ft via 716mm bot + 12mm Rose Gold T-Inlay Strip + 1816mm top Merino 27164 LV Ballet / 56156 TD Int`, true, 'HDHMR + 27164 LV + Rose Gold Strip');
+    add('master', 'MB-W1..W4 Wardrobe (2850W)', 'MB-W-CURVE-END', 'Full-Height Curved Bullnose Return w/ Rose Gold Strip @ Y=820 (R=180) [HDHMR]', 2, 'HDHMR', 2400, 180, 2, 2, `27164 LV Ballet curved R=180 return + Rose Gold T-strip @ Y=820`, true);
 
-    addTelescopicDrawer('master', 'MB-C1..C4 Drawers (18x)', 'MB-DRW-LG', 14, 758, 38, 203.2, 480, 152, 'W1-W3 Bay (19mm BB Front / 56156 TD)');
-    addTelescopicDrawer('master', 'MB-C1..C4 Drawers (18x)', 'MB-DRW-SM', 4, 481, 38, 203.2, 480, 152, 'W4 Bay (19mm BB Front / 56156 TD)');
+    addTelescopicDrawer('master', 'MB-C1..C4 Drawers (18x Concealed Hettich)', 'MB-DRW-LG', 14, 758, 38, 203.2, 480, 152, 'W1-W3 Bay (19mm BB Front / 56156 TD)');
+    addTelescopicDrawer('master', 'MB-C1..C4 Drawers (18x Concealed Hettich)', 'MB-DRW-SM', 4, 481, 38, 203.2, 480, 152, 'W4 Bay (19mm BB Front / 56156 TD)');
 
     add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-SIDE', 'Curved-Corner Storage Bed Side Aprons (L/R)', 2, `${T}mm`, 2050, 270, 0, 1, `27164 LV Ballet Ext / 56156 TD Bed Inner`);
     add('master', 'MB-B1 Hydraulic Bed', 'MB-B1-HEADFOOT', 'Storage Bed Head & Foot Planks', 2, `${T}mm`, 1892, 270, 0, 1, `1930 - ${T2} = ${1892}; 27164 Ballet Ext / 56156 TD Inner`);
@@ -710,8 +739,8 @@
     add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1A-SIDE', 'Wavy Mirror Display Niche Sides (600W)', 2, `${T}mm`, 1770, 199, 0, 1, `27164 Ballet / 56156 TD Int`);
     add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1A-SHF', 'Wavy Mirror Illuminated Niche Shelves (6x)', 6, `${T}mm`, 562, 169, 0, 1, `56156 TD both sides`);
     add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1A-DOOR', 'Organic Wavy Mirror Door Backing [Block Board]', 1, `${T}mm BB`, 1768, 562, 2, 2, `<=8ft door -> 19mm BB; 27164 Ballet / 56156 TD`, true);
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1B-SIDE', 'Arch-Top Display Tower Sides (300W)', 2, `${T}mm`, 1860, 399, 0, 1, `27164 Ballet / 56156 TD Int`);
-    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1B-TB', 'Arch-Top Tower Base & Curved Crown Arch', 2, `${T}mm`, 399, 262, 1, 0, `27164 Ballet / 56156 TD Int`);
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1B-SIDE', 'Arch-Top Curved Glass Tower Sides (300W x 400D)', 2, `${T}mm`, 1860, 399, 0, 1, `27164 Ballet / 56156 TD storage behind Saint-Gobain curved glass`);
+    add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1B-TB', 'Arch-Top Curved Glass Tower Base, Mid Divider & Crown (6-Tier Back Storage)', 3, `${T}mm`, 399, 262, 1, 0, `27164 Ballet / 56156 TD storage behind curved R=132 Arch Glass`);
     add('master', 'MB-M1 Floating Dresser (900W)', 'MB-M1-BACK', 'Dresser Full Back Panels (600 + 300)', 1, `${BACK_T}mm`, 1860, 890, 0, 0, `56156 TD Carnaby Wood`);
 
     // =========================================================================
@@ -1136,27 +1165,27 @@
     };
   }
 
-  // Compute physical Merino Laminate sheet order directly from the pasted full boards
+  // Compute physical Merino Laminate sheet order strictly capped at 8ft max (8x4 = 2440x1220 mm)!
+  // Tall >8ft (9ft) doors allocate a 400mm Just-Below-Middle Merino Fluted Band so Top + Bottom plain Merino stays <= 2420mm!
   function computeLaminateOrder(packs) {
     const order = new Map();
-    function addLam(key, code, name, hex, hex2, sizeFt, sheetsDelta) {
+    function addLam8(key, code, name, eb, hex, hex2, sheetsDelta) {
       if (!order.has(key)) {
-        order.set(key, { key, code, name, hex, hex2: hex2 || null, count8: 0, count10: 0, total: 0 });
+        order.set(key, { key, code, name, eb: eb || '', hex, hex2: hex2 || null, count8: 0, count10: 0, total: 0 });
       }
       const entry = order.get(key);
-      if (sizeFt === '10x4') entry.count10 += sheetsDelta;
-      else entry.count8 += sheetsDelta;
+      entry.count8 += sheetsDelta;
       entry.total += sheetsDelta;
     }
 
     for (const pack of Object.values(packs)) {
       for (const sh of pack.allSheets) {
-        if (sh.lamKey === 'CNC-PAINT') continue; // Painted / PU finish, no pasted Merino laminate sheet
+        if (sh.lamKey === 'CNC-PAINT') continue; // Painted / PU / Stucco finish
         const sf = sh.sizeFt || (sh.width > 2500 ? '10x4' : '8x4');
+        const eq8x4 = sf === '10x4' ? (3050 / 2440) : 1; // 1.25x standard 8x4 laminate area if >8ft carcass spliced behind shelves
         const lamMeta = LAMINATE_META[sh.lamKey] || LAMINATE_META['56156-TD'];
 
         if (sh.lamKey === '56156-TD') {
-          // Check ratio of double-sided 56156 TD (shelves/dividers/boxes) vs single-sided 56156 TD + Liner
           let bothArea = 0, singleArea = 0;
           for (const pl of sh.placements) {
             const area = pl.w * pl.h;
@@ -1165,20 +1194,27 @@
           }
           const tot = bothArea + singleArea || 1;
           const bothFrac = bothArea / tot;
-          // At least 1 sheet of 56156 TD for face + extra for double-sided interior panels
-          addLam('56156-TD', '56156 TD', 'Merino 56156 TD Carnaby Wood (All Interiors)', '#8e6548', null, sf, 1 + bothFrac);
+          addLam8('56156-TD', '56156 TD', 'Merino 56156 TD Carnaby Wood (All Interiors)', '56156TD', '#8e6548', null, eq8x4 * (1 + bothFrac));
           if (singleArea > 0) {
-            addLam('LINER-08', '0.8mm LINER', '0.8mm White Balancer Liner (Wall / Concealed Sides)', '#f7f8f6', null, sf, singleArea / tot);
+            addLam8('LINER-08', '0.8mm LINER', '0.8mm White Balancer Liner (Wall / Concealed Sides)', 'N/A', '#f7f8f6', null, eq8x4 * (singleArea / tot));
           }
         } else if (sh.lamKey === 'BR1-DUAL') {
-          // Split 2-color combo board between Celestial Blue (21082) + Flamingo Pink (22134) + 56156 TD Inside
-          addLam('21082-BLUE', '21082', 'Merino 21082 Celestial Blue', '#6e93b3', null, sf, 0.5);
-          addLam('22134-PINK', '22134', 'Merino 22134 Flamingo Pink', '#dfa1ab', null, sf, 0.5);
-          addLam('56156-TD', '56156 TD', 'Merino 56156 TD Carnaby Wood (All Interiors)', '#8e6548', null, sf, 1);
+          addLam8('21082-BLUE', '21082', 'Merino 21082 Celestial Blue (Pg 73)', '21082', '#6e93b3', null, 0.5 * eq8x4);
+          addLam8('22134-PINK', '22134', 'Merino 22134 Flamingo Pink (Pg 73)', '22134', '#dfa1ab', null, 0.5 * eq8x4);
+          addLam8('56156-TD', '56156 TD', 'Merino 56156 TD Carnaby Wood (All Interiors)', '56156TD', '#8e6548', null, eq8x4);
+        } else if (sf === '10x4' && (sh.lamKey === 'BR2-BEIGE' || sh.lamKey === '22261-ECRU')) {
+          // BR2 & Living DB 9ft doors use Fluted Waist Band so ALL laminates fit standard 8x4 (<=2440mm) sheets
+          const fMeta = LAMINATE_META['22107-VL'];
+          addLam8(lamMeta.key, lamMeta.code.split(' + ')[0], lamMeta.name.split(' + ')[0] + ' (Top+Bot <=8ft)', lamMeta.eb, lamMeta.hex, null, 0.88);
+          addLam8(fMeta.key, fMeta.code, fMeta.name, fMeta.eb, fMeta.hex, null, 0.37);
+          addLam8('56156-TD', '56156 TD', 'Merino 56156 TD Carnaby Wood (All Interiors)', '56156TD', '#8e6548', null, eq8x4);
+        } else if (sf === '10x4' && sh.lamKey === '27164-BALLET') {
+          // Master 9ft doors split @ Y=820 via 12mm Rose Gold T-Inlay Strip -> full 8x4 27164 LV Ballet coverage
+          addLam8(lamMeta.key, '27164 LV', 'Merino 27164 LV Ballet (<=8ft @ Rose Gold Strip)', lamMeta.eb, lamMeta.hex, null, eq8x4);
+          addLam8('56156-TD', '56156 TD', 'Merino 56156 TD Carnaby Wood (All Interiors)', '56156TD', '#8e6548', null, eq8x4);
         } else {
-          // Exterior color on Face 1 + Merino 56156 TD Carnaby Wood inside Face 2
-          addLam(lamMeta.key, lamMeta.code, lamMeta.name.split(' + ')[0], lamMeta.hex, null, sf, 1);
-          addLam('56156-TD', '56156 TD', 'Merino 56156 TD Carnaby Wood (All Interiors)', '#8e6548', null, sf, 1);
+          addLam8(lamMeta.key, lamMeta.code.split(' + ')[0], lamMeta.name.split(' + ')[0], lamMeta.eb, lamMeta.hex, null, eq8x4);
+          addLam8('56156-TD', '56156 TD', 'Merino 56156 TD Carnaby Wood (All Interiors)', '56156TD', '#8e6548', null, eq8x4);
         }
       }
     }
@@ -1186,8 +1222,8 @@
     return [...order.values()].map(e => ({
       ...e,
       buy8: Math.ceil(e.count8),
-      buy10: Math.ceil(e.count10),
-      buyTotal: Math.ceil(e.count8) + Math.ceil(e.count10)
+      buy10: 0,
+      buyTotal: Math.ceil(e.count8)
     })).sort((a, b) => b.buyTotal - a.buyTotal);
   }
 

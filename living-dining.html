@@ -92,6 +92,7 @@
   <section>
     <h2>Model States</h2>
     <label class="toggle"><input id="dimensions" type="checkbox" checked>Dimensions</label>
+    <label class="toggle"><input id="brand-labels" type="checkbox" checked>Brand &amp; Color Codes (3D)</label>
     <label class="toggle"><input id="shell" type="checkbox" checked>Room walls</label>
     <label class="toggle"><input id="ceiling" type="checkbox" checked>Ceiling / cove &amp; lights</label>
     <label class="toggle"><input id="close-main-door" type="checkbox">Close Main Entrance Door (MD)</label>
@@ -350,7 +351,7 @@ try {
   controls.enableDamping = true;
 
   const groups = {};
-  for (const name of ['floor', 'walls', 'doors', 'tvUnit', 'poojaUnit', 'sofa', 'leafWall', 'accent', 'dining', 'ceiling', 'labels', 'dimensions', 'section', 'sofaSection', 'component']) {
+  for (const name of ['floor', 'walls', 'doors', 'tvUnit', 'poojaUnit', 'sofa', 'leafWall', 'accent', 'dining', 'ceiling', 'labels', 'dimensions', 'brandLabels', 'section', 'sofaSection', 'component']) {
     groups[name] = new THREE.Group();
     groups[name].name = name;
     scene.add(groups[name]);
@@ -361,8 +362,8 @@ try {
   const tileMat = mat('#e3dacb', { roughness: 0.34, metalness: 0.04 });
   const sitoutTileMat = mat('#b8b1a5', { roughness: 0.68 });
   const rugMat = mat('#d6cbb9', { roughness: 0.94 });
-  const beigeCredenzaMat = mat('#dfd7ca', { roughness: 0.72 }); // Merino 27104 LV Hazel Luvih Matte (DB, Glass & TV)
-  const beigeEdgeMat = mat('#cfc5b5', { roughness: 0.68 });     // Tone-on-tone 27104 Hazel shadow/micro-flute reveal
+  const beigeCredenzaMat = mat('#dfd7ca', { roughness: 0.72 }); // Merino 27184 LV Hazel Luvih Matte (DB, Glass & TV)
+  const beigeEdgeMat = mat('#cfc5b5', { roughness: 0.68 });     // Tone-on-tone 27184 Hazel shadow/micro-flute reveal
   const wavyHdhmrMat = mat('#ede6da', { roughness: 0.84 });
   const wavyRidgeMat = mat('#e2d8c7', { roughness: 0.80 });
   const walnutMat = mat('#6b4b35', { roughness: 0.50 });         // Merino 14661 MR+ RH Glaston Walnut
@@ -1121,7 +1122,13 @@ try {
   cylinder(diningGroup, 50, 36, 170, [0, 845, 0], brassMat, 24);
   cylinder(diningGroup, 95, 45, 250, [0, 1010, 0], plantGreen, 20);
 
-  // 6 Sculptural Curved-Back Solid Wood Dining Chairs in Rich Warm Brown Polish (#5c3a21)
+  // 3D Material Color-Code & Brand Labels (Living & Dining)
+  if (window.makeBrandLabel) {
+    window.makeBrandLabel(THREE, groups.brandLabels, '#dfd7ca', 'Merino 27184 LV Hazel | DB + Glass + 5-Drw TV', '19mm Action TESA HDHMR | Hettich InnoTech Tandem', [2300, 1080, 380], 125);
+    window.makeBrandLabel(THREE, groups.brandLabels, '#c98e2f', 'Golden Ochre Boucle Cloud L-Sofa', 'HR 35/40 Foam + Merino 27181 LV Dune Wave Wall', [2100, 1180, 2750], 125);
+    window.makeBrandLabel(THREE, groups.brandLabels, '#f9f7f2', 'Corian / White PU East Vastu Mandir', '600W CNC Mandir + Saint-Gobain Onyx Glow', [8450, 1650, 350], 115);
+    window.makeBrandLabel(THREE, groups.brandLabels, '#f4efe6', 'Quartz Dining Table + Merino 14661 RH Walnut', '90° N-S 6-Seater Stone + Brown-Polish Chairs', [6850, 1250, 1650], 115);
+  }
   const chairCoords = [
     { x: -480, z: -640, rot: 0 },
     { x: 480, z: -640, rot: 0 },
@@ -1340,6 +1347,7 @@ try {
     }
     groups.labels.visible = ['overview', 'plan'].includes(currentView) && !touring;
     groups.dimensions.visible = document.getElementById('dimensions').checked && !touring;
+    groups.brandLabels.visible = document.getElementById('brand-labels').checked && !technical && !touring;
     for (const [name, grp] of Object.entries(dimensionGroups)) grp.visible = name === currentView;
 
     groups.walls.visible = !technical && document.getElementById('shell').checked && !['plan', 'tv', 'sofa'].includes(currentView);
@@ -1516,7 +1524,7 @@ try {
     }
     renderer.render(scene, activeCamera);
   });
-  for (const id of ['dimensions', 'shell', 'ceiling', 'close-main-door', 'db-glass', 'tv-drawers', 'pooja-gates', 'pooja-pullouts']) {
+  for (const id of ['dimensions', 'brand-labels', 'shell', 'ceiling', 'close-main-door', 'db-glass', 'tv-drawers', 'pooja-gates', 'pooja-pullouts']) {
     document.getElementById(id).addEventListener('change', () => {
       stopTour();
       setStates(true);

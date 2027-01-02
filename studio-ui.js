@@ -193,4 +193,36 @@ vec3 StudioInteriorToneMapping(vec3 light) {
     checkOutput.textContent=results.filter(result=>result.pass).length+'/'+results.length+' interface checks passed'+(results.some(result=>!result.pass)?': '+results.filter(result=>!result.pass).map(result=>result.name).join(', '):'');
     return results;
   };
+  // Shared 3D Material Color-Code & Brand Badge Builder (used across all 3D room views)
+  window.makeBrandLabel = function(THREE, parent, hex, codeLine, brandLine, pos, size = 110) {
+    const cv = document.createElement('canvas');
+    cv.width = 1024; cv.height = 176;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fcfcfaf2';
+    ctx.strokeStyle = '#1f4336d0';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(14, 10, 996, 156, 22);
+    else ctx.rect(14, 10, 996, 156);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = hex || '#8e6548';
+    ctx.fillRect(36, 32, 112, 112);
+    ctx.strokeStyle = '#22262466'; ctx.lineWidth = 3;
+    ctx.strokeRect(36, 32, 112, 112);
+    ctx.fillStyle = '#17382b';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 40px Verdana, sans-serif';
+    ctx.fillText(codeLine, 170, 62, 816);
+    ctx.fillStyle = '#4c5f55';
+    ctx.font = '31px Verdana, sans-serif';
+    ctx.fillText(brandLine, 170, 116, 816);
+    const tx = new THREE.CanvasTexture(cv);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, transparent: true, toneMapped: false }));
+    sp.position.set(...pos);
+    sp.scale.set(size * 6.8, size * 1.17, 1);
+    sp.renderOrder = 12;
+    parent.add(sp);
+    return sp;
+  };
 })();

@@ -156,7 +156,7 @@ tr.highlight td{background:#fff6df}
 
   <section class="panel-box" style="padding:12px 16px;margin-bottom:14px">
     <div class="panel-head" style="margin-bottom:8px">
-      <h2 style="font-size:17px">Merino Laminate Sheets to Press Before Cutting (Click Swatch to Filter)</h2>
+      <h2 style="font-size:17px">Merino 2027 Catalogue Factory Laminate Count List (Strict 8&times;4 / 8ft Max Sheets — Click Swatch to Filter)</h2>
       <span id="lam-filter-status" style="font:11px Verdana,sans-serif;color:var(--muted)">Showing all laminates</span>
     </div>
     <div class="lam-strip" id="lam-strip" style="margin-bottom:0"></div>
@@ -415,14 +415,13 @@ tr.highlight td{background:#fff6df}
       const canFilter = LAMINATE_META[l.key] !== undefined;
       const isAct = state.lamFilter === l.key;
       const bgStyle = l.hex2 ? `background:linear-gradient(90deg,${l.hex} 50%,${l.hex2} 50%)` : `background:${l.hex}`;
-      const sizeStr = `${l.buy8 ? `${l.buy8}&times; 8x4` : ''}${l.buy8 && l.buy10 ? ' + ' : ''}${l.buy10 ? `${l.buy10}&times; 10x4` : ''}`;
       return `
-        <div class="lam-card ${isAct ? 'active' : ''}" data-pick-lam="${canFilter ? l.key : ''}" title="${l.name}">
+        <div class="lam-card ${isAct ? 'active' : ''}" data-pick-lam="${canFilter ? l.key : ''}" title="${l.name}${l.eb ? ` | Matching EB: ${l.eb}` : ''}">
           <span class="lam-swatch" style="${bgStyle}"></span>
           <div class="lam-info">
-            <strong>${l.code} &mdash; ${l.buyTotal} Sheets</strong>
+            <strong>${l.code} &mdash; ${l.buy8} &times; 8x4 Sheets</strong>
             <span>${l.name}</span>
-            <span><b>${sizeStr || '0'}</b> Merino 1mm lam</span>
+            <span><b>${l.buy8} &times; 8x4 (2440&times;1220)</b>${l.eb && l.eb !== 'N/A' ? ` &bull; EB: <b>${l.eb}</b>` : ''}</span>
           </div>
         </div>
       `;
@@ -707,10 +706,10 @@ tr.highlight td{background:#fff6df}
       `• 8mm Green Gold BWP (Back Panels): ${p8.totalSheets} sheets (${p8.sheetCount8}x 8x4${p8.sheetCount10 ? ` + ${p8.sheetCount10}x 10x4` : ''})`,
       `• ${state.ebThick}mm x 22mm PVC Edge Banding: ${currentPlan.totalEbMetres} m (~${Math.ceil(currentPlan.totalEbMetres * 1.1 / 50)} rolls @ 50m)`,
       '',
-      'MERINO LAMINATE SHEETS (PASTE BEFORE CUTTING — 56156 TD CARNABY WOOD ALL INTERIORS):'
+      'MERINO 2027 CATALOGUE LAMINATE COUNT (STRICT 8ft / 2440x1220 MAX — 56156 TD ALL INTERIORS):'
     ];
     for (const l of currentPlan.laminateOrder) {
-      lines.push(`- ${l.code} (${l.name}): ${l.buyTotal} sheets (${l.buy8 ? `${l.buy8}x 8x4` : ''}${l.buy8 && l.buy10 ? ' + ' : ''}${l.buy10 ? `${l.buy10}x 10x4` : ''})`);
+      lines.push(`- ${l.code} | ${l.name}: ${l.buy8} sheets (8x4)${l.eb && l.eb !== 'N/A' ? ` | Matching EB: ${l.eb}` : ''}`);
     }
     if (state.room === 'all') {
       lines.push('', 'ROOM-WISE BREAKDOWN:');
